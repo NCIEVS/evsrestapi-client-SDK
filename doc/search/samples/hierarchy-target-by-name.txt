@@ -1,0 +1,105 @@
+{
+  "total": 1066,
+  "timeTaken": 145,
+  "parameters": {
+    "type": "contains",
+    "include": "minimal",
+    "fromRecord": 0,
+    "pageSize": 10,
+    "terminology": [
+      "ncit"
+    ]
+  },
+  "concepts": [
+    {
+      "code": "C133170",
+      "name": "Head and Neck Mucosal Melanoma Clinical Distant Metastasis TNM Finding v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C133171",
+      "name": "Head and Neck Mucosal Melanoma cM0 TNM Finding v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C133178",
+      "name": "Head and Neck Mucosal Melanoma pT3 TNM Finding v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C133179",
+      "name": "Head and Neck Mucosal Melanoma pT4 TNM Finding v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C133186",
+      "name": "Head and Neck Mucosal Melanoma by AJCC v7 Stage",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C133187",
+      "name": "Head and Neck Mucosal Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C134575",
+      "name": "Xiphophorus Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C136927",
+      "name": "Cutaneous Melanoma pM1b TNM Finding v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C136930",
+      "name": "Cutaneous Melanoma pM1c TNM Finding v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C136931",
+      "name": "Cutaneous Melanoma pM1c(0) TNM Finding v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    }
+  ]
+}

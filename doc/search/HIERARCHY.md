@@ -17,13 +17,21 @@ The target itself is always included in the results. To leave out a target code,
 combine the query with `And` and `Not` (see
 [Leaving out the target](#leaving-out-the-target)).
 
-The examples below use NCI Thesaurus and Melanoma (C3224).
+The examples below use NCI Thesaurus and Melanoma (C3224). Each one links to a sample
+of the response it returns.
 
-- [Has ancestor](#has-ancestor): a concept and everything below it
-- [Has descendant](#has-descendant): a concept and everything above it
-- [Leaving out the target](#leaving-out-the-target): only the concepts below or above it
-- [Limiting the depth with maxLevel](#limiting-the-depth-with-maxlevel)
-- [Common problems](#common-problems)
+| Behavior | `type` | `target` | `maxLevel` | Leave out target | Result |
+|---|---|---|---|---|---|
+| [A concept and everything below it](#has-ancestor) | `HasAncestor` | code | – | no | 308 concepts |
+| [A concept and everything above it](#has-descendant) | `HasDescendant` | code | – | no | 8 concepts |
+| [Target by name](#target-by-name) | `HasAncestor` | one lowercase word | – | no | 1066 concepts |
+| [Only the concepts below](#only-the-concepts-below) | `HasAncestor` | code | – | `And` + `Not` | 307 concepts |
+| [Only the concepts above](#only-the-concepts-above) | `HasDescendant` | code | – | `And` + `Not` | 7 concepts |
+| [Direct children](#direct-children) | `HasAncestor` | code | 1 | `And` + `Not` | 19 concepts, same as `/children` |
+| [Direct parents](#direct-parents) | `HasDescendant` | code | 1 | `And` + `Not` | 2 concepts, same as `/parents` |
+| [maxLevel less than 1](#problem-maxlevel-less-than-1) | `HasAncestor` | code | 0 | – | 400 error |
+| [Missing target](#problem-missing-target) | `HasAncestor` | – | – | – | 400 error |
+| [Target matches no concept](#target-matches-no-concept) | `HasAncestor` | unknown code | – | – | no results |
 
 ## Hierarchy search examples
 
@@ -38,14 +46,12 @@ search within a subtree, e.g. all kinds of melanoma. This is the same set of con
 the `descendantOf=C3224` search parameter.
 
 ```
-cat << EOF > query.json
-{"type": "HasAncestor", "target": "C3224"}
-EOF
-
 curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
   -H 'Content-type: application/json' \
-  --data-binary '@query.json' | jq '.'
+  -d '{"type": "HasAncestor", "target": "C3224"}' | jq .
 ```
+
+See sample payload data from this call in [`samples/hierarchy-has-ancestor.txt`](samples/hierarchy-has-ancestor.txt)
 
 ### Has descendant
 
@@ -54,14 +60,26 @@ find the broader categories a concept belongs to, e.g. "Malignant Neoplasm" and
 "Melanocytic Neoplasm".
 
 ```
-cat << EOF > query.json
-{"type": "HasDescendant", "target": "C3224"}
-EOF
-
 curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
   -H 'Content-type: application/json' \
-  --data-binary '@query.json' | jq '.'
+  -d '{"type": "HasDescendant", "target": "C3224"}' | jq .
 ```
+
+See sample payload data from this call in [`samples/hierarchy-has-descendant.txt`](samples/hierarchy-has-descendant.txt)
+
+### Target by name
+
+Finds every concept with the word "melanoma" in its name, and every concept below them.
+A name target is one word and must be lowercase: `Melanoma` matches nothing. Because it
+matches many concepts, a code is usually the better target.
+
+```
+curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
+  -H 'Content-type: application/json' \
+  -d '{"type": "HasAncestor", "target": "melanoma"}' | jq .
+```
+
+See sample payload data from this call in [`samples/hierarchy-target-by-name.txt`](samples/hierarchy-target-by-name.txt)
 
 [Back to Top](#hierarchy-search-with-evsrestapi)
 
@@ -80,34 +98,28 @@ synonym, so most of those concepts would stay in the results.
 Finds every concept below Melanoma, without Melanoma itself.
 
 ```
-cat << EOF > query.json
-{"type": "And", "children": [
-  {"type": "HasAncestor", "target": "C3224"},
-  {"type": "Not", "child": {"type": "Exact", "term": "C3224"}}
-]}
-EOF
-
 curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
   -H 'Content-type: application/json' \
-  --data-binary '@query.json' | jq '.'
+  -d '{"type": "And", "children": [
+        {"type": "HasAncestor", "target": "C3224"},
+        {"type": "Not", "child": {"type": "Exact", "term": "C3224"}}]}' | jq .
 ```
+
+See sample payload data from this call in [`samples/hierarchy-has-ancestor-without-target.txt`](samples/hierarchy-has-ancestor-without-target.txt)
 
 ### Only the concepts above
 
 Finds every concept above Melanoma, without Melanoma itself.
 
 ```
-cat << EOF > query.json
-{"type": "And", "children": [
-  {"type": "HasDescendant", "target": "C3224"},
-  {"type": "Not", "child": {"type": "Exact", "term": "C3224"}}
-]}
-EOF
-
 curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
   -H 'Content-type: application/json' \
-  --data-binary '@query.json' | jq '.'
+  -d '{"type": "And", "children": [
+        {"type": "HasDescendant", "target": "C3224"},
+        {"type": "Not", "child": {"type": "Exact", "term": "C3224"}}]}' | jq .
 ```
+
+See sample payload data from this call in [`samples/hierarchy-has-descendant-without-target.txt`](samples/hierarchy-has-descendant-without-target.txt)
 
 [Back to Top](#hierarchy-search-with-evsrestapi)
 
@@ -121,46 +133,38 @@ as the `/concept/ncit/C3224/children` and `/concept/ncit/C3224/parents` endpoint
 ### Direct children
 
 ```
-cat << EOF > query.json
-{"type": "And", "children": [
-  {"type": "HasAncestor", "target": "C3224", "maxLevel": 1},
-  {"type": "Not", "child": {"type": "Exact", "term": "C3224"}}
-]}
-EOF
-
 curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
   -H 'Content-type: application/json' \
-  --data-binary '@query.json' | jq '.'
+  -d '{"type": "And", "children": [
+        {"type": "HasAncestor", "target": "C3224", "maxLevel": 1},
+        {"type": "Not", "child": {"type": "Exact", "term": "C3224"}}]}' | jq .
 ```
+
+See sample payload data from this call in [`samples/hierarchy-direct-children.txt`](samples/hierarchy-direct-children.txt)
 
 ### Direct parents
 
 ```
-cat << EOF > query.json
-{"type": "And", "children": [
-  {"type": "HasDescendant", "target": "C3224", "maxLevel": 1},
-  {"type": "Not", "child": {"type": "Exact", "term": "C3224"}}
-]}
-EOF
-
 curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
   -H 'Content-type: application/json' \
-  --data-binary '@query.json' | jq '.'
+  -d '{"type": "And", "children": [
+        {"type": "HasDescendant", "target": "C3224", "maxLevel": 1},
+        {"type": "Not", "child": {"type": "Exact", "term": "C3224"}}]}' | jq .
 ```
+
+See sample payload data from this call in [`samples/hierarchy-direct-parents.txt`](samples/hierarchy-direct-parents.txt)
 
 ### PROBLEM: maxLevel less than 1
 
 Here is an example to demonstrate the error that occurs when `maxLevel` is less than 1.
 
 ```
-cat << EOF > query.json
-{"type": "HasAncestor", "target": "C3224", "maxLevel": 0}
-EOF
-
 curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
   -H 'Content-type: application/json' \
-  --data-binary '@query.json' | jq '.'
+  -d '{"type": "HasAncestor", "target": "C3224", "maxLevel": 0}' | jq .
 ```
+
+See sample payload data from this call in [`samples/hierarchy-problem-max-level.txt`](samples/hierarchy-problem-max-level.txt)
 
 [Back to Top](#hierarchy-search-with-evsrestapi)
 
@@ -171,14 +175,12 @@ curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
 Here is an example to demonstrate the error that occurs when the query has no `target`.
 
 ```
-cat << EOF > query.json
-{"type": "HasAncestor"}
-EOF
-
 curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
   -H 'Content-type: application/json' \
-  --data-binary '@query.json' | jq '.'
+  -d '{"type": "HasAncestor"}' | jq .
 ```
+
+See sample payload data from this call in [`samples/hierarchy-problem-missing-target.txt`](samples/hierarchy-problem-missing-target.txt)
 
 ### Target matches no concept
 
@@ -187,13 +189,11 @@ A target that no concept has is not an error: the search returns no results
 concept's name.
 
 ```
-cat << EOF > query.json
-{"type": "HasAncestor", "target": "C9999999"}
-EOF
-
 curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
   -H 'Content-type: application/json' \
-  --data-binary '@query.json' | jq '.'
+  -d '{"type": "HasAncestor", "target": "C9999999"}' | jq .
 ```
+
+See sample payload data from this call in [`samples/hierarchy-target-no-match.txt`](samples/hierarchy-target-no-match.txt)
 
 [Back to Top](#hierarchy-search-with-evsrestapi)

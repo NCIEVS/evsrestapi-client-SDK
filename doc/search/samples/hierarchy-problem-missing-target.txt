@@ -1,0 +1,7 @@
+{
+  "timestamp": 1796339687535,
+  "status": 400,
+  "error": "Bad Request",
+  "message": "target: must not be null",
+  "path": "/api/v1/concept/ncit/search"
+}

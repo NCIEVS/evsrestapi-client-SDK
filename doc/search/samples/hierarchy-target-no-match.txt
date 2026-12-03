@@ -1,0 +1,13 @@
+{
+  "total": 0,
+  "timeTaken": 32,
+  "parameters": {
+    "type": "contains",
+    "include": "minimal",
+    "fromRecord": 0,
+    "pageSize": 10,
+    "terminology": [
+      "ncit"
+    ]
+  }
+}
