@@ -1,0 +1,105 @@
+{
+  "total": 307,
+  "timeTaken": 107,
+  "parameters": {
+    "type": "contains",
+    "include": "minimal",
+    "fromRecord": 0,
+    "pageSize": 10,
+    "terminology": [
+      "ncit"
+    ]
+  },
+  "concepts": [
+    {
+      "code": "C133186",
+      "name": "Head and Neck Mucosal Melanoma by AJCC v7 Stage",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C133187",
+      "name": "Head and Neck Mucosal Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C137649",
+      "name": "Clinical Stage IA Cutaneous Melanoma AJCC v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C137654",
+      "name": "Clinical Stage IIC Cutaneous Melanoma AJCC v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C137655",
+      "name": "Clinical Stage III Cutaneous Melanoma AJCC v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C137662",
+      "name": "Pathologic Stage 0 Cutaneous Melanoma AJCC v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C137663",
+      "name": "Pathologic Stage I Cutaneous Melanoma AJCC v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C137664",
+      "name": "Pathologic Stage IA Cutaneous Melanoma AJCC v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C137665",
+      "name": "Pathologic Stage IB Cutaneous Melanoma AJCC v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C137666",
+      "name": "Pathologic Stage II Cutaneous Melanoma AJCC v8",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    }
+  ]
+}

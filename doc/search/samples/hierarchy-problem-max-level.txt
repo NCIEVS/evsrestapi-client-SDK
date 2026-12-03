@@ -1,0 +1,7 @@
+{
+  "timestamp": 1796339687399,
+  "status": 400,
+  "error": "Bad Request",
+  "message": "maxLevel: must be greater than or equal to 1",
+  "path": "/api/v1/concept/ncit/search"
+}
