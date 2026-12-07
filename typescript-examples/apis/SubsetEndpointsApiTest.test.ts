@@ -1,6 +1,4 @@
-import { SubsetEndpointsApi, Concept } from "..";
-import { createConfiguration } from "..";
-import { server1 } from "..";
+import { SubsetEndpointsApi, Concept, createConfiguration, server1 } from "../index";
 import { Logger } from "tslog";
 
 const logger: Logger<string> = new Logger();

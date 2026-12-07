@@ -56,7 +56,7 @@ For Python-based helper scripts in this repository, the documentation assumes a 
 	python3 sdk_check.py
 	```
 
-Requirements: `newman` (npm) for Postman scripts; Python 3 with `python3` on `PATH` plus `pytest` for the Python helper; Java (JDK) and a working `./gradlew` (Gradle wrapper) for the Java helper.
+Requirements: `newman` (npm) for Postman scripts; Python 3 with `python3` on `PATH` plus `pytest` for the Python helper; JDK 25 and a working `./gradlew` (Gradle wrapper) for the Java helper.
 
 **[Back to top](#table-of-contents)**
 

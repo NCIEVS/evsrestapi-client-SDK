@@ -1,5 +1,4 @@
-import { Concept, MapsetEndpointsApi, server1 } from "..";
-import { createConfiguration } from "..";
+import { Concept, MapsetEndpointsApi, server1, createConfiguration } from "../index";
 import { Logger } from "tslog";
 
 const logger: Logger<string> = new Logger();

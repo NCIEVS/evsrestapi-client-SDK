@@ -9,32 +9,17 @@ ones shown.
 
 ## Prerequisites
 
-- Python 3.5 or higher must be installed. The latest version can be found [here](https://www.python.org/downloads/).
-- This README assumes Python is available as `python3`.
-  - On macOS, verify your installation with `python3 --version`.
-  - On Windows, install Python 3 and ensure it is added to `PATH` so `python3 --version` works in your terminal.
+The SDK requires Python 3.10 or newer. CI runs the full live API suite with Python 3.15.
+To reproduce it, run the following from `python-examples` on macOS or Linux.
+In Git Bash on Windows, create the environment with `py -3.15 -m venv .venv`
+and activate it with `source .venv/Scripts/activate`.
 
-- All libraries in 'requirements.txt' must be installed.
-    - Run the command `python3 -m pip install -r requirements.txt` in a console window to check these libraries and install any
-      that are not already installed.
-    - Verify pip support with `python3 -m pip --version`.
-
-If you want to isolate dependencies in a virtual environment, use:
-
-```
-python3 -m venv .venv
-```
-
-- On macOS or Linux:
-  ```bash
+```bash
+python3.15 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-  ```
-- On Windows PowerShell:
-  ```powershell
-.venv\Scripts\Activate.ps1
-python3 -m pip install -r requirements.txt
-  ```
+python -m pip install -r requirements.txt -r test-requirements.txt
+python -m pytest -q -o log_cli=false
+```
 
 The various scripts make use of the `config.ini` file to load necessary information that is uniform across all tests.
 You can also tune network behavior there:

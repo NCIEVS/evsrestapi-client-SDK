@@ -7,17 +7,13 @@ examples that demonstrate the range of functionality that the EVSREST API has. M
 
 ## Prerequisites
 
-- Golang 1.18 or higher must be installed. The latest version can be found [here](https://go.dev/doc/install).
+The SDK requires Go 1.18 or newer. CI runs the full live API suite with Go 1.27.
+To reproduce it, select a Go 1.27 toolchain and run these commands from `go-examples`.
+Go downloads the dependencies declared in `go.mod` automatically.
 
-
-## Extra Library Installation
-
-Install the following dependencies via command line in the `go-examples` directory:
-
-```sh
-go get github.com/stretchr/testify/assert
-go get github.com/stretchr/testify/require
-go get golang.org/x/net/context
+```bash
+go version
+go test -count=1 ./...
 ```
 
 ### URLs Configuration per Operation

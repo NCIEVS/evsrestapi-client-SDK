@@ -19,8 +19,9 @@ repositories {
     mavenCentral()
 }
 
-sourceCompatibility = 17
-targetCompatibility = 17
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
 // Add generated code to source sets for compile
 sourceSets.main.java.srcDirs += "$buildDir/java/src/main/java"
 
@@ -57,27 +58,39 @@ tasks.register("buildJavaSdk", GenerateTask) {
     invokerPackage.set("gov.nih.nci.evs.api.invoker")
     modelPackage.set("gov.nih.nci.evs.api.model")
     configOptions.set([
-        // Use for Java 17/spring boot
         "useJakartaEe": "true",
-        "useSpringBoot3": "true",
-        "dateLibrary": "java17",
+        "dateLibrary": "java8",
         "serializationLibrary": "jackson",
         "library": "native",
         // Do not add a date to generated files
         "hideGenerationTimestamp": "false",
-        "ignoreUnknown": "true",
-        "sourceCompatibility": "17",
-        "targetCompatibility": "17"
+        "ignoreUnknown": "true"
     ])
     dependsOn tasks.named("clearBuildDir")
 
     // Patch the generated build.gradle to fix dependency versions and suppress Javadoc warnings
     doLast {
+        def generatedDir = file("$buildDir/java")
+        copy {
+            from(projectDir) { include 'gradlew', 'gradlew.bat', 'gradle/wrapper/**' }
+            into generatedDir
+        }
+        def pom = new File(generatedDir, 'pom.xml')
+        pom.text = pom.text.replace('<maven.compiler.source>11</maven.compiler.source>', '<maven.compiler.release>25</maven.compiler.release>')
+                           .replace('<maven.compiler.target>11</maven.compiler.target>', '')
+        def readme = new File(generatedDir, 'README.md')
+        readme.text = readme.text.replace('Java 11+', 'Java 25+')
         def buildGradleFile = file("$buildDir/java/build.gradle")
         if (buildGradleFile.exists()) {
             buildGradleFile.text = buildGradleFile.text
                 .replace('jakarta_annotation_version = "1.3.5"', 'jakarta_annotation_version = "3.0.0"')
-                .replace('JavaVersion.VERSION_11', 'JavaVersion.VERSION_17')
+                .replace('sourceCompatibility = JavaVersion.VERSION_11', 'java.sourceCompatibility = JavaVersion.VERSION_25')
+                .replace('targetCompatibility = JavaVersion.VERSION_11', 'java.targetCompatibility = JavaVersion.VERSION_25')
+                .replace('spotless-plugin-gradle:6.11.0', 'spotless-plugin-gradle:6.25.0')
+                .replace("googleJavaFormat('1.8')", "googleJavaFormat('1.28.0')")
+                .replace("main = System.getProperty('mainClass')", "mainClass = System.getProperty('mainClass')")
+                .replace("classifier = 'sources'", "archiveClassifier = 'sources'")
+                .replace("classifier = 'javadoc'", "archiveClassifier = 'javadoc'")
                 .replace("javadoc {\n    options.encoding = 'UTF-8'", "javadoc {\n    options.encoding = 'UTF-8'\n    options.addStringOption('Xdoclint:none', '-quiet')")
         }
     }

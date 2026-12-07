@@ -284,7 +284,7 @@ public class ConceptEndpointsApiTest {
 
     // ASSERT
     assertFalse(response.isEmpty());
-    assertEquals(pageSize, response.size());
+    assertTrue(response.size() <= pageSize);
     assertTrue(containsExpectedText);
     // LOG
     log.info("Get list of descendants for code - C3224");

@@ -1,6 +1,4 @@
-import { HistoryEndpointsApi, History } from "..";
-import { createConfiguration } from "..";
-import { server1 } from "..";
+import { HistoryEndpointsApi, History, createConfiguration, server1 } from "../index";
 import { Logger } from "tslog";
 
 const logger: Logger<string> = new Logger();

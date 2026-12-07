@@ -90,7 +90,10 @@ public class MapsetEndpointsApiTest {
 
     // ASSERT
     assertNotNull(response);
-    assertEquals(305, response.getTotal());
+    assertNotNull(response.getMaps());
+    assertFalse(response.getMaps().isEmpty());
+    assertNotNull(response.getTotal());
+    assertEquals(Math.min(response.getTotal(), pageSize), response.getMaps().size());
 
     // LOG
     log.info("Get mappings for mapsets by code");

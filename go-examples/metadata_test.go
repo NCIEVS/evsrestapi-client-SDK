@@ -110,8 +110,8 @@ func TestGetAssociationByCode(t *testing.T) {
 	var used_url = evs.ValidateUrlFile()
 
 	fmt.Println("metadata_test.go: Get Association by Code")
-	fmt.Println(string(used_url) + "/metadata/ncit/association/A10\n")
-	var url = string(used_url) + "/metadata/ncit/association/A10"
+	fmt.Println(string(used_url) + "/metadata/ncit/association/A18\n")
+	var url = string(used_url) + "/metadata/ncit/association/A18"
 
 	evs.ProcessData(url)
 }

@@ -6,15 +6,15 @@ This is a how-to guide for rebuilding openapi generated code as updates to the s
 
 ## Requirements
 
-1. Java 17+
-2. Gradle 8.2+
+1. JDK 25
+2. Gradle 9.3.0 (included wrapper)
 
 ## How to Build a Single Client
 
 If you need to regenerate a single client for a given language:
 
 1. Open your terminal and cd to the dir. e.g. `evsrestapi-client-sdk/doc/code-gen`
-2. Execute `gradle <nameOfTask>` in your terminal
+2. Execute `./gradlew <nameOfTask>` in your terminal
 3. The code will generate in a `build` dir. Navigate to the `build` dir.
 4. From the `build` dir, copy the generated code files and any other files required to build the project to the
    corresponding "examples" folder.

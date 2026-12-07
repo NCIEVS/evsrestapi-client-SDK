@@ -1,6 +1,4 @@
-import { ConceptResultList, SearchEndpointApi } from "..";
-import { createConfiguration } from "..";
-import { server1 } from "..";
+import { ConceptResultList, SearchEndpointApi, createConfiguration, server1 } from "../index";
 import { Logger } from "tslog";
 
 const logger: Logger<string> = new Logger();

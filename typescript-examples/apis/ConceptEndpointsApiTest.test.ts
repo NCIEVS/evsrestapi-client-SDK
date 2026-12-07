@@ -1,7 +1,6 @@
-import { Association, Concept, ConceptEndpointsApi, DisjointWith, HierarchyNode, Mapping, Role } from "..";
-import { createConfiguration } from "..";
+import { Association, Concept, ConceptEndpointsApi, DisjointWith, HierarchyNode, Mapping, Role, createConfiguration } from "../index";
 import { AssociationEntryResultList } from "../models/AssociationEntryResultList";
-import { server1 } from "..";
+import { server1 } from "../index";
 
 import { Logger } from "tslog";
 
@@ -168,8 +167,7 @@ describe("TestConceptEndpointsApi", () => {
 
     // ASSERT
     expect(response).not.toBeNull();
-    expect(response[0].name).toBe(expectedName1);
-    expect(response[1].name).toBe(expectedName2);
+    expect(response.map(concept => concept.name).sort()).toEqual([expectedName1, expectedName2].sort());
 
     console.log(`Get list of concepts for codes - ${codeList}`);
     console.log(`   concepts = ${JSON.stringify(response)}`);

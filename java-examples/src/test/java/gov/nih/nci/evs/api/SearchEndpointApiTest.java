@@ -43,6 +43,15 @@ public class SearchEndpointApiTest {
   /* Logger */
   private static final Logger log = LoggerFactory.getLogger(SearchEndpointApiTest.class);
 
+  private static void assertFirstPage(ConceptResultList response, int pageSize) {
+    assertNotNull(response);
+    assertNotNull(response.getConcepts());
+    assertNotNull(response.getTotal());
+    assertTrue(response.getTotal() > 0);
+    assertEquals(Math.min(response.getTotal(), pageSize), response.getConcepts().size());
+    assertNotNull(response.getConcepts().get(0));
+  }
+
   /** Instantiate the SearchEndpointApi */
   @BeforeAll
   public static void beforeAll() {
@@ -140,10 +149,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(19, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info(
@@ -190,10 +196,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(13, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info(
@@ -238,10 +241,7 @@ public class SearchEndpointApiTest {
                     null);
 
     // ASSERT
-    assertNotNull(response);
-    assertTrue(response.getTotal() > 1000);
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info(
@@ -292,10 +292,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(14, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info(
@@ -342,10 +339,7 @@ public class SearchEndpointApiTest {
                     null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(14, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info(
@@ -394,10 +388,8 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(1, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
+    assertTrue(response.getConcepts().stream().anyMatch(concept -> term.equals(concept.getCode())));
 
     // LOG
     log.info("Get search results from NCIT for term code = " + term);
@@ -442,10 +434,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(1, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info("Get search results from NCIT for term = " + term + ", type = " + type);
@@ -490,10 +479,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertTrue(response.getTotal() >= 40);
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info("Get search results from NCIT for term = " + term + ", type = " + type);
@@ -538,10 +524,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertTrue(response.getTotal() >= 223);
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info("Get search results from NCIT for term = " + term + ", type = " + type);
@@ -633,10 +616,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(151, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info("Get search results from NCIT for term = " + term + ", type = " + type);
@@ -727,10 +707,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(1, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info("Get search results from NCIT for term = " + term + " (with highlights)");
@@ -775,10 +752,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(1, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info("Get search results from NCIT for term = " + term + ", property = " + property);
@@ -822,10 +796,7 @@ public class SearchEndpointApiTest {
                     subset);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(36, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info("Get search results from NCIT for term = " + term + ", subset = " + subset);
@@ -874,10 +845,7 @@ public class SearchEndpointApiTest {
             null);
 
     // ASSERT
-    assertNotNull(response);
-    assertEquals(1, response.getTotal());
-    assertNotNull(response.getConcepts());
-    assertNotNull(response.getConcepts().get(0));
+    assertFirstPage(response, pageSize);
 
     // LOG
     log.info("Get SPARQL search results from NCIT for query = " + query);

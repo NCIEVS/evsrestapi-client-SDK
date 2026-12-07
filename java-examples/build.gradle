@@ -11,9 +11,11 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:2.3.+'
-        classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
-        classpath 'com.diffplug.spotless:spotless-plugin-gradle:6.11.0'
+        if (project.findProperty('target') == 'android') {
+            classpath 'com.android.tools.build:gradle:2.3.+'
+            classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
+        }
+        classpath 'com.diffplug.spotless:spotless-plugin-gradle:6.25.0'
     }
 }
 
@@ -83,8 +85,9 @@ if(hasProperty('target') && target == 'android') {
     apply plugin: 'java'
     apply plugin: 'maven-publish'
 
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    java {
+        toolchain { languageVersion = JavaLanguageVersion.of(25) }
+    }
 
     publishing {
         publications {
@@ -96,7 +99,7 @@ if(hasProperty('target') && target == 'android') {
     }
 
     task execute(type:JavaExec) {
-        main = System.getProperty('mainClass')
+        mainClass = System.getProperty('mainClass')
         classpath = sourceSets.main.runtimeClasspath
     }
 }
@@ -126,6 +129,7 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.1'
     testImplementation 'org.mockito:mockito-core:3.12.4'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.9.1'
 }
 
 javadoc {

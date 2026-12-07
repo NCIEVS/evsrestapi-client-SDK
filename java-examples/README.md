@@ -4,8 +4,8 @@ This tutorial shows how to use a locally defined Java client to interact with th
 
 ## Prerequisites
 
-- JDK 11+ must be installed
-- Gradle (7.2+)
+- JDK 25 must be installed
+- Gradle 9.3.0 (included wrapper)
 
 The various scripts make use of the `src/main/resources/url.properties` file to define the EVSRESTAPI endpoint that the
 java client will connect to.

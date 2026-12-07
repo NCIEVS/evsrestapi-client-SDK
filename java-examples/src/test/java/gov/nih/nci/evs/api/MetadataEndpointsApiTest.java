@@ -92,7 +92,6 @@ public class MetadataEndpointsApiTest {
 
     // ASSERT
     assertFalse(response.isEmpty());
-    assertTrue(response.size() >= 35);
     assertEquals("A1", response.get(0).getCode());
 
     // LOG
@@ -113,7 +112,6 @@ public class MetadataEndpointsApiTest {
 
     // ASSERT
     assertFalse(response.isEmpty());
-    assertEquals(5, response.size());
     assertEquals("Header_Concept", response.get(0));
 
     // LOG

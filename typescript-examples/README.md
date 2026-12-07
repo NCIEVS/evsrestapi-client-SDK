@@ -7,7 +7,7 @@ examples that demonstrate the range of functionality that the EVSREST API has. M
 
 ## Prerequisites
 
-- Node.js 18 or higher. Download can be found [here](https://nodejs.org/en/download/prebuilt-installer). This also includes a compatible version of npm, which is also necessary for using this client.
+- Node.js 26 LTS. Download can be found [here](https://nodejs.org/en/download/prebuilt-installer). This also includes a compatible version of npm, which is also necessary for using this client.
 
 
 ## Extra Library Installation
