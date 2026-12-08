@@ -1,0 +1,17 @@
+CAPTURE PENDING — no API response has been captured.
+
+Base search
+
+Find genes and alleles associated with Melanoma using `Gene_Associated_With_Disease` (`R38`) and target `C3224`. Expect HTTP 200. The response reports the total match count and echoes the effective terminology, offset, page size, and include parameters. A page contains at most `pageSize` concepts; the total counts all matches, not just this page. Empty pages omit `concepts`.
+
+Request:
+curl --silent --show-error --include \
+  "$API_URL/concept/ncit/search?fromRecord=0&pageSize=5&include=minimal" \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "type": "HasRole",
+  "role": "R38",
+  "target": "C3224"
+}'
+
+The expected behavior is based on implementation and existing test assertions, not an executed API capture.

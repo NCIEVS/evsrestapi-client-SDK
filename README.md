@@ -19,6 +19,7 @@ This is an easy-to-use tutorial for accessing EVSRESTAPI APIs.
 - [Click for Java examples.](../main/java-examples/ "Java Examples")
 - [Click for Postman examples.](../main/postman-examples/ "Postman Examples")
 - [Click for Python examples.](../main/python-examples/ "Python Examples")
+- [Semantic search examples: query nodes and filters](semantic-search/semantic_search.md)
 - [Click for Swagger API documentation](https://api-evsrest.nci.nih.gov/swagger-ui/index.html)
 
 ## Automation scripts for examples

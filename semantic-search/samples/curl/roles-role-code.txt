@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "R38"}
+
+Baseline: **Role by name without target**. Change only role to the code of the same relationship. Expected HTTP 200. Direct index checks found the same total (1,321) and same returned concept page as the baseline.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

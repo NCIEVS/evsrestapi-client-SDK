@@ -1,0 +1,17 @@
+CAPTURE PENDING — no API response has been captured.
+
+Second page
+
+Change only `fromRecord` to `5`. With page size 5, this begins at the sixth result in the same sorted result set.
+
+Request:
+curl --silent --show-error --include \
+  "$API_URL/concept/ncit/search?fromRecord=5&pageSize=5&include=minimal" \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "type": "HasRole",
+  "role": "R38",
+  "target": "C3224"
+}'
+
+The expected behavior is based on implementation and existing test assertions, not an executed API capture.

@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "R999", "target": "C3224"}
+
+Baseline: **Role by code with target code**. Change only role to an unknown role code. Expected HTTP 400. The error names the rejected role and lists the terminology’s available role codes and names, so callers can choose a valid role. The list is generated from the deployed terminology; no list has been fabricated here.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

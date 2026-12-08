@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "R38", "target": "C12470"}
+
+Baseline: **Role by code with target code**. Change only target to Skin (C12470). Skin exists, but no R38 entry points to it in the checked release. Expected HTTP 200 with zero matches, verified directly in the index.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "R38", "target": "c3224"}
+
+Baseline: **Role by code with target code**. Change only target to lowercase c3224. Target codes are case sensitive. Expected HTTP 200 with zero matches, verified directly in the index.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "R38", "target": "C0000000000"}
+
+Baseline: **Role by code with target code**. Change only target to an identifier absent from the checked index. Target is matched against stored relationship entries without a target lookup. Expected HTTP 200 with zero matches; the direct index query returned zero. This differs from supplying an unknown role, which is rejected.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "R38", "target": null}
+
+Baseline: **Role by code with target code**. Change only target to null. Code inspection shows null removes the target restriction, just as omitting target does; expected HTTP 200 with the same matches as Role by code without target. This null request has not been executed against the API or index.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

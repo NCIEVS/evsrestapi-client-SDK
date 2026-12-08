@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "R38", "target": {"type": "Exact", "term": "C3224"}}
+
+Baseline: **Role by code with target code**. Change only target to a query object. Expected HTTP 400: target accepts a plain name/code string or null, not another query node.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

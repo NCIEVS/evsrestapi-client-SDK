@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "Gene_Associated_With_Disease", "target": "Melanoma"}
+
+Baseline: **Target by name with role name**. Change only target to capitalized Melanoma. The indexed target-name words are lowercase, but the supplied value is not analyzed or lowercased by HasRole. Expected HTTP 200 with zero matches, verified directly in the index. Use lowercase melanoma for the word match or C3224 for the exact target.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

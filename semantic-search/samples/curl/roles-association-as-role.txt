@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "A13", "target": "C3224"}
+
+Baseline: **Role by code with target code**. Change only role to A13, Related_To_Genetic_Biomarker, verified as a non-subset association in the checked data. Expected HTTP 400: an association is not a role. Use a role code (R38 here) for HasRole.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

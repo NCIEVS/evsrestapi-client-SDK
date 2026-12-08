@@ -1,0 +1,16 @@
+CAPTURE PENDING — no API response has been captured.
+
+Missing node type
+
+Relative to **Base search**, remove only `type` from the request body. Expect HTTP 400. Requiring a node discriminator is shared query parsing behavior.
+
+Request:
+curl --silent --show-error --include \
+  "$API_URL/concept/ncit/search?fromRecord=0&pageSize=5&include=minimal" \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "role": "R38",
+  "target": "C3224"
+}'
+
+The expected behavior is based on implementation and existing test assertions, not an executed API capture.

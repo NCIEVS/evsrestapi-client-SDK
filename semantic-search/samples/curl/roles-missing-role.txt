@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "target": "C3224"}
+
+Baseline: **Role by code with target code**. Remove only role. Expected HTTP 400 because role is required.
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

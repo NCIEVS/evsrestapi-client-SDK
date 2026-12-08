@@ -1,0 +1,17 @@
+CAPTURE PENDING — no API response has been captured.
+
+All returned fields
+
+Change only `include` to `*`. Expect HTTP 200. This permits additional hierarchy fields; the shared behavior tests verify ancestors on a known matching concept. Empty optional fields may be omitted. Raw search highlights are excluded for all include choices.
+
+Request:
+curl --silent --show-error --include \
+  "$API_URL/concept/ncit/search?fromRecord=0&pageSize=5&include=*" \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "type": "HasRole",
+  "role": "R38",
+  "target": "C3224"
+}'
+
+The expected behavior is based on implementation and existing test assertions, not an executed API capture.

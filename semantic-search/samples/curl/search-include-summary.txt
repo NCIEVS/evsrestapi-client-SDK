@@ -1,0 +1,17 @@
+CAPTURE PENDING — no API response has been captured.
+
+Summary returned fields
+
+Change only `include` to `summary`. Expect HTTP 200. Summary can include synonyms and definitions, while roles remain excluded. The shared behavior tests verify synonyms on a known matching concept; empty optional fields may be omitted.
+
+Request:
+curl --silent --show-error --include \
+  "$API_URL/concept/ncit/search?fromRecord=0&pageSize=5&include=summary" \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "type": "HasRole",
+  "role": "R38",
+  "target": "C3224"
+}'
+
+The expected behavior is based on implementation and existing test assertions, not an executed API capture.

@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "Gene_Associated_With_Disease", "target": "C3224"}
+
+Baseline: **Target by name with role name**. Change only target to Melanoma’s exact code. Expected HTTP 200. Direct index total: 30, including RAB8A Gene (C18336). The name query also finds MIR222 Gene (C80726) and MIR222 wt Allele (C82172), whose R38 target is Metastatic Melanoma (C8925).
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.

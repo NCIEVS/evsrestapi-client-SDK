@@ -1,0 +1,17 @@
+CAPTURE PENDING — no API response has been captured.
+
+Default page size
+
+Remove only `pageSize`. The effective page size is 10. Compare with **Ten results per page**: content should match except request timing.
+
+Request:
+curl --silent --show-error --include \
+  "$API_URL/concept/ncit/search?fromRecord=0&include=minimal" \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "type": "HasRole",
+  "role": "R38",
+  "target": "C3224"
+}'
+
+The expected behavior is based on implementation and existing test assertions, not an executed API capture.

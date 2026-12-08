@@ -1,0 +1,17 @@
+CAPTURE PENDING — no API response has been captured.
+
+Page ending beyond the result window
+
+Change only `fromRecord` to `299996`. With page size 5 the page exceeds the window. Expect HTTP 400 with an error naming the 300000 limit.
+
+Request:
+curl --silent --show-error --include \
+  "$API_URL/concept/ncit/search?fromRecord=299996&pageSize=5&include=minimal" \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "type": "HasRole",
+  "role": "R38",
+  "target": "C3224"
+}'
+
+The expected behavior is based on implementation and existing test assertions, not an executed API capture.

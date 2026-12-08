@@ -1,0 +1,17 @@
+CAPTURE PENDING — no API response has been captured.
+
+One thousand results per page
+
+Change only `pageSize` to `1000`. Expect HTTP 200 with at most 1000 concepts. This is the maximum page size for NCIt.
+
+Request:
+curl --silent --show-error --include \
+  "$API_URL/concept/ncit/search?fromRecord=0&pageSize=1000&include=minimal" \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "type": "HasRole",
+  "role": "R38",
+  "target": "C3224"
+}'
+
+The expected behavior is based on implementation and existing test assertions, not an executed API capture.

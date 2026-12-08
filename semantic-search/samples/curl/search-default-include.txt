@@ -1,0 +1,17 @@
+CAPTURE PENDING — no API response has been captured.
+
+Default returned fields
+
+Remove only `include`. Expect the same content as the base search (`include=minimal`), except request timing.
+
+Request:
+curl --silent --show-error --include \
+  "$API_URL/concept/ncit/search?fromRecord=0&pageSize=5" \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "type": "HasRole",
+  "role": "R38",
+  "target": "C3224"
+}'
+
+The expected behavior is based on implementation and existing test assertions, not an executed API capture.

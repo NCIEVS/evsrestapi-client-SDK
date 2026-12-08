@@ -1,0 +1,9 @@
+CAPTURE PENDING — no API response has been captured.
+
+Request body:
+{"type": "HasRole", "role": "R38", "target": "C4872"}
+
+Baseline: **Role by code with target code**. Change only target to Breast Carcinoma (C4872), another disease associated with genes. Expected HTTP 200. Direct index total: 170, including MIR27B Gene (C155665).
+
+The documented expected status is code-verified, not an observed API result.
+Any direct index observations are identified in roles.md and are not an API payload.
