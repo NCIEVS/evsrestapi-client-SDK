@@ -1,14 +1,12 @@
-import { Association, Concept, ConceptEndpointsApi, DisjointWith, HierarchyNode, Mapping, Role, createConfiguration } from "../index";
+import { Association, Concept, ConceptEndpointsApi, DisjointWith, HierarchyNode, Mapping, Role } from "../index";
+import { testConfiguration } from "./testConfig";
 import { AssociationEntryResultList } from "../models/AssociationEntryResultList";
-import { server1 } from "../index";
 
 import { Logger } from "tslog";
 
 const logger: Logger<string> = new Logger();
 
-const configuration = createConfiguration({
-    baseServer: server1
-});
+const configuration = testConfiguration;
 
 describe("TestConceptEndpointsApi", () => {
   const terminology: string = "ncit"; // default code and terminology

@@ -21,13 +21,9 @@ python -m pip install -r requirements.txt -r test-requirements.txt
 python -m pytest -q -o log_cli=false
 ```
 
-The various scripts make use of the `config.ini` file to load necessary information that is uniform across all tests.
-You can also tune network behavior there:
-
-- `ConnectTimeout` controls how long the SDK waits to establish a connection.
-- `ReadTimeout` controls how long the SDK waits for the server response after connecting.
-
-These values can also be overridden per run with `EVS_CONNECT_TIMEOUT` and `EVS_READ_TIMEOUT`.
+The client connects to the production EVSRESTAPI (`https://api-evsrest.nci.nih.gov`) by default. To use another
+environment, pass a configuration: `evs.ApiClient(evs.Configuration(host="http://localhost:8082"))`.
+Timeouts can be set per call with `_request_timeout` (a number of seconds, or a `(connect, read)` tuple).
 
 ## Running the README pytest runner (python_check.py)
 
@@ -45,6 +41,31 @@ This directory includes a small helper script that parses this `README.md` for b
 - Output: The script runs the pytest commands it finds in this README and reports which executed successfully (and which did not).
 
 Note: `python_check.py` launches each README command in a separate `pytest` subprocess. Network fixes placed only in `python_check.py` do not propagate into those subprocesses; client networking defaults are defined in the SDK itself.
+
+## Regenerating this client
+
+The client code in this folder is generated from the EVSRESTAPI OpenAPI spec by the Gradle project in
+[`code-gen`](../code-gen/BUILDME.md). From `code-gen`, run:
+
+```bash
+./gradlew buildPythonSdk
+```
+
+Or run `make build` from the repo root to regenerate every language. Generation writes straight into this
+folder. Files listed in [`.openapi-generator-ignore`](.openapi-generator-ignore) are never touched:
+the tests in `tests/`, this README, `pytest.ini`, and the packaging files (`pyproject.toml`, `setup.py`, `requirements.txt`, `test-requirements.txt`). Everything else that is generated gets overwritten, so **don't hand-edit generated files**.
+To customize one, add it to `.openapi-generator-ignore` first.
+
+After regenerating:
+
+1. Review the changes with `git diff`. New models or endpoints appear as new files. Files for models the
+   API removed are **not** deleted automatically, so delete them by hand.
+2. Run the tests: `python -m pytest -q -o log_cli=false` (see Prerequisites for the virtualenv setup).
+3. If the generated package needs a new dependency, add it to `requirements.txt` and `pyproject.toml` by hand.
+4. Add tests and README entries for new endpoints, following the existing ones.
+
+To preview the output without touching this folder, add `-Ppreview`; the result goes to
+`code-gen/build/python`. See [`code-gen/BUILDME.md`](../code-gen/BUILDME.md) for spec and version options.
 
 ## Sample Python Calls
 

@@ -23,7 +23,7 @@ import (
 
 func TestConceptEndpointsAPIService(t *testing.T) {
 
-	configuration := openapiclient.NewConfiguration()
+	configuration := newTestConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
 	terminology := "ncit"

@@ -12,6 +12,16 @@ resample:
 	cd curl-examples && $(PYTHON) curl_check.py
 	cd bash-examples && $(PYTHON) bash_check.py
 
+# Regenerate each client library into its *-examples folder from the live API spec,
+# then build the Java client jar (code-gen/build/libs). Run any single line on its own as needed.
+# Review the changes with `git diff` and run the tests (see AGENTS.md).
+build:
+	cd code-gen && ./gradlew buildJavaSdk
+	cd code-gen && ./gradlew buildPythonSdk
+	cd code-gen && ./gradlew buildGoSdk
+	cd code-gen && ./gradlew buildTypescriptSdk
+	cd code-gen && ./gradlew makeGeneratedJavaSdkJar
+
 # Re-run tests across other cases
 test:
 	cd postman-examples && sh postman.sh
@@ -19,23 +29,15 @@ test:
 	cd python-examples && $(PYTHON) python_check.py
 	cd java-examples && $(PYTHON) java_check.py
 
+# Sync VERSION into example code, build files and docs (see scripts/sync_version.py)
+sync-version:
+	$(PYTHON) scripts/sync_version.py
+
+# Fail if any file is out of sync with VERSION
+check-version:
+	$(PYTHON) scripts/sync_version.py --check
+
 clean:
 	@echo "Cleaning ${BUILD_DIR} directory if it exists"
 
-tag:
-	git tag -a "v`/bin/date +%Y-%m-%d`-${VERSION}.RELEASE" -m "Release `/bin/date +%Y-%m-%d`"
-	git push origin "v`/bin/date +%Y-%m-%d`-${VERSION}.RELEASE"
-
-releasetag:
-	git tag -a "${VERSION}-RC-`/bin/date +%Y-%m-%d`" -m "Release ${VERSION}-RC-`/bin/date +%Y-%m-%d`"
-	git push origin "${VERSION}-RC-`/bin/date +%Y-%m-%d`"
-
-rmreleasetag:
-	git tag -d "${VERSION}-RC-`/bin/date +%Y-%m-%d`"
-	git push origin --delete "${VERSION}-RC-`/bin/date +%Y-%m-%d`"
-
-rmtag:
-	git tag -d "v`/bin/date +%Y-%m-%d`-${VERSION}.RELEASE"
-	git push origin --delete "v`/bin/date +%Y-%m-%d`-${VERSION}.RELEASE"
-
-.PHONY: build
+.PHONY: build test resample sync-version check-version clean tag releasetag rmreleasetag rmtag

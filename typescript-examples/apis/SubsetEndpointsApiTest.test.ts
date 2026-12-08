@@ -1,11 +1,10 @@
-import { SubsetEndpointsApi, Concept, createConfiguration, server1 } from "../index";
+import { SubsetEndpointsApi, Concept } from "../index";
+import { testConfiguration } from "./testConfig";
 import { Logger } from "tslog";
 
 const logger: Logger<string> = new Logger();
 
-const configuration = createConfiguration({
-  baseServer: server1
-});
+const configuration = testConfiguration;
 
 describe("TestSubsetEndpointsApi", () => {
   const terminology: string = "ncit"; // default terminology

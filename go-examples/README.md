@@ -34,7 +34,7 @@ Each operation can use different server URL defined using `url` in [configuratio
 
  cfg := &Configuration{
   DefaultHeader: make(map[string]string),
-  UserAgent:     "OpenAPI-Generator/1.0.0/go",
+  UserAgent:     "OpenAPI-Generator/2.6.0/go",
   Debug:         false,
   Servers: ServerConfigurations{
    {
@@ -92,6 +92,32 @@ go test -v ./...                           # For all tests in the project
 ```
 
 **The -v verbose option is necessary to see the exact output of each API call made in the tests. They will otherwise only display success or failure states.**
+
+## Regenerating this client
+
+The client code in this folder is generated from the EVSRESTAPI OpenAPI spec by the Gradle project in
+[`code-gen`](../code-gen/BUILDME.md). From `code-gen`, run:
+
+```bash
+./gradlew buildGoSdk
+```
+
+Or run `make build` from the repo root to regenerate every language. Generation writes straight into this
+folder. Files listed in [`.openapi-generator-ignore`](.openapi-generator-ignore) are never touched:
+the `*_test.go` files, `main.go`, this README, `go.mod`/`go.sum`, and `configuration.go` (customized with the `baseUrls` environment map described above). Everything else that is generated gets overwritten, so **don't hand-edit generated files**.
+To customize one, add it to `.openapi-generator-ignore` first.
+
+After regenerating:
+
+1. Review the changes with `git diff`. New models or endpoints appear as new files. Files for models the
+   API removed are **not** deleted automatically, so delete them by hand.
+2. Run the tests: `go test -count=1 ./...`
+3. If a newer generator changes `configuration.go`, which is protected, compare it with the preview output
+   (`-Ppreview`) and merge the changes by hand, keeping the `baseUrls` map.
+4. Add tests and README entries for new endpoints, following the existing ones.
+
+To preview the output without touching this folder, add `-Ppreview`; the result goes to
+`code-gen/build/go`. See [`code-gen/BUILDME.md`](../code-gen/BUILDME.md) for spec and version options.
 
 ## Sample Go Calls
 

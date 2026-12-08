@@ -8,7 +8,7 @@ import (
 
 // Get all mapsets. Include parameter allows customizing how much data to return.
 func TestGetAllMaps(t *testing.T) {
-	var used_url = evs.ValidateUrlFile()
+	var used_url = evs.APIURL()
 
 	fmt.Println("mapping_test.go: Get all maps")
 	fmt.Println(string(used_url) + "/mapset?include=minimal\n")
@@ -19,7 +19,7 @@ func TestGetAllMaps(t *testing.T) {
 
 // Get mapset information for a specified code. Include parameter allows customizing how much data to return.
 func TestGetMapsetByCode(t *testing.T) {
-	var used_url = evs.ValidateUrlFile()
+	var used_url = evs.APIURL()
 
 	fmt.Println("mapping_test.go: Get mapset information for a specified code")
 	fmt.Println(string(used_url) + "/mapset/GO_to_NCIt_Mapping?include=minimal\n")
@@ -30,7 +30,7 @@ func TestGetMapsetByCode(t *testing.T) {
 
 // Get the maps for a specified mapset code.
 func TestGetMapsByMapsetCode(t *testing.T) {
-	var used_url = evs.ValidateUrlFile()
+	var used_url = evs.APIURL()
 
 	fmt.Println("mapping_test.go: Get the maps for a specified mapset code")
 	fmt.Println(string(used_url) + "/mapset/GO_to_NCIt_Mapping/maps\n")

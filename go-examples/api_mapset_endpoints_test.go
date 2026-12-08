@@ -22,7 +22,7 @@ import (
 
 func TestMapsetEndpointsAPIService(t *testing.T) {
 
-	configuration := openapiclient.NewConfiguration()
+	configuration := newTestConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
 	t.Run("GetMapsetByCode", func(t *testing.T) {

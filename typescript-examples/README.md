@@ -56,6 +56,33 @@ To run all tests in all files across the entire directory:
 npx jest test
 ```
 
+## Regenerating this client
+
+The client code in this folder is generated from the EVSRESTAPI OpenAPI spec by the Gradle project in
+[`code-gen`](../code-gen/BUILDME.md). From `code-gen`, run:
+
+```bash
+./gradlew buildTypescriptSdk
+```
+
+Or run `make build` from the repo root to regenerate every language. Generation writes straight into this
+folder. Files listed in [`.openapi-generator-ignore`](.openapi-generator-ignore) are never touched:
+the `*Test.test.ts` files, this README, `config.json`, `jest.config.js`, `package.json`/`package-lock.json`, `tsconfig.json`, and `servers.ts` (customized to read the base URL from `config.json`). Everything else that is generated gets overwritten, so **don't hand-edit generated files**.
+To customize one, add it to `.openapi-generator-ignore` first.
+
+After regenerating:
+
+1. Review the changes with `git diff`. New models or endpoints appear as new files. Files for models the
+   API removed are **not** deleted automatically, so delete them by hand.
+2. Run the tests: `npx jest`
+3. If a newer generator changes `servers.ts`, which is protected, compare it with the preview output
+   (`-Ppreview`) and merge the changes by hand, keeping the `config.json` lookup. Likewise, check the
+   generator's `package.json`/`tsconfig.json` for new requirements (e.g. a newer TypeScript).
+4. Add tests and README entries for new endpoints, following the existing ones.
+
+To preview the output without touching this folder, add `-Ppreview`; the result goes to
+`code-gen/build/typescript`. See [`code-gen/BUILDME.md`](../code-gen/BUILDME.md) for spec and version options.
+
 ## Sample Typescript Calls
 
 The following examples are exhibited by various unit tests defined in the code in `typescript-examples`.

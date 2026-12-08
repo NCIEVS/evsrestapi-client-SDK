@@ -1,11 +1,10 @@
-import { Concept, MapsetEndpointsApi, server1, createConfiguration } from "../index";
+import { Concept, MapsetEndpointsApi } from "../index";
+import { testConfiguration } from "./testConfig";
 import { Logger } from "tslog";
 
 const logger: Logger<string> = new Logger();
 
-const configuration = createConfiguration({
-  baseServer: server1
-});
+const configuration = testConfiguration;
 
 describe("TestMapsetEndpointsApi", () => {
   const mapsetApi: MapsetEndpointsApi = new MapsetEndpointsApi(configuration);

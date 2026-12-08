@@ -6,6 +6,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"os"
+	"strings"
 )
 
 func ProcessData(url string) {
@@ -67,17 +68,18 @@ func ProcessDataPost(url string, query string) {
 	fmt.Println(string(body) + "\n")
 }
 
+// DefaultAPIURL is used when API_URL is not set.
+const DefaultAPIURL = "https://api-evsrest.nci.nih.gov/api/v1"
 
-
-// validate url file
-func ValidateUrlFile() []byte {
-	var used_url, err = ioutil.ReadFile("url.txt")
-	if err != nil {
-		fmt.Print("ERROR: ")
-		fmt.Println(err)
-		os.Exit(1)
+// APIURL returns the API_URL environment variable (the same variable the curl and bash
+// examples use, e.g. https://api-evsrest.nci.nih.gov/api/v1) without a trailing "/",
+// or DefaultAPIURL when it is not set.
+func APIURL() string {
+	url := strings.TrimSpace(os.Getenv("API_URL"))
+	if url == "" {
+		url = DefaultAPIURL
 	}
-	return used_url
+	return strings.TrimRight(url, "/")
 }
 
 func main() {

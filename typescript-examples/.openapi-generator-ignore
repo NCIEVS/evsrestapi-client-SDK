@@ -1,0 +1,21 @@
+# Files the OpenAPI generator must NOT create or overwrite in this folder.
+# Used by `./gradlew buildTypescriptSdk` in code-gen (see code-gen/BUILDME.md). Patterns work like .gitignore.
+#
+# If you customize a generated file, add it here so the next regeneration keeps your changes.
+
+# Hand-maintained docs
+README.md
+.gitignore
+
+# Generator extras we don't use (CI templates, generated docs, test skeletons)
+.github/**
+.gitlab-ci.yml
+.travis.yml
+.gitattributes
+git_push.sh
+docs/**
+api/**
+
+# Package and compiler settings are maintained by hand
+package.json
+tsconfig.json

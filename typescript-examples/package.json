@@ -1,6 +1,6 @@
 {
   "name": "evs",
-  "version": "1.0.0",
+  "version": "2.6.0",
   "description": "OpenAPI client for evs",
   "author": "OpenAPI-Generator Contributors",
   "repository": {
@@ -41,7 +41,7 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/url-parse": "1.4.4",
-    "typescript": "^4.0"
+    "typescript": "^5.9.3"
   },
   "overrides": {
     "brace-expansion": "^2.1.4",

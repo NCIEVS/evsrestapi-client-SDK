@@ -7,8 +7,8 @@ This tutorial shows how to use a locally defined Java client to interact with th
 - JDK 25 must be installed
 - Gradle 9.3.0 (included wrapper)
 
-The various scripts make use of the `src/main/resources/url.properties` file to define the EVSRESTAPI endpoint that the
-java client will connect to.
+The client connects to the production EVSRESTAPI (`https://api-evsrest.nci.nih.gov`) by default. To use another
+environment, call `apiClient.updateBaseUri("http://localhost:8082")` (or another URL) on the `ApiClient`.
 
 ## Building the Code
 
@@ -38,6 +38,33 @@ This directory includes a helper script that scans this `README.md` for `./gradl
     - Java must be installed and accessible (e.g. `java --version`).
     - Gradle wrapper `./gradlew` must be executable from this directory (as the script runs gradle commands parsed from the README).
 - Output: The script will execute the `./gradlew test` commands found in the README and update files in the `samples/` directory with collected outputs; it also reports which commands succeeded or failed.
+
+## Regenerating this client
+
+The client code in this folder is generated from the EVSRESTAPI OpenAPI spec by the Gradle project in
+[`code-gen`](../code-gen/BUILDME.md). From `code-gen`, run:
+
+```bash
+./gradlew buildJavaSdk
+```
+
+Or run `make build` from the repo root to regenerate every language. Generation writes straight into this
+folder. Files listed in [`.openapi-generator-ignore`](.openapi-generator-ignore) are never touched:
+the tests in `src/test`, this README, and the Gradle build files (`build.gradle`, `settings.gradle`, wrapper). Everything else that is generated gets overwritten, so **don't hand-edit generated files**.
+To customize one, add it to `.openapi-generator-ignore` first.
+
+After regenerating:
+
+1. Review the changes with `git diff`. New models or endpoints appear as new files. Files for models the
+   API removed are **not** deleted automatically, so delete them by hand.
+2. Run the tests: `./gradlew clean test` (from this folder). API changes such as new parameters or changed
+   types usually show up as test compile errors. Update the tests in `src/test/java` accordingly.
+3. Add tests and README entries for new endpoints, following the existing ones.
+4. Dependency versions in `build.gradle` should match the Java client jar's dependency table in
+   `code-gen/BUILDME.md`.
+
+To preview the output without touching this folder, add `-Ppreview`; the result goes to
+`code-gen/build/java`. See [`code-gen/BUILDME.md`](../code-gen/BUILDME.md) for spec and version options.
 
 ## Sample Java Calls
 

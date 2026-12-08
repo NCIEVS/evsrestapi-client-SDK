@@ -13,9 +13,9 @@ python-examples/logs.txt
 .DS_Store
 .idea
 
-doc/code-gen/.idea
-doc/code-gen/.gradle
-doc/code-gen/build
+code-gen/.idea
+code-gen/.gradle
+code-gen/build
 */.gradle
 */gradle/wrapper
 */gradle/wrapper/*
