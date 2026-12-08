@@ -1,5 +1,3 @@
-<a name="top" />
-
 # EVSRESTAPI CODE GENERATION
 
 **This is a tool for maintainers of this repository.** It regenerates the client code in the top-level
