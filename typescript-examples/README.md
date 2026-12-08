@@ -165,7 +165,7 @@ Return all loaded terminologies currently hosted by the API.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_terminologies`
 
-[See output here](outputs/test_get_terminologies.txt)
+[See output here](samples/test_get_terminologies.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -175,7 +175,7 @@ Return concept object with minimal information for a specified code.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_concept_minimal`
 
-[See output here](outputs/test_get_concept_minimal.txt)
+[See output here](samples/test_get_concept_minimal.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -185,7 +185,7 @@ Return concept objects with minimal information for a specified list of codes.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_concepts`
 
-[See output here](outputs/test_get_concepts.txt)
+[See output here](samples/test_get_concepts.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -195,7 +195,7 @@ Return concept object with summary information for a specified code.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_concept_summary`
 
-[See output here](outputs/test_get_concept_summary.txt)
+[See output here](samples/test_get_concept_summary.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -205,7 +205,7 @@ Return concept object with full information for a specified code.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_concept_full`
 
-[See output here](outputs/test_get_concept_full.txt)
+[See output here](samples/test_get_concept_full.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -216,7 +216,7 @@ request asks for synonyms, children, maps, and inverse associations.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_concept_custom_include`
 
-[See output here](outputs/test_get_concept_custom_include.txt)
+[See output here](samples/test_get_concept_custom_include.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -229,7 +229,7 @@ inverseAssociations, maps.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_children`
 
-[See output here](outputs/test_get_children.txt)
+[See output here](samples/test_get_children.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -241,7 +241,7 @@ sets the max level to 2.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_descendants`
 
-[See output here](outputs/test_get_descendants.txt)
+[See output here](samples/test_get_descendants.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -251,7 +251,7 @@ Return all properties for a given terminology with default include setting (mini
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_properties`
 
-[See output here](outputs/test_get_properties.txt)
+[See output here](samples/test_get_properties.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -261,7 +261,7 @@ Return property for the specified code or label.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t "^test_get_property$"`
 
-[See output here](outputs/test_get_property.txt)
+[See output here](samples/test_get_property.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -271,7 +271,7 @@ Return distinct value set for the property with the specified code or label.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_property_values`
 
-[See output here](outputs/test_get_property_values.txt)
+[See output here](samples/test_get_property_values.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -281,7 +281,7 @@ Return all qualifiers for a given terminology with default include setting (mini
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_qualifiers`
 
-[See output here](outputs/test_get_qualifiers.txt)
+[See output here](samples/test_get_qualifiers.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -291,7 +291,7 @@ Return qualifier for the specified code or label.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_single_qualifier`
 
-[See output here](outputs/test_get_single_qualifier.txt)
+[See output here](samples/test_get_single_qualifier.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -301,7 +301,7 @@ Return distinct value set for the qualifier with the specified code or label.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_qualifier_values`
 
-[See output here](outputs/test_get_qualifier_values.txt)
+[See output here](samples/test_get_qualifier_values.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -311,7 +311,7 @@ Return all roles.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_roles`
 
-[See output here](outputs/test_get_roles.txt)
+[See output here](samples/test_get_roles.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -321,7 +321,7 @@ Returns a role definition for a specified code.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_single_role`
 
-[See output here](outputs/test_get_single_role.txt)
+[See output here](samples/test_get_single_role.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -331,7 +331,7 @@ Returns roles for a specified concept code.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_roles_for_code`
 
-[See output here](outputs/test_get_roles_for_code.txt)
+[See output here](samples/test_get_roles_for_code.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -341,7 +341,7 @@ Return all associations.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_associations`
 
-[See output here](outputs/test_get_associations.txt)
+[See output here](samples/test_get_associations.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -351,7 +351,7 @@ Return all association entries.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_association_entries`
 
-[See output here](outputs/test_get_association_entries.txt)
+[See output here](samples/test_get_association_entries.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -361,7 +361,7 @@ Returns associations for a specified code.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_association_by_code`
 
-[See output here](outputs/test_get_association_by_code.txt)
+[See output here](samples/test_get_association_by_code.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -371,7 +371,7 @@ Return metadata for all term types for the specified terminology.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_term_types`
 
-[See output here](outputs/test_get_term_types.txt)
+[See output here](samples/test_get_term_types.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -381,7 +381,7 @@ Return metadata for all synonym sources for the specified terminology.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_synonym_sources`
 
-[See output here](outputs/test_get_synonym_sources.txt)
+[See output here](samples/test_get_synonym_sources.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -391,7 +391,7 @@ Return metadata for all definition sources for the specified terminology.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_definition_sources`
 
-[See output here](outputs/test_get_definition_sources.txt)
+[See output here](samples/test_get_definition_sources.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -401,7 +401,7 @@ Return metadata for all definition types for the specified terminology.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_definition_types`
 
-[See output here](outputs/test_get_definition_types.txt)
+[See output here](samples/test_get_definition_types.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -411,7 +411,7 @@ Get definition type by code. Include parameter allowed customizing how much data
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_definition_type_by_code`
 
-[See output here](outputs/test_get_definition_type_by_code.txt)
+[See output here](samples/test_get_definition_type_by_code.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -421,7 +421,7 @@ Return metadata for all synonym types for the specified terminology.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_synonym_types`
 
-[See output here](outputs/test_get_synonym_types.txt)
+[See output here](samples/test_get_synonym_types.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -431,7 +431,7 @@ Return metadata for all synonym types for the specified terminology.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_synonym_type_by_code`
 
-[See output here](outputs/test_get_synonym_type_by_code.txt)
+[See output here](samples/test_get_synonym_type_by_code.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -441,7 +441,7 @@ Return all root concepts for the specified terminology.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_roots`
 
-[See output here](outputs/test_get_roots.txt)
+[See output here](samples/test_get_roots.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -451,11 +451,11 @@ Return paths to/from the root concept from a specified terminology and code.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_paths_from_root`
 
-[See output here](outputs/test_get_paths_from_root.txt)
+[See output here](samples/test_get_paths_from_root.txt)
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_paths_to_root`
 
-[See output here](outputs/test_get_paths_to_root.txt)
+[See output here](samples/test_get_paths_to_root.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -465,7 +465,7 @@ Return paths to the root concept for a specified terminology and code.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_paths_to_ancestor`
 
-[See output here](outputs/test_get_paths_to_ancestor.txt)
+[See output here](samples/test_get_paths_to_ancestor.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -476,7 +476,7 @@ tree-view based hierarchy browser in a UI.
 
 `jest apis/ConceptEndpointsApiTest.test.ts -t test_get_subtree`
 
-[See output here](outputs/test_get_subtree.txt)
+[See output here](samples/test_get_subtree.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -487,7 +487,7 @@ results. Include is set to minimal.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_basic`
 
-[See output here](outputs/test_get_search_basic.txt)
+[See output here](samples/test_get_search_basic.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -498,7 +498,7 @@ Find concepts matching a search term within a specified terminology and restrict
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_filter_by_concept_status`
 
-[See output here](outputs/test_get_search_filter_by_concept_status.txt)
+[See output here](samples/test_get_search_filter_by_concept_status.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -509,7 +509,7 @@ source of "NCI". This example uses paging to get only the first 5 results.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_filter_by_definition_source`
 
-[See output here](outputs/test_get_search_filter_by_definition_source.txt)
+[See output here](samples/test_get_search_filter_by_definition_source.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -520,7 +520,7 @@ of "DEFINITION". This example uses paging to get only the first 5 results.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_filter_by_definition_type`
 
-[See output here](outputs/test_get_search_filter_by_definition_type.txt)
+[See output here](samples/test_get_search_filter_by_definition_type.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -531,7 +531,7 @@ of "NCI" and synonymTermGroup of "PT".
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_filter_by_synonym_source_and_term_type`
 
-[See output here](outputs/test_get_search_filter_by_synonym_source_and_term_type.txt)
+[See output here](samples/test_get_search_filter_by_synonym_source_and_term_type.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -542,7 +542,7 @@ of "FULL_SYN".
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_filter_by_synonym_type`
 
-[See output here](outputs/test_get_search_filter_by_synonym_type.txt)
+[See output here](samples/test_get_search_filter_by_synonym_type.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -550,7 +550,7 @@ of "FULL_SYN".
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_by_code`
 
-[See output here](outputs/test_get_search_by_code.txt)
+[See output here](samples/test_get_search_by_code.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -561,7 +561,7 @@ paging to get only the first 5 results.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_by_type_match`
 
-[See output here](outputs/test_get_search_by_type_match.txt)
+[See output here](samples/test_get_search_by_type_match.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -572,7 +572,7 @@ paging to get only the first 5 results.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_by_type_starts_with`
 
-[See output here](outputs/test_get_search_by_type_starts_with.txt)
+[See output here](samples/test_get_search_by_type_starts_with.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -583,7 +583,7 @@ paging to get only the first 5 results.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_by_type_phrase`
 
-[See output here](outputs/test_get_search_by_type_phrase.txt)
+[See output here](samples/test_get_search_by_type_phrase.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -594,7 +594,7 @@ paging to get only the first 5 results.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_by_type_fuzzy`
 
-[See output here](outputs/test_get_search_by_type_fuzzy.txt)
+[See output here](samples/test_get_search_by_type_fuzzy.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -605,7 +605,7 @@ paging to get only the first 5 results.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_by_type_and`
 
-[See output here](outputs/test_get_search_by_type_and.txt)
+[See output here](samples/test_get_search_by_type_and.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -616,7 +616,7 @@ paging to get only the first 5 results.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_by_type_or`
 
-[See output here](outputs/test_get_search_by_type_or.txt)
+[See output here](samples/test_get_search_by_type_or.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -627,7 +627,7 @@ response. This example uses paging to get only the first 5 results.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_with_highlights`
 
-[See output here](outputs/test_get_search_with_highlights.txt)
+[See output here](samples/test_get_search_with_highlights.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -639,7 +639,7 @@ on label
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_concepts_by_property`
 
-[See output here](outputs/test_get_search_concepts_by_property.txt)
+[See output here](samples/test_get_search_concepts_by_property.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -650,7 +650,7 @@ Get concepts matching a search term within a specified terminology and subset. T
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_search_concepts_by_subset`
 
-[See output here](outputs/test_get_search_concepts_by_subset.txt)
+[See output here](samples/test_get_search_concepts_by_subset.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -661,7 +661,7 @@ Find concepts for a specified SPARQL query that returns a ?code field.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_concepts_by_sparql_code`
 
-[See output here](outputs/test_get_concepts_by_sparql_code.txt)
+[See output here](samples/test_get_concepts_by_sparql_code.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -671,7 +671,7 @@ Get all subsets for a specified terminology.
 
 `jest apis/SubsetEndpointsApiTest.test.ts -t test_get_all_subsets`
 
-[See output here](outputs/test_get_all_subsets.txt)
+[See output here](samples/test_get_all_subsets.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -681,7 +681,7 @@ Get subset for a specified terminology and code.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_subset_by_code`
 
-[See output here](outputs/test_get_subset_by_code.txt)
+[See output here](samples/test_get_subset_by_code.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -691,7 +691,7 @@ Get subset members for a specified terminology and code.
 
 `jest apis/MetadataEndpointsApiTest.test.ts -t test_get_subsets`
 
-[See output here](outputs/test_get_subsets.txt)
+[See output here](samples/test_get_subsets.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -701,7 +701,7 @@ Get all mapsets. Include parameter allows customizing how much data to return.
 
 `jest apis/MapsetEndpointsApiTest.test.ts -t test_get_mapsets`
 
-[See output here](outputs/test_get_mapsets.txt)
+[See output here](samples/test_get_mapsets.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -711,7 +711,7 @@ Get mapset information for a specified code. Include parameter allows customizin
 
 `jest apis/MapsetEndpointsApiTest.test.ts -t test_get_mapset_by_code`
 
-[See output here](outputs/test_get_mapset_by_code.txt)
+[See output here](samples/test_get_mapset_by_code.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -721,7 +721,7 @@ Get the maps for a specified mapset code.
 
 `jest apis/MapsetEndpointsApiTest.test.ts -t test_get_mapset_mappings_by_code`
 
-[See output here](outputs/test_get_mapset_mappings_by_code.txt)
+[See output here](samples/test_get_mapset_mappings_by_code.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -731,7 +731,7 @@ Get the replacement concepts for a specified inactive concept code.
 
 `jest apis/HistoryEndpointsApiTest.test.ts -t test_get_code_replacements`
 
-[See output here](outputs/test_get_code_replacements.txt)
+[See output here](samples/test_get_code_replacements.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -741,7 +741,7 @@ Get the replacement concepts for a specified list of inactive concept codes.
 
 `jest apis/HistoryEndpointsApiTest.test.ts -t test_get_replacements_from_list`
 
-[See output here](outputs/test_get_replacements_from_list.txt)
+[See output here](samples/test_get_replacements_from_list.txt)
 
 [Back to Top](#evsrestapi-client-sdk-typescript-tutorial)
 
@@ -751,4 +751,4 @@ Get SPARQL bindings for a specified SPARQL query.
 
 `jest apis/SearchEndpointApiTest.test.ts -t test_get_sparql_bindings`
 
-[See output here](outputs/test_get_sparql_bindings.txt)
+[See output here](samples/test_get_sparql_bindings.txt)

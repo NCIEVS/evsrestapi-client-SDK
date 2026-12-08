@@ -76,10 +76,10 @@ def process_markdown():
             if go_match:
                 current_section["gos"].append(go_match.group(1))
 
-            # all generated test outputs are in the outputs directory
-            file_matches = re.findall(r"\(outputs/([^)]+)\)", line)
+            # all generated test outputs are in the samples directory
+            file_matches = re.findall(r"\(samples/([^)]+)\)", line)
             for match in file_matches:
-                current_section["files"].append(f"outputs/{match}")
+                current_section["files"].append(f"samples/{match}")
 
     if in_section and current_section["gos"]:
         sections.append(current_section)

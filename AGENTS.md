@@ -27,7 +27,7 @@ results can change when the API's data changes (e.g. a new terminology release).
 
 | Path                   | What it is                                                                                     |
 |------------------------|------------------------------------------------------------------------------------------------|
-| `Makefile`             | **Project version** (`VERSION=`), `build` (maintainers: regenerate all clients), `jar` (build the Java client jar), `pretest` (check required software), `test` (runs `pretest`, then every `test-<folder>` target, and remakes samples), `test-postman`/`test-fhir`/`test-python`/`test-java`/`test-go`/`test-typescript`/`test-curl`/`test-bash` (one folder), `sync-version`, `check-version`, release tagging |
+| `Makefile`             | **Project version** (`VERSION=`), `build` (maintainers: regenerate all clients), `jar` (build the Java client jar), `pretest` (check required software), `python-venv` (create `python-examples/.venv`, which `test-python`/`pretest` then use), `test` (runs `pretest`, then every `test-<folder>` target, and remakes samples), `test-postman`/`test-fhir`/`test-python`/`test-java`/`test-go`/`test-typescript`/`test-curl`/`test-bash` (one folder), `sync-version`, `check-version`, release tagging |
 | `doc/code-gen/`        | **Maintainer tool**: Gradle project that regenerates each client into its `*-examples` folder. Docs in `doc/code-gen/README.md` |
 | `java-examples/`       | Generated Java client + JUnit tests (`./gradlew test`). Also builds the thin client jar (`./gradlew assemble`); `ClientDemo` in `src/demo` |
 | `python-examples/`     | Generated Python client (`evs/`) + pytest tests (`tests/`)                                     |

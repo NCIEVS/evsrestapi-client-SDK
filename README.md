@@ -24,7 +24,7 @@ This is an easy-to-use tutorial for accessing EVSRESTAPI APIs.
 ## Automation scripts for examples
 
 Each examples folder has a check script that runs its examples or tests against the API and refreshes the
-captured output in that folder (`samples/` or `outputs/`). Run them from the repo root with `make`:
+captured output in that folder's `samples/` directory. Run them from the repo root with `make`:
 
 | Command                | Runs                                                          |
 |------------------------|---------------------------------------------------------------|

@@ -88,6 +88,14 @@ func APIURL() string {
 	return APIHost() + "/api/v1"
 }
 
+// NewConfigurationFromEnv returns NewConfiguration() pointed at APIHost(), so it uses API_URL
+// (or production). The generated client adds "/api/v1" to each request path itself.
+func NewConfigurationFromEnv() *Configuration {
+	configuration := NewConfiguration()
+	configuration.Servers = ServerConfigurations{{URL: APIHost()}}
+	return configuration
+}
+
 func main() {
 	// Hello world, the web server
 

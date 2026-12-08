@@ -20,41 +20,47 @@ def check_java_installation():
         print("Java is not installed or not accessible.", file=sys.stderr)
         sys.exit(1)
 
-def execute_java(command):
-    """Runs a java gradlew test command and returns the raw output."""
-    try:
-        os.makedirs(GRADLE_USER_HOME, exist_ok=True)
-        gradle_env = os.environ.copy()
-        gradle_env.setdefault("GRADLE_USER_HOME", GRADLE_USER_HOME)
-        
-        cmd_args = shlex.split(command)
-        if sys.platform == "win32" and cmd_args and cmd_args[0] == "./gradlew":
-            gradle_path = shutil.which("gradle")
-            if os.path.exists(os.path.join(BASE_DIR, "gradlew.bat")):
-                cmd_args[0] = "gradlew.bat"
-            elif gradle_path:
-                cmd_args[0] = gradle_path
-            else:
-                cmd_args = ["sh"] + cmd_args
-                
-        result = subprocess.run(
-            cmd_args,
-            cwd=BASE_DIR,
-            env=gradle_env,
-            capture_output=True,
-            text=True,
-        )
-        if result.returncode == 0:
-            healthy_scripts.append(command)
-            return result.stdout
+def run_gradle(cmd_args):
+    """Runs ./gradlew with the given arguments and returns the CompletedProcess."""
+    os.makedirs(GRADLE_USER_HOME, exist_ok=True)
+    gradle_env = os.environ.copy()
+    gradle_env.setdefault("GRADLE_USER_HOME", GRADLE_USER_HOME)
+
+    gradlew = ["./gradlew"]
+    if sys.platform == "win32":
+        gradle_path = shutil.which("gradle")
+        if os.path.exists(os.path.join(BASE_DIR, "gradlew.bat")):
+            gradlew = ["gradlew.bat"]
+        elif gradle_path:
+            gradlew = [gradle_path]
         else:
-            unhealthy_scripts.append(command)
-            print(f"Error executing: {command}", file=sys.stderr)
-            print(f"gradlew error: {result.stderr}", file=sys.stderr)
-            return None
-    except Exception as e:
-        print(f"Exception running gradlew: {e}", file=sys.stderr)
-        return None
+            gradlew = ["sh", "./gradlew"]
+
+    return subprocess.run(gradlew + cmd_args, cwd=BASE_DIR, env=gradle_env, capture_output=True, text=True)
+
+# A README command: ./gradlew test --tests gov.nih.nci.evs.api.<Class>.<method>
+TEST_COMMAND = re.compile(r"^\./gradlew test --tests ([\w.]+)\.(\w+)\.(\w+)$")
+# Gradle test log lines: "<Class> > <method>() STANDARD_ERROR|STANDARD_OUT|PASSED|FAILED|SKIPPED"
+TEST_EVENT = re.compile(r"^(\w+) > (\w+)\(\) (STANDARD_ERROR|STANDARD_OUT|PASSED|FAILED|SKIPPED)\s*$")
+
+def split_test_output(stdout):
+    """Splits Gradle test output into {(class, method): (block of lines, status)}."""
+    blocks = {}
+    current = None
+    for line in stdout.splitlines():
+        m = TEST_EVENT.match(line)
+        if m:
+            current = (m.group(1), m.group(2))
+            lines, status = blocks.get(current, ([], None))
+            lines.append(line)
+            if m.group(3) in ("PASSED", "FAILED", "SKIPPED"):
+                status = m.group(3)
+            blocks[current] = (lines, status)
+        elif current and (line.startswith((" ", "\t")) or not line.strip()):
+            blocks[current][0].append(line)
+        else:
+            current = None
+    return {key: ("\n".join(lines).strip() + "\n", status) for key, (lines, status) in blocks.items()}
 
 def process_markdown():
     """Parses README.md, extracts java commands and corresponding sample files."""
@@ -102,19 +108,52 @@ def process_markdown():
     return sections
 
 def run_sections(sections):
-    """Executes java commands and updates corresponding sample files."""
+    """Runs the README test commands one Gradle invocation per test class (instead of one per
+    command), then splits the output per test and updates the corresponding sample files."""
+    # (command, sample file or None) in README order, grouped by test class
+    by_class = {}
     for section in sections:
-        file_index = 0
-        for java_cmd in section["javas"]:
-            print(f"Running: {java_cmd}")
-            response = execute_java(java_cmd)
-            # ignore extra responses if there are more responses in a section than sample files
-            if response and file_index < len(section["files"]):
-                sample_path = os.path.join(BASE_DIR, section["files"][file_index])
-                with open(sample_path, 'w', encoding='utf-8') as f:
-                   f.write(response + "\n")
-                print(f"Updated: {section['files'][file_index]}")
-                file_index += 1
+        for index, java_cmd in enumerate(section["javas"]):
+            sample = section["files"][index] if index < len(section["files"]) else None
+            m = TEST_COMMAND.match(java_cmd)
+            if not m:
+                print(f"Error executing: {java_cmd} (not a './gradlew test --tests <class>.<method>' command)", file=sys.stderr)
+                unhealthy_scripts.append(java_cmd)
+                continue
+            fq_class = f"{m.group(1)}.{m.group(2)}"
+            by_class.setdefault(fq_class, []).append((java_cmd, m.group(2), m.group(3), sample))
+
+    for fq_class, entries in by_class.items():
+        tests = sorted({f"{fq_class}.{method}" for _, _, method, _ in entries})
+        args = ["test"] + [arg for test in tests for arg in ("--tests", test)]
+        print(f"Running: ./gradlew {' '.join(args)}")
+        try:
+            result = run_gradle(args)
+        except Exception as e:
+            print(f"Exception running gradlew: {e}", file=sys.stderr)
+            unhealthy_scripts.extend(cmd for cmd, _, _, _ in entries)
+            continue
+        blocks = split_test_output(result.stdout)
+        for java_cmd, simple_class, method, sample in entries:
+            block, status = blocks.get((simple_class, method), (None, None))
+            if status != "PASSED":
+                unhealthy_scripts.append(java_cmd)
+                print(f"Error executing: {java_cmd} ({status or 'no test result'})", file=sys.stderr)
+                if block:
+                    print(block, file=sys.stderr)
+                continue
+            healthy_scripts.append(java_cmd)
+            if sample:
+                sample_path = os.path.join(BASE_DIR, sample)
+                # Keep the sample file's existing line endings (several are checked in with CRLF)
+                newline = "\r\n" if os.path.exists(sample_path) and b"\r\n" in open(sample_path, "rb").read() else "\n"
+                with open(sample_path, 'w', encoding='utf-8', newline=newline) as f:
+                    f.write(block)
+                print(f"Updated: {sample}")
+        if result.returncode != 0 and not any(cmd in unhealthy_scripts for cmd, _, _, _ in entries):
+            # Gradle failed but every test passed (e.g. a build problem after the tests ran)
+            print(f"gradlew error: {result.stderr}", file=sys.stderr)
+            unhealthy_scripts.extend(cmd for cmd, _, _, _ in entries)
 
 def report_script_health():
     if(unhealthy_scripts):

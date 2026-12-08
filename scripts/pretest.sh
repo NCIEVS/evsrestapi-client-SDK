@@ -89,20 +89,44 @@ fi
 # --- Python (python-examples and every *_check.py) --------------------------
 if command -v "$PYTHON" > /dev/null 2>&1; then
     v=$("$PYTHON" -c 'import sys; print("%d.%d.%d" % sys.version_info[:3])' 2>/dev/null)
-    check_version "$PYTHON" "$v" "$PYTHON_MIN"
-    # Modules from python-examples/requirements.txt and test-requirements.txt
-    mods=$("$PYTHON" - <<'EOF' 2>/dev/null
-import importlib.util
-needed = {"pytest": "pytest", "pydantic": "pydantic", "urllib3": "urllib3",
-          "dateutil": "python-dateutil", "typing_extensions": "typing-extensions"}
-print(" ".join(pkg for mod, pkg in needed.items() if importlib.util.find_spec(mod) is None))
+    check_version python "$v" "$PYTHON_MIN"; echo "                        ($PYTHON)"
+    # Packages (and versions) from python-examples/requirements.txt and test-requirements.txt
+    pkgs=$("$PYTHON" - "$ROOT/python-examples" <<'EOF' 2>&1
+import re, sys
+from importlib import metadata
+
+def ver(v):
+    return tuple(int(x) for x in re.findall(r"\d+", v)[:4])
+
+ops = {">=": lambda a, b: a >= b, ">": lambda a, b: a > b, "<=": lambda a, b: a <= b,
+       "<": lambda a, b: a < b, "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
+problems = []
+for name in ("requirements.txt", "test-requirements.txt"):
+    for line in open(f"{sys.argv[1]}/{name}", encoding="utf-8"):
+        line = line.split("#")[0].strip()
+        m = re.match(r"^([A-Za-z0-9_.\-]+)\s*(.*)$", line)
+        if not m:
+            continue
+        pkg, spec = m.group(1), m.group(2).replace(" ", "")
+        try:
+            have = metadata.version(pkg)
+        except metadata.PackageNotFoundError:
+            problems.append(f"{pkg} (not installed, need {spec or 'any version'})")
+            continue
+        for cond in filter(None, spec.split(",")):
+            op, want = re.match(r"(>=|<=|==|!=|>|<)(.+)", cond).groups()
+            if not ops[op](ver(have), ver(want)):
+                problems.append(f"{pkg} {have} (need {spec})")
+                break
+print("\n".join(problems))
 EOF
 )
-    if [ -n "$mods" ]; then
-        missing "python pkgs" "$mods not installed for $PYTHON; in python-examples run" \
-            && printf '  %-21s %s\n' "" "'$PYTHON -m pip install -r requirements.txt -r test-requirements.txt' (in a venv)"
+    if [ -n "$pkgs" ]; then
+        missing "python pkgs" "for $PYTHON, these python-examples requirements are missing or the wrong version:"
+        echo "$pkgs" | while IFS= read -r line; do printf '  %-21s - %s\n' "" "$line"; done
+        printf '  %-21s %s\n' "" "Fix: run 'make python-venv' (creates python-examples/.venv, which make then uses)"
     else
-        ok "python pkgs" "python-examples requirements installed"
+        ok "python pkgs" "python-examples requirements installed at the right versions"
     fi
 else
     missing "$PYTHON" "Python $PYTHON_MIN or newer is needed (python-examples and the *_check.py scripts)"

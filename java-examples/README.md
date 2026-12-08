@@ -148,7 +148,9 @@ This directory includes a helper script that scans this `README.md` for `./gradl
     - Python 3 must be installed and accessible as `python3` because this helper script is written in Python.
     - Java must be installed and accessible (e.g. `java --version`).
     - Gradle wrapper `./gradlew` must be executable from this directory (as the script runs gradle commands parsed from the README).
-- Output: The script will execute the `./gradlew test` commands found in the README and update files in the `samples/` directory with collected outputs; it also reports which commands succeeded or failed.
+- Output: The script collects the `./gradlew test --tests <class>.<method>` commands found in the README, runs them
+  with one Gradle invocation per test class (much faster than one per command), and writes each test's output to its
+  file in the `samples/` directory. It reports which commands succeeded or failed and exits non-zero if any failed.
 
 ## Regenerating this client
 

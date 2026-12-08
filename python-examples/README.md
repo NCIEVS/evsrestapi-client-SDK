@@ -21,6 +21,9 @@ python -m pip install -r requirements.txt -r test-requirements.txt
 python -m pytest -q -o log_cli=false
 ```
 
+From the repo root, `make python-venv` creates the same `.venv`, and `make test-python` / `make test` then use it
+automatically (Homebrew and other system Pythons refuse `pip install` outside a virtual environment).
+
 ## Choosing the API URL
 
 The tests call the API at the URL in the `API_URL` environment variable, the same variable the

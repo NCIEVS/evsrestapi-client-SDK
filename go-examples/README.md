@@ -29,8 +29,8 @@ export API_URL=https://api-evsrest.nci.nih.gov
 To test against another environment, set it to that URL instead (e.g. `http://localhost:8082`).
 
 NOTE: "dev" URLs are only accessible while behind the NIH firewall.
-The tests read it with `evs.APIURL()` (in `main.go`); the generated-client tests build their
-configuration in `testconfig_test.go`.
+The tests read it in `main.go`: the generated-client tests use `evs.NewConfigurationFromEnv()`, and the
+raw HTTP tests use `evs.APIURL()`.
 
 In your own code, the client uses production unless you give it another base URL:
 `configuration.Servers = evs.ServerConfigurations{{URL: "http://localhost:8082"}}` after
@@ -174,7 +174,7 @@ Return all loaded terminologies currently hosted by the API.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetTerminologies$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetTerminologies.txt)
+[See output here](samples/GetTerminologies.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -184,7 +184,7 @@ Return concept object with minimal information for a specified code.
 
 `go test -run "^TestConceptEndpointsAPIService/GetConcept$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetConcept.txt)
+[See output here](samples/GetConcept.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -194,7 +194,7 @@ Return concept objects with minimal information for a specified list of codes.
 
 `go test -run "^TestConceptEndpointsAPIService/GetConcepts$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetConcepts.txt)
+[See output here](samples/GetConcepts.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -204,7 +204,7 @@ Return concept object with summary information for a specified code.
 
 `go test -run "^TestConceptEndpointsAPIService/GetConceptSummary$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetConceptSummary.txt)
+[See output here](samples/GetConceptSummary.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -214,7 +214,7 @@ Return concept object with full information for a specified code.
 
 `go test -run "^TestConceptEndpointsAPIService/GetConceptFull$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetConceptFull.txt)
+[See output here](samples/GetConceptFull.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -225,7 +225,7 @@ request asks for synonyms, children, maps, and inverse associations.
 
 `go test -run "^TestConceptEndpointsAPIService/GetConceptCustomInclude$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetConceptCustomInclude.txt)
+[See output here](samples/GetConceptCustomInclude.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -238,7 +238,7 @@ inverseAssociations, maps.
 
 `go test -run "^TestConceptEndpointsAPIService/GetChildren$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetChildren.txt)
+[See output here](samples/GetChildren.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -250,7 +250,7 @@ sets the max level to 2.
 
 `go test -run "^TestConceptEndpointsAPIService/GetDescendants$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetDescendants.txt)
+[See output here](samples/GetDescendants.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -260,7 +260,7 @@ Return all properties for a given terminology with default include setting (mini
 
 `go test -run "^TestMetadataEndpointsAPIService/GetProperties$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetProperties.txt)
+[See output here](samples/GetProperties.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -270,7 +270,7 @@ Return property for the specified code or label.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetProperty$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetProperty.txt)
+[See output here](samples/GetProperty.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -280,7 +280,7 @@ Return distinct value set for the property with the specified code or label.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetPropertyValues$" -v`
 
-[See output here](outputs/GetPropertyValues.txt)
+[See output here](samples/GetPropertyValues.txt)
 
 ### Get all qualifiers
 
@@ -288,7 +288,7 @@ Return all qualifiers for a given terminology with default include setting (mini
 
 `go test -run "^TestMetadataEndpointsAPIService/GetQualifiers$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetQualifiers.txt)
+[See output here](samples/GetQualifiers.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -298,7 +298,7 @@ Return qualifier for the specified code or label.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetQualifier$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetQualifier.txt)
+[See output here](samples/GetQualifier.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -308,7 +308,7 @@ Return distinct value set for the qualifier with the specified code or label.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetQualifierValues$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetQualifierValues.txt)
+[See output here](samples/GetQualifierValues.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -318,7 +318,7 @@ Return all roles.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetRoles$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetRoles.txt)
+[See output here](samples/GetRoles.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -328,7 +328,7 @@ Returns a role definition for a specified code.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetRole$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetRole.txt)
+[See output here](samples/GetRole.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -338,7 +338,7 @@ Return all associations.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetAssociations$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetAssociations.txt)
+[See output here](samples/GetAssociations.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -348,7 +348,7 @@ Returns associations for a specified code.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetAssociationByCode$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetAssociationByCode.txt)
+[See output here](samples/GetAssociationByCode.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -358,7 +358,7 @@ Return metadata for all term types for the specified terminology.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetTermTypes$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetTermTypes.txt)
+[See output here](samples/GetTermTypes.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -368,7 +368,7 @@ Return metadata for all synonym sources for the specified terminology.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetSynonymSources$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetSynonymSources.txt)
+[See output here](samples/GetSynonymSources.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -378,7 +378,7 @@ Return metadata for all definition sources for the specified terminology.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetDefinitionSources$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetDefinitionSources.txt)
+[See output here](samples/GetDefinitionSources.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -388,7 +388,7 @@ Return metadata for all definition types for the specified terminology.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetDefinitionTypes$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetDefinitionTypes.txt)
+[See output here](samples/GetDefinitionTypes.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -398,7 +398,7 @@ Get definition type by code. Include parameter allowed customizing how much data
 
 `go test -run "^TestMetadataEndpointsAPIService/GetDefinitionTypeByCode$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetDefinitionTypeByCode.txt)
+[See output here](samples/GetDefinitionTypeByCode.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -408,7 +408,7 @@ Return metadata for all synonym types for the specified terminology.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetSynonymTypes$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetSynonymTypes.txt)
+[See output here](samples/GetSynonymTypes.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -418,7 +418,7 @@ Return metadata for all synonym types for the specified terminology.
 
 `go test -run "^TestMetadataEndpointsAPIService/GetSynonymTypeByCode$" api_metadata_endpoints_test.go -v`
 
-[See output here](outputs/GetSynonymTypeByCode.txt)
+[See output here](samples/GetSynonymTypeByCode.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -428,7 +428,7 @@ Return all root concepts for the specified terminology.
 
 `go test -run "^TestConceptEndpointsAPIService/GetRoots$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetRoots.txt)
+[See output here](samples/GetRoots.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -438,11 +438,11 @@ Return paths to/from the root concept from a specified terminology and code.
 
 `go test -run "^TestConceptEndpointsAPIService/GetPathsFromRoot$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetPathsFromRoot.txt)
+[See output here](samples/GetPathsFromRoot.txt)
 
 `go test -run "^TestConceptEndpointsAPIService/GetPathsToRoot$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetPathsToRoot.txt)
+[See output here](samples/GetPathsToRoot.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -452,7 +452,7 @@ Return paths to the root concept for a specified terminology and code.
 
 `go test -run "^TestConceptEndpointsAPIService/GetPathsToAncestor$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetPathsToAncestor.txt)
+[See output here](samples/GetPathsToAncestor.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -463,7 +463,7 @@ tree-view based hierarchy browser in a UI.
 
 `go test -run "^TestConceptEndpointsAPIService/GetSubtree$" api_concept_endpoints_test.go -v`
 
-[See output here](outputs/GetSubtree.txt)
+[See output here](samples/GetSubtree.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -474,7 +474,7 @@ results. Include is set to minimal.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearch$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearch.txt)
+[See output here](samples/GetSearch.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -485,7 +485,7 @@ Find concepts matching a search term within a specified terminology and restrict
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchFilterByConceptStatus$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchFilterByConceptStatus.txt)
+[See output here](samples/GetSearchFilterByConceptStatus.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -496,7 +496,7 @@ source of "NCI". This example uses paging to get only the first 5 results.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchFilterByDefinitionSource$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchFilterByDefinitionSource.txt)
+[See output here](samples/GetSearchFilterByDefinitionSource.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -507,7 +507,7 @@ of "DEFINITION". This example uses paging to get only the first 5 results.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchFilterByDefinitionType$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchFilterByDefinitionType.txt)
+[See output here](samples/GetSearchFilterByDefinitionType.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -518,7 +518,7 @@ of "NCI" and synonymTermGroup of "PT".
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchFilterBySynonymSourceAndTermType$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchFilterBySynonymSourceAndTermType.txt)
+[See output here](samples/GetSearchFilterBySynonymSourceAndTermType.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -529,7 +529,7 @@ of "FULL_SYN".
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchFilterBySynonymType$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchFilterBySynonymType.txt)
+[See output here](samples/GetSearchFilterBySynonymType.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -537,7 +537,7 @@ of "FULL_SYN".
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchByCode$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchByCode.txt)
+[See output here](samples/GetSearchByCode.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -548,7 +548,7 @@ paging to get only the first 5 results.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchByTypeMatch$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchByTypeMatch.txt)
+[See output here](samples/GetSearchByTypeMatch.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -559,7 +559,7 @@ paging to get only the first 5 results.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchByTypeStartsWith$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchByTypeStartsWith.txt)
+[See output here](samples/GetSearchByTypeStartsWith.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -570,7 +570,7 @@ paging to get only the first 5 results.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchByTypePhrase$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchByTypePhrase.txt)
+[See output here](samples/GetSearchByTypePhrase.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -581,7 +581,7 @@ paging to get only the first 5 results.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchByTypeFuzzy$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchByTypeFuzzy.txt)
+[See output here](samples/GetSearchByTypeFuzzy.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -592,7 +592,7 @@ paging to get only the first 5 results.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchByTypeAnd$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchByTypeAnd.txt)
+[See output here](samples/GetSearchByTypeAnd.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -603,7 +603,7 @@ paging to get only the first 5 results.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchByTypeOr$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchByTypeOr.txt)
+[See output here](samples/GetSearchByTypeOr.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -614,7 +614,7 @@ response. This example uses paging to get only the first 5 results.
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchWithHighlights$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchWithHighlights.txt)
+[See output here](samples/GetSearchWithHighlights.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -626,7 +626,7 @@ on label
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchConceptsByProperty$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchConceptsByProperty.txt)
+[See output here](samples/GetSearchConceptsByProperty.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -637,7 +637,7 @@ Get concepts matching a search term within a specified terminology and subset. T
 
 `go test -run "^TestSearchEndpointAPIService/GetSearchConceptsBySubset$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSearchConceptsBySubset.txt)
+[See output here](samples/GetSearchConceptsBySubset.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -648,7 +648,7 @@ Find concepts for a specified SPARQL query that returns a ?code field.
 
 `go test -run "^TestSearchEndpointAPIService/GetConceptsBySPARQLCode$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetConceptsBySPARQLCode.txt)
+[See output here](samples/GetConceptsBySPARQLCode.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -658,7 +658,7 @@ Get all subsets for a specified terminology.
 
 `go test -run "^TestSubsetEndpointsAPIService/GetSubsets$" api_subset_endpoints_test.go -v`
 
-[See output here](outputs/GetSubsets.txt)
+[See output here](samples/GetSubsets.txt)
 
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
@@ -669,7 +669,7 @@ Get subset for a specified terminology and code.
 
 `go test -run "^TestSubsetEndpointsAPIService/GetSubset$" api_subset_endpoints_test.go -v`
 
-[See output here](outputs/GetSubset.txt)
+[See output here](samples/GetSubset.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -679,7 +679,7 @@ Get subset members for a specified terminology and code.
 
 `go test -run "^TestSubsetEndpointsAPIService/GetSubsetMembers$" api_subset_endpoints_test.go -v`
 
-[See output here](outputs/GetSubsetMembers.txt)
+[See output here](samples/GetSubsetMembers.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -689,7 +689,7 @@ Get all mapsets. Include parameter allows customizing how much data to return.
 
 `go test -run "^TestMapsetEndpointsAPIService/GetMapsets$" api_mapset_endpoints_test.go -v`
 
-[See output here](outputs/GetMapsets.txt)
+[See output here](samples/GetMapsets.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -699,7 +699,7 @@ Get mapset information for a specified code. Include parameter allows customizin
 
 `go test -run "^TestMapsetEndpointsAPIService/GetMapsetByCode$" api_mapset_endpoints_test.go -v`
 
-[See output here](outputs/GetMapsetByCode.txt)
+[See output here](samples/GetMapsetByCode.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -709,7 +709,7 @@ Get the maps for a specified mapset code.
 
 `go test -run "^TestMapsetEndpointsAPIService/GetMapsetMappingsByCode$" api_mapset_endpoints_test.go -v`
 
-[See output here](outputs/GetMapsetMappingsByCode.txt)
+[See output here](samples/GetMapsetMappingsByCode.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -719,7 +719,7 @@ Get the replacement concepts for a specified inactive concept code.
 
 `go test -run "^TestHistoryEndpointsAPIService/GetReplacements$" api_history_endpoints_test.go -v`
 
-[See output here](outputs/GetReplacements.txt)
+[See output here](samples/GetReplacements.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -729,7 +729,7 @@ Get the replacement concepts for a specified list of inactive concept codes.
 
 `go test -run "^TestHistoryEndpointsAPIService/GetReplacementsFromList$" api_history_endpoints_test.go -v`
 
-[See output here](outputs/GetReplacementsFromList.txt)
+[See output here](samples/GetReplacementsFromList.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)
 
@@ -739,6 +739,6 @@ Get SPARQL bindings for a specified SPARQL query.
 
 `go test -run "^TestSearchEndpointAPIService/GetSPARQLBindings$" api_search_endpoint_test.go -v`
 
-[See output here](outputs/GetSPARQLBindings.txt)
+[See output here](samples/GetSPARQLBindings.txt)
 
 [Back to Top](#evsrestapi-client-sdk-go-tutorial)

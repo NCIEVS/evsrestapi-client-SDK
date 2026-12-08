@@ -2,9 +2,16 @@ VERSION=2.6.0
 BUILD_DIR=./build
 ifeq ($(OS),Windows_NT)
 PYTHON ?= python
+VENV_BIN=.venv/Scripts/
 else
 PYTHON ?= python3
+VENV_BIN=.venv/bin/
 endif
+
+# Python for the python-examples tests: its .venv if one exists (see python-examples/README.md), else $(PYTHON).
+# Create it with: make python-venv
+VENV_PYTHON=$(firstword $(wildcard $(CURDIR)/python-examples/.venv/bin/python $(CURDIR)/python-examples/.venv/Scripts/python.exe))
+TEST_PYTHON ?= $(if $(VENV_PYTHON),$(VENV_PYTHON),$(PYTHON))
 
 # Maintainers: regenerate each client library into its *-examples folder from the live API spec.
 # Run any single line on its own as needed.
@@ -21,7 +28,12 @@ jar:
 
 # Check that the software needed by "make test" is installed (java, go, node, python3, ...)
 pretest:
-	bash scripts/pretest.sh $(PYTHON)
+	bash scripts/pretest.sh $(TEST_PYTHON)
+
+# Create python-examples/.venv with the python-examples requirements (used by test-python and pretest)
+python-venv:
+	cd python-examples && $(PYTHON) -m venv .venv
+	cd python-examples && $(VENV_BIN)python -m pip install -r requirements.txt -r test-requirements.txt
 
 # Test the clients and examples against the API (API_URL, default production) and remake the samples.
 # Runs pretest, then each test-* target below in turn (stops at the first failure; use make -k to continue).
@@ -37,7 +49,7 @@ test-fhir:
 	cd fhir-examples && sh postman_fhir.sh R4
 
 test-python:
-	cd python-examples && $(PYTHON) python_check.py
+	cd python-examples && $(TEST_PYTHON) python_check.py
 
 test-java:
 	cd java-examples && $(PYTHON) java_check.py
