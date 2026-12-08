@@ -5,8 +5,8 @@ import sys
 
 """This script reads the README.md file, extracts curl commands and corresponding sample files, executes the curl commands, checks that said commands run properly, and updates the sample files with the output."""
 
-# Define API_URL as a global variable
-API_URL = "https://api-evsrest.nci.nih.gov/api/v1"
+# The API URL: the API_URL environment variable, or production when it is not set
+API_URL = (os.environ.get("API_URL") or "https://api-evsrest.nci.nih.gov/api/v1").rstrip("/")
 
 def check_jq():
     """Checks if jq is installed."""

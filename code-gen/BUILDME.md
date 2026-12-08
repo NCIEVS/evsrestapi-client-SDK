@@ -32,8 +32,7 @@ How it works:
 
 - **The generator writes directly into the examples folder.** Each folder has an `.openapi-generator-ignore`
   file listing the hand-maintained files the generator must never create or overwrite. These include the
-  tests, the README, build and dependency files, and the few generated files we customized (e.g. Go's
-  `configuration.go`). It also skips generator extras we don't use (docs, CI templates, test skeletons).
+  tests, the README, and build and dependency files. No generated source files are customized today. It also skips generator extras we don't use (docs, CI templates, test skeletons).
   **If you customize a generated file, add it to that folder's ignore file.**
 - **Review with `git diff`**, then run that language's tests. API changes (new parameters, changed types)
   often require test updates.

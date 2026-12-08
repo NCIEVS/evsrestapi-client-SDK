@@ -7,8 +7,23 @@ This tutorial shows how to use a locally defined Java client to interact with th
 - JDK 25 must be installed
 - Gradle 9.3.0 (included wrapper)
 
-The client connects to the production EVSRESTAPI (`https://api-evsrest.nci.nih.gov`) by default. To use another
-environment, call `apiClient.updateBaseUri("http://localhost:8082")` (or another URL) on the `ApiClient`.
+## Choosing the API URL
+
+The tests call the API at the URL in the `API_URL` environment variable, the same variable the
+[curl](../curl-examples/README.md) and [bash](../bash-examples/README.md) examples use. If it is not set,
+they use production. To set it explicitly, run this before the tests (or the `*_check.py` script):
+
+```bash
+export API_URL=https://api-evsrest.nci.nih.gov/api/v1
+```
+
+To test against another environment, set it to that URL instead (e.g. `http://localhost:8082/api/v1`).
+
+The trailing `/api/v1` is optional. NOTE: "dev" URLs are only accessible while behind the NIH firewall.
+The tests read it in `src/test/java/gov/nih/nci/evs/api/TestConfig.java`.
+
+In your own code, the client uses production unless you give it another base URL (without `/api/v1`):
+`new ConceptEndpointsApi(apiClient)` after calling `apiClient.updateBaseUri("http://localhost:8082")`.
 
 ## Building the Code
 

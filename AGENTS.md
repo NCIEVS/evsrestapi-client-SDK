@@ -85,8 +85,8 @@ Update this table whenever a version changes. *Last reviewed: 2026-12-08.*
      dependency table in `BUILDME.md` ("How to Build Client jar").
    - For the OpenAPI Generator, bump `plugin.org.openapi.generator`, then regenerate all clients
      (`make build`, see task 2) and run every language's tests. Also compare each language's
-     `-Ppreview` output with the protected files (e.g. Go `configuration.go`, TypeScript `servers.ts`,
-     `package.json`, `tsconfig.json`) for changes worth merging by hand.
+     `-Ppreview` output with the protected build files (e.g. TypeScript `package.json`/`tsconfig.json`,
+     Java `build.gradle`) for changes worth merging by hand.
    - To verify: in `code-gen`, run `./gradlew clean build runDemo` with no deprecation warnings
      (`--warning-mode all`). In `java-examples`, run `./gradlew test`.
 3. **Python.**
@@ -107,7 +107,7 @@ Update this table whenever a version changes. *Last reviewed: 2026-12-08.*
 1. **Regenerate the clients.** Run `make build` from the repo root, or one line of it (e.g.
    `cd code-gen && ./gradlew buildPythonSdk`). Each task writes straight into its `*-examples` folder.
    Files listed in that folder's `.openapi-generator-ignore` (tests, README, build/config files,
-   customized sources) are left alone. Use `-PspecUrl=` to generate from a dev/QA/local server, or
+   etc.) are left alone. Use `-PspecUrl=` to generate from a dev/QA/local server, or
    `-Ppreview` to write to `code-gen/build/<language>` instead.
    - Review with `git diff`. The generator never deletes files, so remove files for models or endpoints
      the API dropped by hand.
@@ -134,6 +134,9 @@ Update this table whenever a version changes. *Last reviewed: 2026-12-08.*
 - The Java client jar is **thin**: its dependencies are listed in the POM (in `build/libs` and inside the
   jar) and in the `BUILDME.md` table. Keep them in sync.
 - `ClientDemo` (in `code-gen/src/demo`) is not part of the jar. Run it with `./gradlew runDemo` as a smoke test.
+- Tests in every language (and the curl/bash examples) call the API at `API_URL` (e.g.
+  `export API_URL=http://localhost:8082/api/v1`), defaulting to production. Each examples README has a
+  "Choosing the API URL" section saying where its tests read it.
 - Tests depend on live data. When an assertion breaks after a terminology release, check the API response
   before assuming the code is wrong.
 - `.openapi-generator/` metadata in each examples folder is gitignored.

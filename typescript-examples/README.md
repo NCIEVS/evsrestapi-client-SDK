@@ -18,9 +18,23 @@ Install the following dependencies via command line in the `typescript-examples`
 npm install jest
 ```
 
-### URLs Configuration per Operation
+## Choosing the API URL
 
-[`config.json`](config.json) lists the base urls for each environment currently supported. To change the environment in use simply edit the `currentEnvironment` to one of the other keys in the `baseUrls` json object. The repo as presented defaults to the `production` environment.
+The tests call the API at the URL in the `API_URL` environment variable, the same variable the
+[curl](../curl-examples/README.md) and [bash](../bash-examples/README.md) examples use. If it is not set,
+they use production. To set it explicitly, run this before the tests (or the `*_check.py` script):
+
+```bash
+export API_URL=https://api-evsrest.nci.nih.gov/api/v1
+```
+
+To test against another environment, set it to that URL instead (e.g. `http://localhost:8082/api/v1`).
+
+The trailing `/api/v1` is optional. NOTE: "dev" URLs are only accessible while behind the NIH firewall.
+The tests read it in `apis/testConfig.ts`.
+
+In your own code, the client uses production unless you give it another base URL (without `/api/v1`):
+`createConfiguration({ baseServer: new ServerConfiguration("http://localhost:8082", {}) })`.
 
 ## Test Running
 
@@ -67,7 +81,7 @@ The client code in this folder is generated from the EVSRESTAPI OpenAPI spec by 
 
 Or run `make build` from the repo root to regenerate every language. Generation writes straight into this
 folder. Files listed in [`.openapi-generator-ignore`](.openapi-generator-ignore) are never touched:
-the `*Test.test.ts` files, this README, `config.json`, `jest.config.js`, `package.json`/`package-lock.json`, `tsconfig.json`, and `servers.ts` (customized to read the base URL from `config.json`). Everything else that is generated gets overwritten, so **don't hand-edit generated files**.
+the `*Test.test.ts` files, this README, `apis/testConfig.ts`, `jest.config.js`, `package.json`/`package-lock.json`, and `tsconfig.json`. Everything else that is generated gets overwritten, so **don't hand-edit generated files**.
 To customize one, add it to `.openapi-generator-ignore` first.
 
 After regenerating:
@@ -75,9 +89,8 @@ After regenerating:
 1. Review the changes with `git diff`. New models or endpoints appear as new files. Files for models the
    API removed are **not** deleted automatically, so delete them by hand.
 2. Run the tests: `npx jest`
-3. If a newer generator changes `servers.ts`, which is protected, compare it with the preview output
-   (`-Ppreview`) and merge the changes by hand, keeping the `config.json` lookup. Likewise, check the
-   generator's `package.json`/`tsconfig.json` for new requirements (e.g. a newer TypeScript).
+3. Check the generator's `package.json`/`tsconfig.json` (in the `-Ppreview` output) for new requirements
+   (e.g. a newer TypeScript), since ours are protected.
 4. Add tests and README entries for new endpoints, following the existing ones.
 
 To preview the output without touching this folder, add `-Ppreview`; the result goes to

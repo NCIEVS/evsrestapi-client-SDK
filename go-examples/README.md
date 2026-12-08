@@ -16,35 +16,25 @@ go version
 go test -count=1 ./...
 ```
 
-### URLs Configuration per Operation
+## Choosing the API URL
 
-Each operation can use different server URL defined using `url` in [configuration.go](configuration.go#L87). This file includes a list of currently supported API environments. To change the environment used to run, set the url variable to the desired environment mentioned in the url mapping `baseUrls`
+The tests call the API at the URL in the `API_URL` environment variable, the same variable the
+[curl](../curl-examples/README.md) and [bash](../bash-examples/README.md) examples use. If it is not set,
+they use production. To set it explicitly, run this before the tests (or the `*_check.py` script):
 
-```go
-// Define base URLs for different environments
- baseUrls := map[string]string{
-  "development": "https://api-evsrest-dev.nci.nih.gov/",
-  "testing":     "https://api-evsrest-test.nci.nih.gov/m",
-  "production":  "https://api-evsrest.nci.nih.gov/",
-  "local":       "http://localhost:8082",
- }
-
- // define environment
- url := baseUrls["production"] // set API environment here
-
- cfg := &Configuration{
-  DefaultHeader: make(map[string]string),
-  UserAgent:     "OpenAPI-Generator/2.6.0/go",
-  Debug:         false,
-  Servers: ServerConfigurations{
-   {
-    URL:         url, // configuration built based on selected baseUrl
-    Description: "No description provided",
-   },
-  },
-  OperationServers: map[string]ServerConfigurations{},
- }
+```bash
+export API_URL=https://api-evsrest.nci.nih.gov/api/v1
 ```
+
+To test against another environment, set it to that URL instead (e.g. `http://localhost:8082/api/v1`).
+
+The trailing `/api/v1` is optional. NOTE: "dev" URLs are only accessible while behind the NIH firewall.
+The tests read it with `evs.APIURL()` (in `main.go`); the generated-client tests build their
+configuration in `testconfig_test.go`.
+
+In your own code, the client uses production unless you give it another base URL (without `/api/v1`):
+`configuration.Servers = evs.ServerConfigurations{{URL: "http://localhost:8082"}}` after
+`configuration := evs.NewConfiguration()`.
 
 ## Test Running
 
@@ -104,7 +94,7 @@ The client code in this folder is generated from the EVSRESTAPI OpenAPI spec by 
 
 Or run `make build` from the repo root to regenerate every language. Generation writes straight into this
 folder. Files listed in [`.openapi-generator-ignore`](.openapi-generator-ignore) are never touched:
-the `*_test.go` files, `main.go`, this README, `go.mod`/`go.sum`, and `configuration.go` (customized with the `baseUrls` environment map described above). Everything else that is generated gets overwritten, so **don't hand-edit generated files**.
+the `*_test.go` files, `main.go`, this README, and `go.mod`/`go.sum`. Everything else that is generated gets overwritten, so **don't hand-edit generated files**.
 To customize one, add it to `.openapi-generator-ignore` first.
 
 After regenerating:
@@ -112,9 +102,7 @@ After regenerating:
 1. Review the changes with `git diff`. New models or endpoints appear as new files. Files for models the
    API removed are **not** deleted automatically, so delete them by hand.
 2. Run the tests: `go test -count=1 ./...`
-3. If a newer generator changes `configuration.go`, which is protected, compare it with the preview output
-   (`-Ppreview`) and merge the changes by hand, keeping the `baseUrls` map.
-4. Add tests and README entries for new endpoints, following the existing ones.
+3. Add tests and README entries for new endpoints, following the existing ones.
 
 To preview the output without touching this folder, add `-Ppreview`; the result goes to
 `code-gen/build/go`. See [`code-gen/BUILDME.md`](../code-gen/BUILDME.md) for spec and version options.

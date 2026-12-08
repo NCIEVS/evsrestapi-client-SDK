@@ -8,7 +8,16 @@ This tutorial shows how to use bash scripts to access NCI Thesaurus content from
 - curl must be installled ([Download cURL](https://curl.haxx.se/dlwiz/))
 - jq must be installed ([Download jq](https://stedolan.github.io/jq/download/))
 
-The various scripts make use of the local `url.env` file to define the EVSRESTAPI endpoint that scripts will connect to.
+The scripts connect to the URL in the `API_URL` environment variable, the same variable the curl, Java, Python, Go and
+TypeScript examples use. If it is not set, they use production. To set it explicitly:
+
+```bash
+export API_URL=https://api-evsrest.nci.nih.gov/api/v1
+```
+
+To use another environment, set it to that URL instead (e.g. `http://localhost:8082/api/v1`).
+
+The scripts read it through the local `url.env` file. NOTE: "dev" URLs are only accessible while behind the NIH firewall.
 
 ## Test Scripts
 

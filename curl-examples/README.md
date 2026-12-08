@@ -12,6 +12,9 @@ The base API url for the EVSRESTAPI is:
 `export API_URL=https://api-evsrest.nci.nih.gov/api/v1`
 
 Run this command before the sample curl calls below as they expect $API_URL to be set.
+To use another environment, set it to that URL instead (e.g. `http://localhost:8082/api/v1`). The same
+variable selects the API for the bash, Java, Python, Go and TypeScript examples. `curl_check.py` uses
+`API_URL` too, defaulting to production.
 NOTE: "dev" URLs are only accessible while behind the NIH firewall.
 
 All the operations described here perform a GET request.
