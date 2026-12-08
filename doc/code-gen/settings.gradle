@@ -1,6 +1,4 @@
 plugins {
-    // Downloads a JDK 25 for the toolchain if one is not installed locally
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
     // Dependency/plugin versions live in versions.properties.
     // Run `./gradlew refreshVersions` to see available updates.
     // See https://jmfayard.github.io/refreshVersions

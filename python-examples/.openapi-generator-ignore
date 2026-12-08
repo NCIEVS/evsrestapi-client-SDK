@@ -1,5 +1,5 @@
 # Files the OpenAPI generator must NOT create or overwrite in this folder.
-# Used by `./gradlew buildPythonSdk` in code-gen (see code-gen/BUILDME.md). Patterns work like .gitignore.
+# Used by `./gradlew buildPythonSdk` in doc/code-gen (see doc/code-gen/README.md). Patterns work like .gitignore.
 #
 # If you customize a generated file, add it here so the next regeneration keeps your changes.
 

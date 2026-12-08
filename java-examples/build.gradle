@@ -1,12 +1,18 @@
 plugins {
     id 'idea'
     id 'eclipse'
-    id 'java'
+    id 'java-library'
+    id 'maven-publish'
     id 'com.diffplug.spotless' version '6.25.0'
 }
 
 group = 'gov.nih.nci.evs.api'
-version = '2.6.0'
+// Override with -PsdkVersion=2.6.0-SNAPSHOT (the default is synced from the root Makefile)
+version = findProperty('sdkVersion') ?: '2.6.0'
+
+// The client jar: build/libs/evsrestapi-java-client-<version>.jar (see README "Building the client jar")
+def clientArtifactId = 'evsrestapi-java-client'
+base { archivesName = clientArtifactId }
 
 repositories {
     mavenCentral()
@@ -14,6 +20,21 @@ repositories {
 
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(25) }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// Separate source set for ClientDemo so it is not packaged into the client jar
+sourceSets {
+    demo {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    demoImplementation.extendsFrom implementation
+    demoRuntimeOnly.extendsFrom runtimeOnly
 }
 
 tasks.register('execute', JavaExec) {
@@ -21,26 +42,100 @@ tasks.register('execute', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
 }
 
-ext {
-    jakarta_annotation_version = "3.0.0"
-}
-
+// Client dependencies. These are what users of the jar need: they are written into the POM and
+// listed in README.md ("Building the client jar"). If you change them, update that table too.
 dependencies {
-    implementation "com.fasterxml.jackson.core:jackson-databind:2.22.4"
+    // Exposed in the public API (ApiClient#getObjectMapper, Jackson annotations on models)
+    api "com.fasterxml.jackson.core:jackson-databind:2.22.4"
+    // Used internally by the generated ApiClient / JSON classes
     implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.22.4"
     implementation "org.openapitools:jackson-databind-nullable:0.2.13"
-    compileOnly "jakarta.annotation:jakarta.annotation-api:$jakarta_annotation_version"
-    implementation 'org.slf4j:slf4j-api:2.0.17'
-    runtimeOnly 'org.slf4j:slf4j-simple:2.0.17'
+    // Annotation-only dependency (@Nullable, @Nonnull, @Generated): needed to compile, not at runtime
+    compileOnly "jakarta.annotation:jakarta.annotation-api:3.0.0"
+
+    // Logging for the tests and ClientDemo only. The client itself does not log.
+    testImplementation 'org.slf4j:slf4j-api:2.0.17'
+    testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.17'
+    demoImplementation 'org.slf4j:slf4j-api:2.0.17'
+    demoRuntimeOnly 'org.slf4j:slf4j-simple:2.0.17'
 
     testImplementation platform('org.junit:junit-bom:5.14.5')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
 javadoc {
+    options.encoding = 'UTF-8'
+    // Generated code has incomplete javadoc; don't fail or spam warnings
     options.addStringOption('Xdoclint:none', '-quiet')
     options.tags = [ "http.response.details:a:Http Response Details" ]
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            artifactId = clientArtifactId
+            from components.java
+            pom {
+                name = 'EVSRESTAPI Java Client'
+                description = 'Java client for the NCI EVS REST API, generated from its OpenAPI specification.'
+                url = 'https://github.com/NCIEVS/evsrestapi-client-SDK'
+                licenses {
+                    license {
+                        name = 'See repository'
+                        url = 'https://github.com/NCIEVS/evsrestapi-client-SDK/blob/main/LICENSE'
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Embed the generated POM in the jar (like Maven does) so the dependency list travels with it
+def pomTask = tasks.named('generatePomFileForMavenPublication')
+tasks.named('jar', Jar) {
+    into("META-INF/maven/${project.group}/${clientArtifactId}") {
+        from(pomTask) { rename { 'pom.xml' } }
+    }
+    manifest {
+        attributes(
+            'Implementation-Title': clientArtifactId,
+            'Implementation-Version': project.version,
+            'Implementation-Vendor-Id': project.group
+        )
+    }
+}
+
+// Copy the POM next to the jar in build/libs, e.g. for `mvn install:install-file -DpomFile=...`
+def pomInLibs = layout.buildDirectory.file("libs/${clientArtifactId}-${version}.pom")
+def copyPom = tasks.register('copyPom') {
+    def pomFile = pomTask.map { it.destination }
+    inputs.file(pomFile)
+    outputs.file(pomInLibs)
+    doLast {
+        pomInLibs.get().asFile.bytes = pomFile.get().bytes
+    }
+}
+tasks.named('assemble') { dependsOn copyPom }
+
+// Copies the jars the client needs at runtime to build/libs/dependencies, for projects
+// that put jars on a classpath by hand instead of using Maven/Gradle.
+tasks.register('copyDependencies', Copy) {
+    group = 'build'
+    description = "Copies the client's runtime dependency jars to build/libs/dependencies."
+    from(configurations.runtimeClasspath)
+    into(layout.buildDirectory.dir('libs/dependencies'))
+}
+
+tasks.register('runDemo', JavaExec) {
+    group = 'application'
+    description = 'Runs ClientDemo (src/demo) against the live API using the client.'
+    classpath = sourceSets.demo.runtimeClasspath
+    mainClass = 'gov.nih.nci.evs.api.ClientDemo'
 }
 
 // Use spotless plugin to automatically format code, remove unused import, etc
@@ -77,7 +172,6 @@ test {
     // Always run tests, even when nothing changed.
     dependsOn 'cleanTest'
 
-    // Show test results.
     // Show test results.
     testLogging {
         events "passed", "skipped", "failed"

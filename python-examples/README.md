@@ -59,8 +59,9 @@ Note: `python_check.py` launches each README command in a separate `pytest` subp
 
 ## Regenerating this client
 
-The client code in this folder is generated from the EVSRESTAPI OpenAPI spec by the Gradle project in
-[`code-gen`](../code-gen/BUILDME.md). From `code-gen`, run:
+This section is for maintainers of this repository. The client code in this folder is generated from the
+EVSRESTAPI OpenAPI spec by the Gradle project in [`doc/code-gen`](../doc/code-gen/README.md).
+From `doc/code-gen`, run:
 
 ```bash
 ./gradlew buildPythonSdk
@@ -80,7 +81,7 @@ After regenerating:
 4. Add tests and README entries for new endpoints, following the existing ones.
 
 To preview the output without touching this folder, add `-Ppreview`; the result goes to
-`code-gen/build/python`. See [`code-gen/BUILDME.md`](../code-gen/BUILDME.md) for spec and version options.
+`doc/code-gen/build/python`. See [`doc/code-gen/README.md`](../doc/code-gen/README.md) for spec and version options.
 
 ## Sample Python Calls
 

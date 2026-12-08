@@ -1,6 +1,6 @@
 """Sync the project version from the root Makefile (VERSION=x.y.z) into every file that carries it.
 
-The Makefile is the single source of truth. code-gen stamps the version into newly generated code
+The Makefile is the single source of truth. doc/code-gen stamps the version into newly generated code
 automatically; this script updates the checked-in example code, build files and docs to match.
 
 Usage (from the repo root):
@@ -36,7 +36,7 @@ RULES = [
     # Java
     (r"^java-examples/src/main/java/.*/invoker/Configuration\.java$",
      rf'(public static final String VERSION = ")({V})(")'),
-    (r"^java-examples/build\.gradle$", rf"(?m)(^version = ')({V})(')"),
+    (r"^java-examples/build\.gradle$", rf"(?m)(^version = findProperty\('sdkVersion'\) \?: ')({V})(')"),
     # Python
     (r"^python-examples/setup\.py$", rf'(?m)(^VERSION = ")({V})(")'),
     (r"^python-examples/pyproject\.toml$", rf'(?m)(^version = ")({V})(")'),
@@ -45,10 +45,11 @@ RULES = [
     (r"^typescript-examples/package\.json$", rf'(\A\{{\s*"name": "evs",\s*"version": ")({V})(")'),
     (r"^typescript-examples/package-lock\.json$", rf'("name": "evs",\s*"version": ")({V})(")'),
     # Docs that show the Java client artifact
-    (r"^code-gen/BUILDME\.md$", rf"(evsrestapi-java-client[-:])({V})()"),
-    (r"^code-gen/BUILDME\.md$", rf"(<artifactId>evsrestapi-java-client</artifactId>\s*<version>)({V})(</version>)"),
-    (r"^code-gen/BUILDME\.md$", rf"(-PsdkVersion=)({V})()"),
-    (r"^code-gen/build\.gradle$", rf"(-PsdkVersion=)({V})()"),
+    (r"^java-examples/README\.md$", rf"(evsrestapi-java-client[-:])({V})()"),
+    (r"^java-examples/README\.md$", rf"(<artifactId>evsrestapi-java-client</artifactId>\s*<version>)({V})(</version>)"),
+    (r"^java-examples/README\.md$", rf"(-PsdkVersion=)({V})()"),
+    (r"^doc/code-gen/build\.gradle$", rf"(-PsdkVersion=)({V})()"),
+    (r"^java-examples/build\.gradle$", rf"(-PsdkVersion=)({V})()"),
     (r"^AGENTS\.md$", rf"(Current version: \*\*)({V})(\*\*)"),
 ]
 

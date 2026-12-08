@@ -1,6 +1,8 @@
 # EVSRESTAPI client SDK: Java Tutorial
 
 This tutorial shows how to use a locally defined Java client to interact with the EVSREST API.
+You can use the client code in this folder directly, or build it into a jar to use in your own project
+(see [Building the client jar](#building-the-client-jar)).
 
 ## Prerequisites
 
@@ -34,9 +36,103 @@ this directory.
 ./gradlew clean build -x test
 ```
 
-This will invoke Gradle to build the model objects and the clients themselves and then
-will also run the unit tests which demonstrate use of the client to make actual API
-calls against EVSRESTAPI.
+This builds the client and the client jar without running the tests. Leave off `-x test` to also run the
+unit tests, which demonstrate use of the client by making actual API calls against EVSRESTAPI.
+
+## Building the client jar
+
+The client can be built as a **thin** jar. It contains only the client classes (`gov.nih.nci.evs.api`,
+`.invoker` and `.model`), so the project that uses it must also supply the dependencies listed below.
+The tests and `ClientDemo` are not included.
+
+1. Open your terminal and cd to `java-examples`
+2. Execute `./gradlew assemble`
+3. The output is in `build/libs`:
+   - `evsrestapi-java-client-<version>.jar`: the client library
+   - `evsrestapi-java-client-<version>.pom`: Maven POM listing the dependencies
+     (the same POM is also inside the jar at `META-INF/maven/gov.nih.nci.evs.api/evsrestapi-java-client/pom.xml`)
+   - `evsrestapi-java-client-<version>-sources.jar` and `-javadoc.jar`
+
+The version is set in `build.gradle` (it matches the project version). Override it with
+`-PsdkVersion=2.6.0-SNAPSHOT`.
+
+To check that the client works, run `./gradlew runDemo`. It runs `src/demo/java/.../ClientDemo.java`, a
+short example of using the client, against the live API.
+
+### Requirements for using the jar
+
+- **Java 25 or later.** The classes are compiled for Java 25 (class file version 69) and will not load on
+  older JVMs.
+- **Runtime dependencies.** These must be on the classpath of the project that uses the jar:
+
+| Group                            | Artifact                    | Version | Notes                                                    |
+|----------------------------------|-----------------------------|---------|----------------------------------------------------------|
+| `com.fasterxml.jackson.core`     | `jackson-databind`          | 2.22.4  | Brings in `jackson-core` and `jackson-annotations`       |
+| `com.fasterxml.jackson.datatype` | `jackson-datatype-jsr310`   | 2.22.4  | Java date/time support                                   |
+| `org.openapitools`               | `jackson-databind-nullable` | 0.2.13  |                                                          |
+| `jakarta.annotation`             | `jakarta.annotation-api`    | 3.0.0   | Optional. Only used at compile time for the `@Nullable`/`@Nonnull`/`@Generated` annotations |
+
+The HTTP client is the JDK's built-in `java.net.http.HttpClient`, so no HTTP library is needed. The client
+does not log, so no SLF4J binding is needed.
+
+These versions are declared in `build.gradle` and written into the POM.
+**If you change them there, update this table.**
+
+There are three ways to supply the dependencies.
+
+**1. Install into Maven local, then depend on it (recommended).** Dependencies are resolved automatically.
+
+```bash
+./gradlew publishToMavenLocal
+```
+
+Maven:
+
+```xml
+<dependency>
+  <groupId>gov.nih.nci.evs.api</groupId>
+  <artifactId>evsrestapi-java-client</artifactId>
+  <version>2.6.0</version>
+</dependency>
+```
+
+Gradle (add `mavenLocal()` to `repositories`):
+
+```groovy
+implementation "gov.nih.nci.evs.api:evsrestapi-java-client:2.6.0"
+```
+
+**2. Use the jar directly and declare the dependencies yourself.** For example, in Gradle:
+
+```groovy
+implementation files("libs/evsrestapi-java-client-2.6.0.jar")
+implementation "com.fasterxml.jackson.core:jackson-databind:2.22.4"
+implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.22.4"
+implementation "org.openapitools:jackson-databind-nullable:0.2.13"
+```
+
+**3. Plain classpath (no build tool).** `./gradlew copyDependencies` copies the dependency jars into
+`build/libs/dependencies`:
+
+```bash
+java -cp "evsrestapi-java-client-2.6.0.jar:dependencies/*:." MyApp
+```
+
+### Deploying to a Maven repository
+
+Use the generated POM so the dependencies are recorded:
+
+```bash
+mvn deploy:deploy-file \
+  -Dfile=build/libs/evsrestapi-java-client-2.6.0.jar \
+  -DpomFile=build/libs/evsrestapi-java-client-2.6.0.pom \
+  -Dsources=build/libs/evsrestapi-java-client-2.6.0-sources.jar \
+  -Djavadoc=build/libs/evsrestapi-java-client-2.6.0-javadoc.jar \
+  -DrepositoryId=your-repo-id \
+  -Durl=https://your-repository-url/repository/path
+```
+
+**Note:** Replace `your-repo-id` and `https://your-repository-url/repository/path` with your own.
 
 ## Running the README Gradle test runner (java_check.py)
 
@@ -56,8 +152,9 @@ This directory includes a helper script that scans this `README.md` for `./gradl
 
 ## Regenerating this client
 
-The client code in this folder is generated from the EVSRESTAPI OpenAPI spec by the Gradle project in
-[`code-gen`](../code-gen/BUILDME.md). From `code-gen`, run:
+This section is for maintainers of this repository. The client code in this folder is generated from the
+EVSRESTAPI OpenAPI spec by the Gradle project in [`doc/code-gen`](../doc/code-gen/README.md).
+From `doc/code-gen`, run:
 
 ```bash
 ./gradlew buildJavaSdk
@@ -72,14 +169,15 @@ After regenerating:
 
 1. Review the changes with `git diff`. New models or endpoints appear as new files. Files for models the
    API removed are **not** deleted automatically, so delete them by hand.
-2. Run the tests: `./gradlew clean test` (from this folder). API changes such as new parameters or changed
+2. Run `./gradlew spotlessApply` (from this folder) to tidy the generated imports the way the checked-in
+   code has them, then run the tests: `./gradlew clean test`. API changes such as new parameters or changed
    types usually show up as test compile errors. Update the tests in `src/test/java` accordingly.
 3. Add tests and README entries for new endpoints, following the existing ones.
-4. Dependency versions in `build.gradle` should match the Java client jar's dependency table in
-   `code-gen/BUILDME.md`.
+4. If the generated code needs a new or newer dependency, update `build.gradle` (protected) and the
+   dependency table in [Building the client jar](#building-the-client-jar).
 
 To preview the output without touching this folder, add `-Ppreview`; the result goes to
-`code-gen/build/java`. See [`code-gen/BUILDME.md`](../code-gen/BUILDME.md) for spec and version options.
+`doc/code-gen/build/java`. See [`doc/code-gen/README.md`](../doc/code-gen/README.md) for spec and version options.
 
 ## Sample Java Calls
 

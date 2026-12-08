@@ -1,8 +1,10 @@
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
 
+// Maintainer tool: regenerates the clients in the top-level *-examples folders from the EVSRESTAPI
+// OpenAPI spec. Users don't need this; they use the examples folders directly (and build the Java
+// client jar from java-examples).
+
 plugins {
-    id "java-library"
-    id "maven-publish"
     id "org.openapi.generator"
 }
 
@@ -13,11 +15,11 @@ plugins {
 group = "gov.nih.nci.evs.api"
 // Version comes from the root Makefile (VERSION=x.y.z) so there is one place to bump it.
 // Override with: ./gradlew ... -PsdkVersion=2.6.0-SNAPSHOT
-def makefileVersion = (file("../Makefile").text =~ /(?m)^VERSION=(\S+)/)[0][1]
+def makefileVersion = (file("../../Makefile").text =~ /(?m)^VERSION=(\S+)/)[0][1]
 version = findProperty("sdkVersion") ?: makefileVersion
 
 def clientArtifactId = "evsrestapi-java-client"
-base { archivesName = clientArtifactId }
+def repoRoot = layout.projectDirectory.dir("../..")
 
 // ---------------------------------------------------------------------------
 // OpenAPI spec
@@ -73,131 +75,6 @@ def configureSpec = { GenerateTask t ->
     t.inputSpec.set(preparedSpec)
 }
 
-repositories {
-    mavenCentral()
-}
-
-// ---------------------------------------------------------------------------
-// Java library (the thin client jar)
-// ---------------------------------------------------------------------------
-
-java {
-    toolchain { languageVersion = JavaLanguageVersion.of(25) }
-    withSourcesJar()
-    withJavadocJar()
-}
-
-// Separate source set for the demo so it is not packaged into the library jar
-sourceSets {
-    demo {
-        compileClasspath += sourceSets.main.output
-        runtimeClasspath += sourceSets.main.output
-    }
-}
-
-configurations {
-    demoImplementation.extendsFrom implementation
-    demoRuntimeOnly.extendsFrom runtimeOnly
-}
-
-// Library dependencies. These are what consumers of the jar need; they are written into the
-// published POM / Gradle module metadata and listed in BUILDME.md ("How to Build Client jar").
-// If you change them here, update BUILDME.md too.
-dependencies {
-    // Exposed in the public API (ApiClient#getObjectMapper, Jackson annotations on models)
-    api "com.fasterxml.jackson.core:jackson-databind:_"
-    // Used internally by the generated ApiClient / JSON classes
-    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:_"
-    implementation "org.openapitools:jackson-databind-nullable:_"
-
-    // Annotation-only dependency (@Nullable, @Nonnull, @Generated): needed to compile, not at runtime
-    compileOnly "jakarta.annotation:jakarta.annotation-api:_"
-
-    // Demo only: logging API + a simple binding. The library itself does not log.
-    demoImplementation "org.slf4j:slf4j-api:_"
-    demoRuntimeOnly "org.slf4j:slf4j-simple:_"
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = "UTF-8"
-}
-
-tasks.named("javadoc", Javadoc) {
-    options.encoding = "UTF-8"
-    // Generated code has incomplete javadoc; don't fail or spam warnings
-    options.addStringOption("Xdoclint:none", "-quiet")
-}
-
-publishing {
-    publications {
-        maven(MavenPublication) {
-            artifactId = clientArtifactId
-            from components.java
-            pom {
-                name = "EVSRESTAPI Java Client"
-                description = "Java client for the NCI EVS REST API, generated from its OpenAPI specification."
-                url = "https://github.com/NCIEVS/evsrestapi-client-SDK"
-                licenses {
-                    license {
-                        name = "See repository"
-                        url = "https://github.com/NCIEVS/evsrestapi-client-SDK/blob/main/LICENSE"
-                    }
-                }
-            }
-        }
-    }
-}
-
-// Embed the generated POM in the jar (like Maven does) so the dependency list travels with it
-def pomTask = tasks.named("generatePomFileForMavenPublication")
-tasks.named("jar", Jar) {
-    into("META-INF/maven/${project.group}/${clientArtifactId}") {
-        from(pomTask) { rename { "pom.xml" } }
-    }
-    manifest {
-        attributes(
-            "Implementation-Title": clientArtifactId,
-            "Implementation-Version": project.version,
-            "Implementation-Vendor-Id": project.group
-        )
-    }
-}
-
-// Copy the POM next to the jar in build/libs, e.g. for `mvn install:install-file -DpomFile=...`
-def pomInLibs = layout.buildDirectory.file("libs/${clientArtifactId}-${version}.pom")
-def copyPom = tasks.register("copyPom") {
-    def pomFile = pomTask.map { it.destination }
-    inputs.file(pomFile)
-    outputs.file(pomInLibs)
-    doLast {
-        pomInLibs.get().asFile.bytes = pomFile.get().bytes
-    }
-}
-tasks.named("assemble") { dependsOn copyPom }
-
-// Copies the jars the client needs at runtime to build/libs/dependencies, for projects
-// that drop jars onto a classpath by hand instead of using Maven/Gradle.
-tasks.register("copyDependencies", Copy) {
-    group = "build"
-    description = "Copies the client's runtime dependency jars to build/libs/dependencies."
-    from(configurations.runtimeClasspath)
-    into(layout.buildDirectory.dir("libs/dependencies"))
-}
-
-// Kept for compatibility with existing instructions: builds the jar, sources/javadoc jars and the POM
-tasks.register("makeGeneratedJavaSdkJar") {
-    group = "build"
-    description = "Builds the thin client jar (plus sources, javadoc and POM) into build/libs."
-    dependsOn("assemble")
-}
-
-tasks.register("runDemo", JavaExec) {
-    group = "application"
-    description = "Runs ClientDemo against the live API using the built client."
-    classpath = sourceSets.demo.runtimeClasspath
-    mainClass = "gov.nih.nci.evs.api.ClientDemo"
-}
-
 // ---------------------------------------------------------------------------
 // Code generation
 // ---------------------------------------------------------------------------
@@ -207,7 +84,7 @@ tasks.register("runDemo", JavaExec) {
 // generator must not touch (tests, READMEs, build/config files, customized sources). Review the
 // result with `git diff`.
 //
-//   -Ppreview   generate into code-gen/build/<language> instead, without touching the examples
+//   -Ppreview   generate into doc/code-gen/build/<language> instead, without touching the examples
 //
 // Note: the generator only adds and overwrites files. If the API drops a model or endpoint,
 // delete its old file from the examples folder by hand (compare with .openapi-generator/FILES).
@@ -221,7 +98,7 @@ def configureOutput = { GenerateTask t, String lang ->
         t.cleanupOutput.set(true)
     } else {
         // Never clean an examples folder: it holds the hand-maintained files too
-        t.outputDir.set(layout.projectDirectory.dir("../${lang}-examples"))
+        t.outputDir.set(repoRoot.dir("${lang}-examples"))
         t.cleanupOutput.set(false)
     }
     // Writes outside the build dir; always run when asked
@@ -252,30 +129,16 @@ def javaGeneratorSettings = { GenerateTask t ->
     ])
 }
 
-// Sources for the client jar: a clean generation in build/, independent of java-examples
-def generateJavaLibrary = tasks.register("generateJavaLibrary", GenerateTask) {
-    description = "Generates the Java client sources compiled into the client jar (build/java-library)."
-    javaGeneratorSettings(it)
-    outputDir.set(layout.buildDirectory.dir("java-library"))
-    cleanupOutput.set(true)
-    // Only the sources are needed for the jar
-    globalProperties.set([apis: "", models: "", supportingFiles: "", apiTests: "false", modelTests: "false",
-                          apiDocs: "false", modelDocs: "false"])
-}
-
-// Compile the generated sources as part of this library
-sourceSets.main.java.srcDir(generateJavaLibrary.map { layout.buildDirectory.dir("java-library/src/main/java").get() })
-
 tasks.register("buildJavaSdk", GenerateTask) {
     group = "openapi tools"
-    description = "Generates the Java client into ../java-examples."
+    description = "Generates the Java client into java-examples."
     javaGeneratorSettings(it)
     configureOutput(it, "java")
 }
 
 tasks.register("buildPythonSdk", GenerateTask) {
     group = "openapi tools"
-    description = "Generates the Python client into ../python-examples."
+    description = "Generates the Python client into python-examples."
     configureSpec(it)
     configureOutput(it, "python")
     generatorName.set("python")
@@ -292,7 +155,7 @@ tasks.register("buildPythonSdk", GenerateTask) {
 
 tasks.register("buildTypescriptSdk", GenerateTask) {
     group = "openapi tools"
-    description = "Generates the TypeScript client into ../typescript-examples."
+    description = "Generates the TypeScript client into typescript-examples."
     configureSpec(it)
     configureOutput(it, "typescript")
     generatorName.set("typescript")
@@ -309,7 +172,7 @@ tasks.register("buildTypescriptSdk", GenerateTask) {
 
 tasks.register("buildGoSdk", GenerateTask) {
     group = "openapi tools"
-    description = "Generates the Go client into ../go-examples."
+    description = "Generates the Go client into go-examples."
     configureSpec(it)
     configureOutput(it, "go")
     generatorName.set("go")

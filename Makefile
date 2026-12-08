@@ -12,15 +12,15 @@ resample:
 	cd curl-examples && $(PYTHON) curl_check.py
 	cd bash-examples && $(PYTHON) bash_check.py
 
-# Regenerate each client library into its *-examples folder from the live API spec,
-# then build the Java client jar (code-gen/build/libs). Run any single line on its own as needed.
+# Maintainers: regenerate each client library into its *-examples folder from the live API spec,
+# then build the Java client jar (java-examples/build/libs). Run any single line on its own as needed.
 # Review the changes with `git diff` and run the tests (see AGENTS.md).
 build:
-	cd code-gen && ./gradlew buildJavaSdk
-	cd code-gen && ./gradlew buildPythonSdk
-	cd code-gen && ./gradlew buildGoSdk
-	cd code-gen && ./gradlew buildTypescriptSdk
-	cd code-gen && ./gradlew makeGeneratedJavaSdkJar
+	cd doc/code-gen && ./gradlew buildJavaSdk
+	cd doc/code-gen && ./gradlew buildPythonSdk
+	cd doc/code-gen && ./gradlew buildGoSdk
+	cd doc/code-gen && ./gradlew buildTypescriptSdk
+	cd java-examples && ./gradlew assemble
 
 # Re-run tests across other cases
 test:
@@ -29,11 +29,11 @@ test:
 	cd python-examples && $(PYTHON) python_check.py
 	cd java-examples && $(PYTHON) java_check.py
 
-# Sync VERSION into example code, build files and docs (see scripts/sync_version.py)
+# Sync Makefile VERSION into example code, build files and docs (see scripts/sync_version.py)
 sync-version:
 	$(PYTHON) scripts/sync_version.py
 
-# Fail if any file is out of sync with VERSION
+# Fail if any file is out of sync with Makefile VERSION
 check-version:
 	$(PYTHON) scripts/sync_version.py --check
 
