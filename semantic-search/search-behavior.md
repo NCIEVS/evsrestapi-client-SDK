@@ -1,7 +1,12 @@
 # Shared search behavior
 
 These examples apply the common query endpoint behavior to the same NCIt role
-query used in [Roles](roles.md). This is a review draft: payload capture is pending.
+query used in [Roles](roles.md). Every curl example below has a captured HTTP response.
+
+Samples were captured on 2026-12-08 from a local EVSRESTAPI 2.6.0.RELEASE build
+dated 2026-12-04 with NCIt 25.12e. Files include the observed HTTP status and
+headers followed by response JSON formatted for readability. Dates and timings
+vary between requests.
 
 Set `API_URL` to a deployment supporting the query endpoint, including `/api/v1`.
 Every variation changes one URL parameter relative to **Base search**, unless
@@ -22,7 +27,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-base.txt`](samples/curl/search-base.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-base.txt`](samples/curl/search-base.txt).
 
 ## Second page
 
@@ -39,7 +44,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-offset-five.txt`](samples/curl/search-offset-five.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-offset-five.txt`](samples/curl/search-offset-five.txt).
 
 ## One result per page
 
@@ -56,7 +61,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-page-size-one.txt`](samples/curl/search-page-size-one.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-page-size-one.txt`](samples/curl/search-page-size-one.txt).
 
 ## Ten results per page
 
@@ -73,7 +78,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-page-size-ten.txt`](samples/curl/search-page-size-ten.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-page-size-ten.txt`](samples/curl/search-page-size-ten.txt).
 
 ## One thousand results per page
 
@@ -90,7 +95,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-page-size-thousand.txt`](samples/curl/search-page-size-thousand.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-page-size-thousand.txt`](samples/curl/search-page-size-thousand.txt).
 
 ## Default offset
 
@@ -107,7 +112,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-default-offset.txt`](samples/curl/search-default-offset.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-default-offset.txt`](samples/curl/search-default-offset.txt).
 
 ## Default page size
 
@@ -124,7 +129,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-default-page-size.txt`](samples/curl/search-default-page-size.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-default-page-size.txt`](samples/curl/search-default-page-size.txt).
 
 ## Default returned fields
 
@@ -141,11 +146,11 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-default-include.txt`](samples/curl/search-default-include.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-default-include.txt`](samples/curl/search-default-include.txt).
 
 ## Summary returned fields
 
-Change only `include` to `summary`. Expect HTTP 200. Summary can include synonyms and definitions, while roles remain excluded. The shared behavior tests verify synonyms on a known matching concept; empty optional fields may be omitted.
+Change only `include` to `summary`. Expect HTTP 200. Summary can include synonyms and definitions, while roles remain excluded. The captured page includes synonyms. Empty optional fields may be omitted.
 
 ```bash
 curl --silent --show-error --include \
@@ -158,7 +163,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-include-summary.txt`](samples/curl/search-include-summary.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-include-summary.txt`](samples/curl/search-include-summary.txt).
 
 ## Full returned fields
 
@@ -175,11 +180,11 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-include-full.txt`](samples/curl/search-include-full.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-include-full.txt`](samples/curl/search-include-full.txt).
 
 ## All returned fields
 
-Change only `include` to `*`. Expect HTTP 200. This permits additional hierarchy fields; the shared behavior tests verify ancestors on a known matching concept. Empty optional fields may be omitted. Raw search highlights are excluded for all include choices.
+Change only `include` to `*`. Expect HTTP 200. This permits additional hierarchy fields; the captured page includes ancestors. Empty optional fields may be omitted. Raw search highlights are excluded for all include choices.
 
 ```bash
 curl --silent --show-error --include \
@@ -192,7 +197,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-include-all.txt`](samples/curl/search-include-all.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-include-all.txt`](samples/curl/search-include-all.txt).
 
 ## Invalid page size
 
@@ -209,7 +214,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-invalid-page-size.txt`](samples/curl/search-invalid-page-size.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-invalid-page-size.txt`](samples/curl/search-invalid-page-size.txt).
 
 ## Page ending at the result window
 
@@ -226,7 +231,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-window-edge.txt`](samples/curl/search-window-edge.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-window-edge.txt`](samples/curl/search-window-edge.txt).
 
 ## Page ending beyond the result window
 
@@ -243,7 +248,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-window-exceeded.txt`](samples/curl/search-window-exceeded.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-window-exceeded.txt`](samples/curl/search-window-exceeded.txt).
 
 ## Missing node type
 
@@ -259,16 +264,16 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-missing-type.txt`](samples/curl/search-missing-type.txt) — **capture pending**.
+See sample payload in [`samples/curl/search-missing-type.txt`](samples/curl/search-missing-type.txt).
 
 ## Query nesting limits
 
-These structural limits belong to the shared endpoint. The existing tests wrap a
-fixed leaf query in `Not` nodes and change only nesting depth:
+These structural limits belong to the shared endpoint. Additional HTTP checks wrapped the same
+fixed leaf query in `Not` nodes and changed only nesting depth:
 
 - Query depth 10 is accepted; depth 11 returns HTTP 400 naming the depth limit.
   A leaf counts as depth 1.
-- The tests exercise the JSON parser's nesting limit of 1000. At that boundary,
+- The HTTP checks confirmed the JSON parser's nesting limit of 1000. At that boundary,
   the body passes parsing but fails the stricter query-depth check. Past the
   parser limit, HTTP 400 identifies the JSON nesting limit.
 

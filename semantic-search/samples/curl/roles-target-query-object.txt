@@ -1,9 +1,13 @@
-CAPTURE PENDING — no API response has been captured.
+HTTP/1.1 400
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 23:14:58 GMT
+Connection: close
 
-Request body:
-{"type": "HasRole", "role": "R38", "target": {"type": "Exact", "term": "C3224"}}
-
-Baseline: **Role by code with target code**. Change only target to a query object. Expected HTTP 400: target accepts a plain name/code string or null, not another query node.
-
-The documented expected status is code-verified, not an observed API result.
-Any direct index observations are identified in roles.md and are not an API payload.
+{
+  "timestamp": 1796771698581,
+  "status": 400,
+  "error": "Bad Request",
+  "message": "JSON parse error: Cannot deserialize value of type `java.lang.String` from Object value (token `JsonToken.START_OBJECT`)",
+  "path": "/api/v1/concept/ncit/search"
+}

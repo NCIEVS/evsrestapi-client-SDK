@@ -1,17 +1,290 @@
-CAPTURE PENDING — no API response has been captured.
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 23:14:57 GMT
 
-One thousand results per page
-
-Change only `pageSize` to `1000`. Expect HTTP 200 with at most 1000 concepts. This is the maximum page size for NCIt.
-
-Request:
-curl --silent --show-error --include \
-  "$API_URL/concept/ncit/search?fromRecord=0&pageSize=1000&include=minimal" \
-  --header 'Content-Type: application/json' \
-  --data '{
-  "type": "HasRole",
-  "role": "R38",
-  "target": "C3224"
-}'
-
-The expected behavior is based on implementation and existing test assertions, not an executed API capture.
+{
+  "total": 30,
+  "timeTaken": 17,
+  "parameters": {
+    "type": "contains",
+    "include": "minimal",
+    "fromRecord": 0,
+    "pageSize": 1000,
+    "terminology": [
+      "ncit"
+    ]
+  },
+  "concepts": [
+    {
+      "code": "C24561",
+      "name": "LTBP2 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C21261",
+      "name": "MCAM Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C21389",
+      "name": "CRYBG1 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C21470",
+      "name": "CSAG2 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C24316",
+      "name": "CSPG4 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C20765",
+      "name": "KISS1 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C28629",
+      "name": "MLANA Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C51270",
+      "name": "LTBP2 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C52547",
+      "name": "RAB8A wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C52436",
+      "name": "CSPG4 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C51014",
+      "name": "XRCC3 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C18336",
+      "name": "RAB8A Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C81903",
+      "name": "CSAG3 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C81904",
+      "name": "CSAG3 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C80700",
+      "name": "MIRLET7A1 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C80701",
+      "name": "MIRLET7A3 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C80702",
+      "name": "MIRLET7B Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C81853",
+      "name": "MIRLET7B wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C81825",
+      "name": "MIRLET7A1 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C81826",
+      "name": "MIRLET7A3 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C81756",
+      "name": "MIR221 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C54313",
+      "name": "MLANA wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C54542",
+      "name": "CSAG2 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C54321",
+      "name": "CRYBG1 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C54308",
+      "name": "MCAM wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C54288",
+      "name": "KISS1 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C20335",
+      "name": "XRCC3 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C82171",
+      "name": "MIR221 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C82885",
+      "name": "DCT Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C82886",
+      "name": "DCT wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    }
+  ]
+}

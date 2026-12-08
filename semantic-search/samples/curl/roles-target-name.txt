@@ -1,9 +1,110 @@
-CAPTURE PENDING — no API response has been captured.
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 23:14:58 GMT
 
-Request body:
-{"type": "HasRole", "role": "Gene_Associated_With_Disease", "target": "melanoma"}
-
-Baseline: **Role by name without target**. Add only target to ask for genes associated with diseases whose stored target name contains the indexed word melanoma. Expected HTTP 200. Direct index total: 32.
-
-The documented expected status is code-verified, not an observed API result.
-Any direct index observations are identified in roles.md and are not an API payload.
+{
+  "total": 32,
+  "timeTaken": 15,
+  "parameters": {
+    "type": "contains",
+    "include": "minimal",
+    "fromRecord": 0,
+    "pageSize": 10,
+    "terminology": [
+      "ncit"
+    ]
+  },
+  "concepts": [
+    {
+      "code": "C24561",
+      "name": "LTBP2 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C21261",
+      "name": "MCAM Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C21389",
+      "name": "CRYBG1 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C21470",
+      "name": "CSAG2 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C24316",
+      "name": "CSPG4 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C20765",
+      "name": "KISS1 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C28629",
+      "name": "MLANA Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C51270",
+      "name": "LTBP2 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C52547",
+      "name": "RAB8A wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C52436",
+      "name": "CSPG4 wt Allele",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    }
+  ]
+}

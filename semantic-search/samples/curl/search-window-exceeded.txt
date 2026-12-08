@@ -1,17 +1,13 @@
-CAPTURE PENDING — no API response has been captured.
+HTTP/1.1 400
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 23:14:58 GMT
+Connection: close
 
-Page ending beyond the result window
-
-Change only `fromRecord` to `299996`. With page size 5 the page exceeds the window. Expect HTTP 400 with an error naming the 300000 limit.
-
-Request:
-curl --silent --show-error --include \
-  "$API_URL/concept/ncit/search?fromRecord=299996&pageSize=5&include=minimal" \
-  --header 'Content-Type: application/json' \
-  --data '{
-  "type": "HasRole",
-  "role": "R38",
-  "target": "C3224"
-}'
-
-The expected behavior is based on implementation and existing test assertions, not an executed API capture.
+{
+  "timestamp": 1796771698215,
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Parameters 'fromRecord' + 'pageSize' must be at most 300000, the furthest a search can page = 300001",
+  "path": "/api/v1/concept/ncit/search"
+}

@@ -1,17 +1,731 @@
-CAPTURE PENDING — no API response has been captured.
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 23:14:58 GMT
 
-Full returned fields
-
-Change only `include` to `full`. Expect HTTP 200. Matching roles are returned; paths, ancestors, descendants, and extensions remain excluded.
-
-Request:
-curl --silent --show-error --include \
-  "$API_URL/concept/ncit/search?fromRecord=0&pageSize=5&include=full" \
-  --header 'Content-Type: application/json' \
-  --data '{
-  "type": "HasRole",
-  "role": "R38",
-  "target": "C3224"
-}'
-
-The expected behavior is based on implementation and existing test assertions, not an executed API capture.
+{
+  "total": 30,
+  "timeTaken": 21,
+  "parameters": {
+    "type": "contains",
+    "include": "full",
+    "fromRecord": 0,
+    "pageSize": 5,
+    "terminology": [
+      "ncit"
+    ]
+  },
+  "concepts": [
+    {
+      "code": "C24561",
+      "name": "LTBP2 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true,
+      "synonyms": [
+        {
+          "name": "LTBP2",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "HGNC",
+          "code": "HGNC:6715"
+        },
+        {
+          "name": "Latent Transforming Growth Factor Beta Binding Protein 2 Gene",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "LTBP2",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "LTBP2 Gene",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "LTBP2 Gene",
+          "type": "Preferred_Name",
+          "typeCode": "P108"
+        }
+      ],
+      "definitions": [
+        {
+          "definition": "This gene is involved in extracellular matrix interactions and in cellular adhesion.",
+          "code": "P97",
+          "type": "DEFINITION",
+          "source": "NCI"
+        }
+      ],
+      "properties": [
+        {
+          "code": "P369",
+          "type": "HGNC_ID",
+          "value": "HGNC:6715"
+        },
+        {
+          "code": "P366",
+          "type": "Legacy Concept Name",
+          "value": "LTBP2_Gene"
+        },
+        {
+          "code": "P100",
+          "type": "OMIM_Number",
+          "value": "602091"
+        },
+        {
+          "code": "P106",
+          "type": "Semantic_Type",
+          "value": "Gene or Genome"
+        },
+        {
+          "code": "P207",
+          "type": "UMLS_CUI",
+          "value": "C1334351"
+        }
+      ],
+      "children": [
+        {
+          "code": "C51270",
+          "name": "LTBP2 wt Allele",
+          "leaf": true
+        }
+      ],
+      "parents": [
+        {
+          "code": "C21295",
+          "name": "Ligand Binding Protein Gene"
+        }
+      ],
+      "inverseAssociations": [
+        {
+          "code": "A13",
+          "type": "Related_To_Genetic_Biomarker",
+          "relatedCode": "C85226",
+          "relatedName": "Weill-Marchesani Syndrome"
+        }
+      ],
+      "roles": [
+        {
+          "code": "R41",
+          "type": "Gene_Found_In_Organism",
+          "relatedCode": "C14225",
+          "relatedName": "Human"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C16395",
+          "relatedName": "Intercellular Communication Process"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C20139",
+          "relatedName": "Ligand Binding"
+        },
+        {
+          "code": "R38",
+          "type": "Gene_Associated_With_Disease",
+          "relatedCode": "C3224",
+          "relatedName": "Melanoma"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C18469",
+          "relatedName": "Protein-Protein Interaction"
+        }
+      ],
+      "inverseRoles": [
+        {
+          "code": "R54",
+          "type": "Gene_Product_Encoded_By_Gene",
+          "relatedCode": "C26331",
+          "relatedName": "Latent-Transforming Growth Factor Beta-Binding Protein 2"
+        }
+      ]
+    },
+    {
+      "code": "C21261",
+      "name": "MCAM Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true,
+      "synonyms": [
+        {
+          "name": "MCAM",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "HGNC",
+          "code": "HGNC:6934"
+        },
+        {
+          "name": "MCAM",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "MCAM Gene",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "Melanoma Cell Adhesion Molecule Gene",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "MCAM Gene",
+          "type": "Preferred_Name",
+          "typeCode": "P108"
+        }
+      ],
+      "definitions": [
+        {
+          "definition": "This gene plays a role in cell adhesion and receptor signaling.",
+          "code": "P97",
+          "type": "DEFINITION",
+          "source": "NCI"
+        }
+      ],
+      "properties": [
+        {
+          "code": "P369",
+          "type": "HGNC_ID",
+          "value": "HGNC:6934"
+        },
+        {
+          "code": "P366",
+          "type": "Legacy Concept Name",
+          "value": "MCAM_Gene"
+        },
+        {
+          "code": "P100",
+          "type": "OMIM_Number",
+          "value": "155735"
+        },
+        {
+          "code": "P106",
+          "type": "Semantic_Type",
+          "value": "Gene or Genome"
+        },
+        {
+          "code": "P207",
+          "type": "UMLS_CUI",
+          "value": "C1334487"
+        }
+      ],
+      "children": [
+        {
+          "code": "C54308",
+          "name": "MCAM wt Allele",
+          "leaf": true
+        }
+      ],
+      "parents": [
+        {
+          "code": "C20988",
+          "name": "Cell Adhesion Molecule Gene"
+        }
+      ],
+      "roles": [
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C41514",
+          "relatedName": "Cell Adhesion Process"
+        },
+        {
+          "code": "R41",
+          "type": "Gene_Found_In_Organism",
+          "relatedCode": "C14225",
+          "relatedName": "Human"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C20139",
+          "relatedName": "Ligand Binding"
+        },
+        {
+          "code": "R38",
+          "type": "Gene_Associated_With_Disease",
+          "relatedCode": "C3224",
+          "relatedName": "Melanoma"
+        }
+      ],
+      "inverseRoles": [
+        {
+          "code": "R54",
+          "type": "Gene_Product_Encoded_By_Gene",
+          "relatedCode": "C17313",
+          "relatedName": "Cell Surface Glycoprotein MUC18"
+        }
+      ]
+    },
+    {
+      "code": "C21389",
+      "name": "CRYBG1 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true,
+      "synonyms": [
+        {
+          "name": "CRYBG1",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "HGNC",
+          "code": "HGNC:356"
+        },
+        {
+          "name": "AIM1",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "CRYBG1",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "CRYBG1 Gene",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "Crystallin Beta-Gamma Domain Containing 1 Gene",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "CRYBG1 Gene",
+          "type": "Preferred_Name",
+          "typeCode": "P108"
+        }
+      ],
+      "definitions": [
+        {
+          "definition": "This gene plays a role in tumor suppression.",
+          "code": "P97",
+          "type": "DEFINITION",
+          "source": "NCI"
+        }
+      ],
+      "properties": [
+        {
+          "code": "P369",
+          "type": "HGNC_ID",
+          "value": "HGNC:356"
+        },
+        {
+          "code": "P366",
+          "type": "Legacy Concept Name",
+          "value": "AIM1_Gene"
+        },
+        {
+          "code": "P100",
+          "type": "OMIM_Number",
+          "value": "601797"
+        },
+        {
+          "code": "P106",
+          "type": "Semantic_Type",
+          "value": "Gene or Genome"
+        },
+        {
+          "code": "P207",
+          "type": "UMLS_CUI",
+          "value": "C1366649"
+        }
+      ],
+      "children": [
+        {
+          "code": "C54321",
+          "name": "CRYBG1 wt Allele",
+          "leaf": true
+        }
+      ],
+      "parents": [
+        {
+          "code": "C21295",
+          "name": "Ligand Binding Protein Gene"
+        }
+      ],
+      "roles": [
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C40795",
+          "relatedName": "Cytoskeletal Process"
+        },
+        {
+          "code": "R41",
+          "type": "Gene_Found_In_Organism",
+          "relatedCode": "C14225",
+          "relatedName": "Human"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C20139",
+          "relatedName": "Ligand Binding"
+        },
+        {
+          "code": "R38",
+          "type": "Gene_Associated_With_Disease",
+          "relatedCode": "C3224",
+          "relatedName": "Melanoma"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C18963",
+          "relatedName": "Protein-Carbohydrate Interaction"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C18469",
+          "relatedName": "Protein-Protein Interaction"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C26040",
+          "relatedName": "Tumor Suppression"
+        }
+      ],
+      "inverseRoles": [
+        {
+          "code": "R54",
+          "type": "Gene_Product_Encoded_By_Gene",
+          "relatedCode": "C21390",
+          "relatedName": "Beta/Gamma Crystallin Domain-Containing Protein 1"
+        }
+      ]
+    },
+    {
+      "code": "C21470",
+      "name": "CSAG2 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true,
+      "synonyms": [
+        {
+          "name": "CSAG2",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "HGNC",
+          "code": "HGNC:16847"
+        },
+        {
+          "name": "CSAG Family Member 2 Gene",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "CSAG2",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "CSAG2 Gene",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "CSAG2 Gene",
+          "type": "Preferred_Name",
+          "typeCode": "P108"
+        }
+      ],
+      "definitions": [
+        {
+          "definition": "This gene plays a role in the development of chemotherapy resistance.",
+          "code": "P97",
+          "type": "DEFINITION",
+          "source": "NCI"
+        }
+      ],
+      "properties": [
+        {
+          "code": "P369",
+          "type": "HGNC_ID",
+          "value": "HGNC:16847"
+        },
+        {
+          "code": "P366",
+          "type": "Legacy Concept Name",
+          "value": "TRAG3_Gene"
+        },
+        {
+          "code": "P100",
+          "type": "OMIM_Number",
+          "value": "301096"
+        },
+        {
+          "code": "P106",
+          "type": "Semantic_Type",
+          "value": "Gene or Genome"
+        },
+        {
+          "code": "P207",
+          "type": "UMLS_CUI",
+          "value": "C1539141"
+        }
+      ],
+      "children": [
+        {
+          "code": "C54542",
+          "name": "CSAG2 wt Allele",
+          "leaf": true
+        }
+      ],
+      "parents": [
+        {
+          "code": "C54306",
+          "name": "Tumor Antigen Gene"
+        }
+      ],
+      "roles": [
+        {
+          "code": "R41",
+          "type": "Gene_Found_In_Organism",
+          "relatedCode": "C14225",
+          "relatedName": "Human"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C17930",
+          "relatedName": "Immune Response Process"
+        },
+        {
+          "code": "R38",
+          "type": "Gene_Associated_With_Disease",
+          "relatedCode": "C3224",
+          "relatedName": "Melanoma"
+        },
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C18121",
+          "relatedName": "Tumorigenesis"
+        }
+      ],
+      "inverseRoles": [
+        {
+          "code": "R54",
+          "type": "Gene_Product_Encoded_By_Gene",
+          "relatedCode": "C30126",
+          "relatedName": "Chondrosarcoma-Associated Gene 2/3A Protein"
+        }
+      ]
+    },
+    {
+      "code": "C24316",
+      "name": "CSPG4 Gene",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true,
+      "synonyms": [
+        {
+          "name": "CSPG4 Gene",
+          "termType": "DN",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "CTRP"
+        },
+        {
+          "name": "CSPG4",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "HGNC",
+          "code": "HGNC:2466"
+        },
+        {
+          "name": "Chondroitin Sulfate Proteoglycan 4 (Melanoma-Associated) Gene",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "CSPG4",
+          "termType": "SY",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "CSPG4 Gene",
+          "termType": "PT",
+          "type": "FULL_SYN",
+          "typeCode": "P90",
+          "source": "NCI"
+        },
+        {
+          "name": "CSPG4 Gene",
+          "type": "Display_Name",
+          "typeCode": "P107"
+        },
+        {
+          "name": "CSPG4 Gene",
+          "type": "Preferred_Name",
+          "typeCode": "P108"
+        }
+      ],
+      "definitions": [
+        {
+          "definition": "This gene plays a role in cellular adhesion and cytoskeletal stabilization.",
+          "code": "P97",
+          "type": "DEFINITION",
+          "source": "NCI"
+        }
+      ],
+      "properties": [
+        {
+          "code": "P322",
+          "type": "Contributing_Source",
+          "value": "CTRP"
+        },
+        {
+          "code": "P369",
+          "type": "HGNC_ID",
+          "value": "HGNC:2466"
+        },
+        {
+          "code": "P366",
+          "type": "Legacy Concept Name",
+          "value": "CSPG4_Gene"
+        },
+        {
+          "code": "P100",
+          "type": "OMIM_Number",
+          "value": "601172"
+        },
+        {
+          "code": "P106",
+          "type": "Semantic_Type",
+          "value": "Gene or Genome"
+        },
+        {
+          "code": "P207",
+          "type": "UMLS_CUI",
+          "value": "C1332797"
+        }
+      ],
+      "children": [
+        {
+          "code": "C52436",
+          "name": "CSPG4 wt Allele",
+          "leaf": true
+        }
+      ],
+      "parents": [
+        {
+          "code": "C20744",
+          "name": "Structural Protein Gene"
+        }
+      ],
+      "associations": [
+        {
+          "code": "A8",
+          "type": "Concept_In_Subset",
+          "relatedCode": "C142799",
+          "relatedName": "CTRP Biomarker Terminology"
+        },
+        {
+          "code": "A8",
+          "type": "Concept_In_Subset",
+          "relatedCode": "C142800",
+          "relatedName": "CTRP Molecular Genetic Biomarker Terminology"
+        },
+        {
+          "code": "A8",
+          "type": "Concept_In_Subset",
+          "relatedCode": "C142801",
+          "relatedName": "CTRP Reference Gene Terminology"
+        },
+        {
+          "code": "A8",
+          "type": "Concept_In_Subset",
+          "relatedCode": "C116977",
+          "relatedName": "CTRP Terminology"
+        }
+      ],
+      "roles": [
+        {
+          "code": "R37",
+          "type": "Gene_Plays_Role_In_Process",
+          "relatedCode": "C20191",
+          "relatedName": "Cell-Matrix Adhesion Process"
+        },
+        {
+          "code": "R41",
+          "type": "Gene_Found_In_Organism",
+          "relatedCode": "C14225",
+          "relatedName": "Human"
+        },
+        {
+          "code": "R38",
+          "type": "Gene_Associated_With_Disease",
+          "relatedCode": "C3224",
+          "relatedName": "Melanoma"
+        }
+      ],
+      "inverseRoles": [
+        {
+          "code": "R54",
+          "type": "Gene_Product_Encoded_By_Gene",
+          "relatedCode": "C26083",
+          "relatedName": "Chondroitin Sulfate Proteoglycan 4"
+        }
+      ]
+    }
+  ]
+}
