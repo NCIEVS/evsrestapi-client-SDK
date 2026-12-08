@@ -27,7 +27,7 @@ results can change when the API's data changes (e.g. a new terminology release).
 
 | Path                   | What it is                                                                                     |
 |------------------------|------------------------------------------------------------------------------------------------|
-| `Makefile`             | **Project version** (`VERSION=`), `build` (maintainers: regenerate all clients + build the jar), `test`, `resample`, `sync-version`, `check-version`, release tagging |
+| `Makefile`             | **Project version** (`VERSION=`), `build` (maintainers: regenerate all clients), `jar` (build the Java client jar), `test` (run the tests/checkers and remake samples), `sync-version`, `check-version`, release tagging |
 | `doc/code-gen/`        | **Maintainer tool**: Gradle project that regenerates each client into its `*-examples` folder. Docs in `doc/code-gen/README.md` |
 | `java-examples/`       | Generated Java client + JUnit tests (`./gradlew test`). Also builds the thin client jar (`./gradlew assemble`); `ClientDemo` in `src/demo` |
 | `python-examples/`     | Generated Python client (`evs/`) + pytest tests (`tests/`)                                     |
@@ -131,7 +131,7 @@ Update this table whenever a version changes. *Last reviewed: 2026-12-08.*
    command there in the same format, because the `*_check.py` scripts find commands by parsing the READMEs.
    For curl/bash, add the command or script and README entry. For Postman/FHIR, add the request to the
    collection JSON.
-4. **Refresh the samples.** Run the language's `*_check.py` (or `make resample` for curl/bash), then
+4. **Refresh the samples.** Run the language's `*_check.py` (or `make test` for all of them), then
    `python3 sdk_check.py` for an overall summary.
 5. Run `make check-version` (regenerated code already has the right version; this catches stragglers).
 6. If the root README's use-case list changed, update it too.

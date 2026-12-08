@@ -173,6 +173,7 @@ def parse_args() -> Namespace:
 
 def main() -> int:
     args = parse_args()
+    print(f"API_URL: {os.environ.get('API_URL') or 'https://api-evsrest.nci.nih.gov/api/v1'}" + ("" if os.environ.get("API_URL") else " (default; API_URL is not set)"))
 
     results = [run_checker(*check, verbose=args.verbose) for check in SDK_CHECKS]
     print_summary(results)

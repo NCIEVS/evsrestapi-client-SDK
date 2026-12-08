@@ -137,6 +137,7 @@ def report_script_health():
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         print("This script ignores any command line arguments. Usage: python typescript_check.py")
+    print(f"API_URL: {os.environ.get('API_URL') or 'https://api-evsrest.nci.nih.gov/api/v1'}" + ("" if os.environ.get("API_URL") else " (default; API_URL is not set)"))
     
     # Verify Node.js is available
     check_node_installation()
@@ -144,3 +145,5 @@ if __name__ == "__main__":
     sections = process_markdown()
     run_sections(sections)
     report_script_health()
+    # Exit non-zero if any command failed, so make/CI notice
+    sys.exit(1 if unhealthy_scripts else 0)

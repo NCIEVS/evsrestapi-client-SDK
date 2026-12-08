@@ -19,7 +19,7 @@ Each language's README has a "Regenerating this client" section covering that la
 
 ## Regenerating the clients
 
-From the repo root, `make build` regenerates every client and builds the Java client jar. Each line of that
+From the repo root, `make build` regenerates every client (`make jar` then builds the Java client jar). Each line of that
 target runs one task, so you can also run them one at a time from `doc/code-gen`:
 
 | Task                           | Writes to                | Language notes                                                    |
