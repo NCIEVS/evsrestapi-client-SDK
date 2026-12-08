@@ -12,10 +12,10 @@ The scripts connect to the URL in the `API_URL` environment variable, the same v
 TypeScript examples use. If it is not set, they use production. To set it explicitly:
 
 ```bash
-export API_URL=https://api-evsrest.nci.nih.gov/api/v1
+export API_URL=https://api-evsrest.nci.nih.gov
 ```
 
-To use another environment, set it to that URL instead (e.g. `http://localhost:8082/api/v1`).
+To use another environment, set it to that URL instead (e.g. `http://localhost:8082`).
 
 The scripts read it through the local `url.env` file. NOTE: "dev" URLs are only accessible while behind the NIH firewall.
 

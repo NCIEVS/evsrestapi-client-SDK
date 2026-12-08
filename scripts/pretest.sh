@@ -42,7 +42,7 @@ check_version() {
 }
 
 echo "Checking the software needed by 'make test'"
-echo "API_URL: ${API_URL:-https://api-evsrest.nci.nih.gov/api/v1 (default; API_URL is not set)}"
+echo "API_URL: ${API_URL:-https://api-evsrest.nci.nih.gov (default; API_URL is not set)}"
 echo
 
 # --- Java (java-examples) ---------------------------------------------------

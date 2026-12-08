@@ -44,7 +44,7 @@ Each check exits non-zero if anything fails, so `make test` stops at the first f
 default is production):
 
 ```bash
-export API_URL=https://api-evsrest.nci.nih.gov/api/v1
+export API_URL=https://api-evsrest.nci.nih.gov
 ```
 
 Requirements: run `make pretest` to see what is missing. In short: Python 3 (`python3` on `PATH`) with the
@@ -115,7 +115,7 @@ in the technology approach used by that tutorial.
 
 All of the tutorials use an environment variable for the API URL of the deployment:
 
-- API_URL=<https://api-evsrest.nci.nih.gov/api/v1/>
+- `export API_URL=https://api-evsrest.nci.nih.gov`
 
 **[Back to top](#table-of-contents)**
 

@@ -144,7 +144,7 @@ Update this table whenever a version changes, and keep the minimums in `scripts/
   `build/libs` and inside the jar) and in the `java-examples/README.md` table. Keep them in sync.
 - `ClientDemo` (in `java-examples/src/demo`) is not part of the jar. Run it with `./gradlew runDemo` as a smoke test.
 - Tests in every language (and the curl/bash examples) call the API at `API_URL` (e.g.
-  `export API_URL=http://localhost:8082/api/v1`), defaulting to production. Each examples README has a
+  `export API_URL=http://localhost:8082`), defaulting to production. Each examples README has a
   "Choosing the API URL" section saying where its tests read it.
 - Tests depend on live data. When an assertion breaks after a terminology release, check the API response
   before assuming the code is wrong.

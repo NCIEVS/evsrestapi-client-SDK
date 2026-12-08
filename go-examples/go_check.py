@@ -118,7 +118,7 @@ def report_script_health():
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         print("This script ignores any command line arguments. Usage: python go_check.py")
-    print(f"API_URL: {os.environ.get('API_URL') or 'https://api-evsrest.nci.nih.gov/api/v1'}" + ("" if os.environ.get("API_URL") else " (default; API_URL is not set)"))
+    print(f"API_URL: {os.environ.get('API_URL') or 'https://api-evsrest.nci.nih.gov'}" + ("" if os.environ.get("API_URL") else " (default; API_URL is not set)"))
     check_go_installation()
     sections = process_markdown()
     run_sections(sections)

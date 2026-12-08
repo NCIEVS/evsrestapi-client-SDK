@@ -69,17 +69,23 @@ func ProcessDataPost(url string, query string) {
 }
 
 // DefaultAPIURL is used when API_URL is not set.
-const DefaultAPIURL = "https://api-evsrest.nci.nih.gov/api/v1"
+const DefaultAPIURL = "https://api-evsrest.nci.nih.gov"
 
-// APIURL returns the API_URL environment variable (the same variable the curl and bash
-// examples use, e.g. https://api-evsrest.nci.nih.gov/api/v1) without a trailing "/",
-// or DefaultAPIURL when it is not set.
-func APIURL() string {
+// APIHost returns the API_URL environment variable (the same variable the curl and bash
+// examples use, e.g. https://api-evsrest.nci.nih.gov), or DefaultAPIURL when it is not set,
+// without a trailing "/" (a trailing "/api/v1" is tolerated and removed).
+func APIHost() string {
 	url := strings.TrimSpace(os.Getenv("API_URL"))
 	if url == "" {
 		url = DefaultAPIURL
 	}
-	return strings.TrimRight(url, "/")
+	url = strings.TrimRight(url, "/")
+	return strings.TrimSuffix(url, "/api/v1")
+}
+
+// APIURL returns APIHost() + "/api/v1", the base for the raw HTTP examples.
+func APIURL() string {
+	return APIHost() + "/api/v1"
 }
 
 func main() {

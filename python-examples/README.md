@@ -28,15 +28,15 @@ The tests call the API at the URL in the `API_URL` environment variable, the sam
 they use production. To set it explicitly, run this before the tests (or the `*_check.py` script):
 
 ```bash
-export API_URL=https://api-evsrest.nci.nih.gov/api/v1
+export API_URL=https://api-evsrest.nci.nih.gov
 ```
 
-To test against another environment, set it to that URL instead (e.g. `http://localhost:8082/api/v1`).
+To test against another environment, set it to that URL instead (e.g. `http://localhost:8082`).
 
-The trailing `/api/v1` is optional. NOTE: "dev" URLs are only accessible while behind the NIH firewall.
+NOTE: "dev" URLs are only accessible while behind the NIH firewall.
 The tests read it in `tests/conftest.py` (the `api_client` fixture).
 
-In your own code, the client uses production unless you give it another base URL (without `/api/v1`):
+In your own code, the client uses production unless you give it another base URL:
 `ConceptEndpointsApi(evs.ApiClient(evs.Configuration(host="http://localhost:8082")))`.
 Timeouts can be set per call with `_request_timeout` (a number of seconds, or a `(connect, read)` tuple).
 

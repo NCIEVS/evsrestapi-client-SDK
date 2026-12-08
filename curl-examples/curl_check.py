@@ -5,8 +5,9 @@ import sys
 
 """This script reads the README.md file, extracts curl commands and corresponding sample files, executes the curl commands, checks that said commands run properly, and updates the sample files with the output."""
 
-# The API URL: the API_URL environment variable, or production when it is not set
-API_URL = (os.environ.get("API_URL") or "https://api-evsrest.nci.nih.gov/api/v1").rstrip("/")
+# The API URL: the API_URL environment variable, or production when it is not set. The README commands
+# add /api/v1 themselves; a trailing /api/v1 on API_URL is tolerated and removed.
+API_URL = re.sub(r"/api/v1/*$", "", (os.environ.get("API_URL") or "https://api-evsrest.nci.nih.gov").strip().rstrip("/"))
 
 healthy_scripts = []
 unhealthy_scripts = []
