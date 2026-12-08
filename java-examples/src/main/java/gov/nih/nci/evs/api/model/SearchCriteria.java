@@ -13,14 +13,24 @@
 
 package gov.nih.nci.evs.api.model;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.StringJoiner;
+import java.util.Objects;
+import java.util.Map;
+import java.util.HashMap;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import gov.nih.nci.evs.api.invoker.ApiClient;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
+import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
-import java.util.StringJoiner;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+
+import gov.nih.nci.evs.api.invoker.ApiClient;
 /**
  * Criteria for a search or find operation
  */
@@ -977,3 +987,4 @@ public class SearchCriteria {
     return joiner.toString();
   }
 }
+

@@ -27,7 +27,7 @@ results can change when the API's data changes (e.g. a new terminology release).
 
 | Path                   | What it is                                                                                     |
 |------------------------|------------------------------------------------------------------------------------------------|
-| `Makefile`             | **Project version** (`VERSION=`), `build` (maintainers: regenerate all clients), `jar` (build the Java client jar), `test` (run the tests/checkers and remake samples), `sync-version`, `check-version`, release tagging |
+| `Makefile`             | **Project version** (`VERSION=`), `build` (maintainers: regenerate all clients), `jar` (build the Java client jar), `pretest` (check required software), `test` (runs `pretest`, then every `test-<folder>` target, and remakes samples), `test-postman`/`test-fhir`/`test-python`/`test-java`/`test-go`/`test-typescript`/`test-curl`/`test-bash` (one folder), `sync-version`, `check-version`, release tagging |
 | `doc/code-gen/`        | **Maintainer tool**: Gradle project that regenerates each client into its `*-examples` folder. Docs in `doc/code-gen/README.md` |
 | `java-examples/`       | Generated Java client + JUnit tests (`./gradlew test`). Also builds the thin client jar (`./gradlew assemble`); `ClientDemo` in `src/demo` |
 | `python-examples/`     | Generated Python client (`evs/`) + pytest tests (`tests/`)                                     |
@@ -39,8 +39,8 @@ results can change when the API's data changes (e.g. a new terminology release).
 | `*-examples/.openapi-generator-ignore` | Hand-maintained files the generator must not overwrite in that folder |
 | `*/samples/`           | **Captured API output** written by the `*_check.py` scripts. Don't hand-edit                   |
 | `*_check.py`           | Per-language runners that run the commands in each README and refresh `samples/`               |
-| `sdk_check.py`         | Runs the Java/Go/Python/TypeScript checkers and summarizes the results                         |
 | `scripts/sync_version.py` | Copies the Makefile `VERSION` into example code, build files and docs                          |
+| `scripts/pretest.sh`   | `make pretest`: checks java/go/node/python3/curl/jq etc. are installed and new enough for `make test` |
 | `.github/workflows/`   | Trivy scans plus live test runs for Go, Java and Python                                        |
 
 ## Project version
@@ -62,7 +62,7 @@ Don't edit `*/samples/` output, `node_modules`, or third-party dependency versio
 
 ## Toolchain and dependency versions
 
-Update this table whenever a version changes. *Last reviewed: 2026-12-08.*
+Update this table whenever a version changes, and keep the minimums in `scripts/pretest.sh` (`make pretest`) in step. *Last reviewed: 2026-12-08.*
 
 | Area           | Version we use                                                  | Where it is declared                                                                 |
 |----------------|-----------------------------------------------------------------|--------------------------------------------------------------------------------------|
@@ -131,8 +131,8 @@ Update this table whenever a version changes. *Last reviewed: 2026-12-08.*
    command there in the same format, because the `*_check.py` scripts find commands by parsing the READMEs.
    For curl/bash, add the command or script and README entry. For Postman/FHIR, add the request to the
    collection JSON.
-4. **Refresh the samples.** Run the language's `*_check.py` (or `make test` for all of them), then
-   `python3 sdk_check.py` for an overall summary.
+4. **Refresh the samples.** Run `make test-<folder>` (e.g. `make test-python`) for each folder you changed,
+   or `make test` for all of them.
 5. Run `make check-version` (regenerated code already has the right version; this catches stragglers).
 6. If the root README's use-case list changed, update it too.
 

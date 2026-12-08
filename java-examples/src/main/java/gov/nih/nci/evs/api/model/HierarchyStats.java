@@ -13,12 +13,23 @@
 
 package gov.nih.nci.evs.api.model;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.StringJoiner;
+import java.util.Objects;
+import java.util.Map;
+import java.util.HashMap;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonTypeName;
+import com.fasterxml.jackson.annotation.JsonValue;
+import gov.nih.nci.evs.api.model.CodeCount;
+import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+
 import gov.nih.nci.evs.api.invoker.ApiClient;
-import java.util.Objects;
-import java.util.StringJoiner;
 /**
  * Hierarchy statistics
  */
@@ -387,3 +398,4 @@ public class HierarchyStats {
     return joiner.toString();
   }
 }
+

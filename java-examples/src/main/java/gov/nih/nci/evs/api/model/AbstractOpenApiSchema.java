@@ -13,9 +13,11 @@
 
 package gov.nih.nci.evs.api.model;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-import java.util.Map;
 import java.util.Objects;
+import java.lang.reflect.Type;
+import java.util.Map;
+
+import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
  * Abstract class for oneOf,anyOf schemas defined in OpenAPI spec
