@@ -1,11 +1,10 @@
-import { MetadataEndpointsApi, createConfiguration, server1 } from "../index";
+import { MetadataEndpointsApi } from "../index";
+import { testConfiguration } from "./testConfig";
 import { Logger } from "tslog";
 
 const logger: Logger<string> = new Logger();
 
-const configuration = createConfiguration({
-  baseServer: server1
-});
+const configuration = testConfiguration;
 
 describe("TestMetadataEndpointsApi", () => {
   const terminology: string = "ncit"; // default terminology

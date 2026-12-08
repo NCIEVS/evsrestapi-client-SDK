@@ -5,8 +5,12 @@ import sys
 
 """This script reads the README.md file, extracts curl commands and corresponding sample files, executes the curl commands, checks that said commands run properly, and updates the sample files with the output."""
 
-# Define API_URL as a global variable
-API_URL = "https://api-evsrest.nci.nih.gov/api/v1"
+# The API URL: the API_URL environment variable, or production when it is not set. The README commands
+# add /api/v1 themselves; a trailing /api/v1 on API_URL is tolerated and removed.
+API_URL = re.sub(r"/api/v1/*$", "", (os.environ.get("API_URL") or "https://api-evsrest.nci.nih.gov").strip().rstrip("/"))
+
+healthy_scripts = []
+unhealthy_scripts = []
 
 def check_jq():
     """Checks if jq is installed."""
@@ -17,18 +21,26 @@ def check_jq():
         sys.exit(1)
 
 def execute_curl(command):
-    """Runs a curl command and returns the raw output."""
+    """Runs a curl command and returns the raw output, or None (and records it as unhealthy) on failure.
+
+    The README commands look like `curl "<url>" | jq .`. To catch failures they are run with
+    `set -o pipefail` and curl's --fail-with-body (so an HTTP error such as a 404 fails the command),
+    and empty output (e.g. a connection failure) counts as a failure too.
+    """
+    checked = "set -o pipefail; " + command.replace("curl ", "curl -sS --fail-with-body ", 1)
     try:
-        result = subprocess.run(command, shell = True, capture_output = True, text = True)
-        if result.returncode == 0:
+        result = subprocess.run(["bash", "-c", checked], capture_output = True, text = True)
+        if result.returncode == 0 and result.stdout.strip():
+            healthy_scripts.append(command)
             return result.stdout
-        else:
-            print(f"Error executing: {command}", file = sys.stderr)
-            print(f"Curl error: {result.stderr}", file = sys.stderr)
-            return None
+        print(f"Error executing: {command}", file = sys.stderr)
+        print(f"Curl error: {result.stderr.strip() or 'no output'}", file = sys.stderr)
+        if result.stdout.strip():
+            print(result.stdout.strip(), file = sys.stderr)
     except Exception as e:
         print(f"Exception running curl: {e}", file = sys.stderr)
-        return None
+    unhealthy_scripts.append(command)
+    return None
 
 def process_markdown():
     """Parses README.md, extracts curl commands and corresponding sample files."""
@@ -96,9 +108,25 @@ def run_sections(sections):
                 print(f"Updated: {section['files'][file_index]}")
                 file_index += 1
 
+def report_script_health():
+    if unhealthy_scripts:
+        if healthy_scripts:
+            print("Healthy scripts (count {}): ".format(len(healthy_scripts)))
+            for script in healthy_scripts:
+                print(script)
+        print("Unhealthy scripts (count {}):".format(len(unhealthy_scripts)))
+        for script in unhealthy_scripts:
+            print(script)
+    else:
+        print("\nAll scripts executed successfully.")
+
 if __name__ == "__main__":
     if(len(sys.argv) > 1):
         print("This script ignores any command line arguments. Usage: python curl_check.py")
+    print(f"API_URL: {API_URL}" + ("" if os.environ.get("API_URL") else " (default; API_URL is not set)"))
     check_jq()
     sections = process_markdown()
     run_sections(sections)
+    report_script_health()
+    # Exit non-zero if any command failed, so make/CI notice
+    sys.exit(1 if unhealthy_scripts else 0)

@@ -6,6 +6,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"os"
+	"strings"
 )
 
 func ProcessData(url string) {
@@ -67,17 +68,32 @@ func ProcessDataPost(url string, query string) {
 	fmt.Println(string(body) + "\n")
 }
 
+// DefaultAPIURL is used when API_URL is not set.
+const DefaultAPIURL = "https://api-evsrest.nci.nih.gov"
 
-
-// validate url file
-func ValidateUrlFile() []byte {
-	var used_url, err = ioutil.ReadFile("url.txt")
-	if err != nil {
-		fmt.Print("ERROR: ")
-		fmt.Println(err)
-		os.Exit(1)
+// APIHost returns the API_URL environment variable (the same variable the curl and bash
+// examples use, e.g. https://api-evsrest.nci.nih.gov), or DefaultAPIURL when it is not set,
+// without a trailing "/" (a trailing "/api/v1" is tolerated and removed).
+func APIHost() string {
+	url := strings.TrimSpace(os.Getenv("API_URL"))
+	if url == "" {
+		url = DefaultAPIURL
 	}
-	return used_url
+	url = strings.TrimRight(url, "/")
+	return strings.TrimSuffix(url, "/api/v1")
+}
+
+// APIURL returns APIHost() + "/api/v1", the base for the raw HTTP examples.
+func APIURL() string {
+	return APIHost() + "/api/v1"
+}
+
+// NewConfigurationFromEnv returns NewConfiguration() pointed at APIHost(), so it uses API_URL
+// (or production). The generated client adds "/api/v1" to each request path itself.
+func NewConfigurationFromEnv() *Configuration {
+	configuration := NewConfiguration()
+	configuration.Servers = ServerConfigurations{{URL: APIHost()}}
+	return configuration
 }
 
 func main() {

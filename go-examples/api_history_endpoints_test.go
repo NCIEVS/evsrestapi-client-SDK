@@ -24,7 +24,7 @@ import (
 
 func TestHistoryEndpointsAPIService(t *testing.T) {
 
-	configuration := openapiclient.NewConfiguration()
+	configuration := openapiclient.NewConfigurationFromEnv()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
 	t.Run("GetReplacements", func(t *testing.T) {

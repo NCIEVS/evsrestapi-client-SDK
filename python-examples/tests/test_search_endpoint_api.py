@@ -6,11 +6,11 @@ from evs import ConceptResultList, MapResultList, SearchEndpointApi
 
 
 @pytest.fixture
-def search_api():
+def search_api(api_client):
     """
     Instantiate the SearchEndpointsApi
     """
-    return SearchEndpointApi()
+    return SearchEndpointApi(api_client)
 
 
 class TestSearchEndpointApi:

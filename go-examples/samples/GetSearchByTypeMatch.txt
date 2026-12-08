@@ -1,0 +1,7 @@
+=== RUN   TestSearchEndpointAPIService
+=== RUN   TestSearchEndpointAPIService/GetSearchByTypeMatch
+{"concepts":[{"active":true,"code":"C16554","conceptStatus":"DEFAULT","leaf":false,"name":"Enzyme","terminology":"ncit","version":"26.11e"}],"parameters":{"ascending":true,"fromRecord":0,"include":"minimal","pageSize":5,"term":"enzyme","terminology":["ncit"],"type":"match"},"timeTaken":17,"total":1}--- PASS: TestSearchEndpointAPIService (0.69s)
+    --- PASS: TestSearchEndpointAPIService/GetSearchByTypeMatch (0.69s)
+PASS
+ok  	command-line-arguments	0.880s
+

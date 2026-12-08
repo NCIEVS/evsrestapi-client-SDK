@@ -1,0 +1,7 @@
+=== RUN   TestMapsetEndpointsAPIService
+=== RUN   TestMapsetEndpointsAPIService/GetMapsetByCode
+{"active":true,"code":"NCIt_Maps_To_ICDO3","name":"NCIt_Maps_To_ICDO3","version":"26.11e"}--- PASS: TestMapsetEndpointsAPIService (0.68s)
+    --- PASS: TestMapsetEndpointsAPIService/GetMapsetByCode (0.68s)
+PASS
+ok  	command-line-arguments	0.872s
+

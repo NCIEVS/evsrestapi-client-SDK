@@ -1,222 +1,193 @@
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
 
+// Maintainer tool: regenerates the clients in the top-level *-examples folders from the EVSRESTAPI
+// OpenAPI spec. Users don't need this; they use the examples folders directly (and build the Java
+// client jar from java-examples).
+
 plugins {
-    id "java"
     id "org.openapi.generator"
-    id "maven-publish"
 }
+
+// ---------------------------------------------------------------------------
+// Coordinates
+// ---------------------------------------------------------------------------
 
 group = "gov.nih.nci.evs.api"
-version = "2.4.0-SNAPSHOT"
+// Version comes from the root Makefile (VERSION=x.y.z) so there is one place to bump it.
+// Override with: ./gradlew ... -PsdkVersion=2.6.0-SNAPSHOT
+def makefileVersion = (file("../../Makefile").text =~ /(?m)^VERSION=(\S+)/)[0][1]
+version = findProperty("sdkVersion") ?: makefileVersion
 
-final artifactId = "evsrestapi-java-client"
+def clientArtifactId = "evsrestapi-java-client"
+def repoRoot = layout.projectDirectory.dir("../..")
 
-// Input Specification locations.
-def inputURL = "https://api-evsrest.nci.nih.gov/v3/api-docs"
-//def inputURL = "http://localhost:8082/v3/api-docs"
+// ---------------------------------------------------------------------------
+// OpenAPI spec
+//   default:             the production API docs
+//   -PspecUrl=<url>      another server, e.g. http://localhost:8082/v3/api-docs
+//   -PspecFile=<path>    a local JSON spec file, e.g. one saved from the URL above
+//   -PserverUrl=<url>    base URL baked into the generated clients
+//                        (default: the host of specUrl, or production for -PspecFile)
+//
+// prepareSpec copies the spec to build/spec/api-docs.json and, before any generator runs:
+//   - sets info.version to this project's version (root Makefile), so every generated
+//     client reports the SDK version rather than the server's
+//   - replaces the relative server URL ("/") with an absolute one
+// ---------------------------------------------------------------------------
 
-repositories {
-    mavenCentral()
+def specUrl = (findProperty("specUrl") ?: "https://api-evsrest.nci.nih.gov/v3/api-docs").toString()
+def specFile = findProperty("specFile")
+def serverUrl = (findProperty("serverUrl") ?: {
+    def u = new URI(specFile ? "https://api-evsrest.nci.nih.gov" : specUrl)
+    "${u.scheme}://${u.authority}"
+}()).toString()
+def preparedSpec = layout.buildDirectory.file("spec/api-docs.json")
+
+def prepareSpec = tasks.register("prepareSpec") {
+    group = "openapi tools"
+    description = "Downloads/copies the OpenAPI spec and stamps it with the SDK version and server URL."
+    def sdkVersion = project.version.toString()
+    def localSource = specFile ? file(specFile.toString()) : null
+    inputs.property("sdkVersion", sdkVersion)
+    inputs.property("serverUrl", serverUrl)
+    if (localSource) {
+        inputs.file(localSource)
+    } else {
+        inputs.property("specUrl", specUrl)
+        // Always re-fetch a remote spec; generators stay up to date if its content is unchanged
+        outputs.upToDateWhen { false }
+    }
+    outputs.file(preparedSpec)
+    doLast {
+        def text = localSource ? localSource.getText("UTF-8") : new URI(specUrl).toURL().getText("UTF-8")
+        def spec = new groovy.json.JsonSlurper().parseText(text)
+        spec.info.version = sdkVersion
+        spec.servers = [[url: serverUrl]]
+        def out = preparedSpec.get().asFile
+        out.parentFile.mkdirs()
+        out.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(spec)), "UTF-8")
+    }
 }
 
-java {
-    toolchain { languageVersion = JavaLanguageVersion.of(25) }
-}
-// Add generated code to source sets for compile
-sourceSets.main.java.srcDirs += "$buildDir/java/src/main/java"
-
-dependencies {
-    // Dependencies for the generated Java client
-    implementation "com.google.code.findbugs:jsr305:3.0.2"
-    implementation "com.fasterxml.jackson.core:jackson-databind:2.18.8"
-    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.8"
-    implementation "org.openapitools:jackson-databind-nullable:0.2.6"
-    implementation "jakarta.annotation:jakarta.annotation-api:3.0.0"
-    implementation "org.slf4j:slf4j-api:2.0.9"
-    implementation "org.slf4j:slf4j-simple:2.0.9"
-    
-    testImplementation platform(Testing.junit.bom)
-    testImplementation Testing.junit.jupiter
+/** Point a generator task at the prepared spec. */
+def configureSpec = { GenerateTask t ->
+    t.dependsOn(prepareSpec)
+    t.inputSpec.set(preparedSpec)
 }
 
-test {
-    useJUnitPlatform()
+// ---------------------------------------------------------------------------
+// Code generation
+// ---------------------------------------------------------------------------
+
+// The build<Language>Sdk tasks generate straight into the matching top-level <language>-examples folder.
+// Each folder has an .openapi-generator-ignore file listing the hand-maintained files that the
+// generator must not touch (tests, READMEs, build/config files, customized sources). Review the
+// result with `git diff`.
+//
+//   -Ppreview   generate into doc/code-gen/build/<language> instead, without touching the examples
+//
+// Note: the generator only adds and overwrites files. If the API drops a model or endpoint,
+// delete its old file from the examples folder by hand (compare with .openapi-generator/FILES).
+
+def preview = hasProperty("preview")
+
+/** Configure a generator task to write to <lang>-examples (or build/<lang> with -Ppreview). */
+def configureOutput = { GenerateTask t, String lang ->
+    if (preview) {
+        t.outputDir.set(layout.buildDirectory.dir(lang))
+        t.cleanupOutput.set(true)
+    } else {
+        // Never clean an examples folder: it holds the hand-maintained files too
+        t.outputDir.set(repoRoot.dir("${lang}-examples"))
+        t.cleanupOutput.set(false)
+    }
+    // Writes outside the build dir; always run when asked
+    t.outputs.upToDateWhen { false }
 }
 
-// Deletes existing build directory
-tasks.register("clearBuildDir", Delete) {
-    delete buildDir
-}
-
-// Builds a Java client by default: https://openapi-generator.tech/docs/generators/java/
-// Before the code is generated, all previous code in the src folder is deleted with the `cleanJavaSdk` task*/
-tasks.register("buildJavaSdk", GenerateTask) {
-    generatorName.set("java")
-    remoteInputSpec.set(inputURL)
-    outputDir.set("$buildDir/java")
-    apiPackage.set("gov.nih.nci.evs.api")
-    invokerPackage.set("gov.nih.nci.evs.api.invoker")
-    modelPackage.set("gov.nih.nci.evs.api.model")
-    configOptions.set([
-        "useJakartaEe": "true",
-        "dateLibrary": "java8",
-        "serializationLibrary": "jackson",
-        "library": "native",
-        // Do not add a date to generated files
-        "hideGenerationTimestamp": "false",
-        "ignoreUnknown": "true"
+// Java client: https://openapi-generator.tech/docs/generators/java/
+def javaGeneratorSettings = { GenerateTask t ->
+    configureSpec(t)
+    t.generatorName.set("java")
+    t.apiPackage.set("gov.nih.nci.evs.api")
+    t.invokerPackage.set("gov.nih.nci.evs.api.invoker")
+    t.modelPackage.set("gov.nih.nci.evs.api.model")
+    t.configOptions.set([
+        // java.net.http.HttpClient + Jackson
+        "library"                : "native",
+        "serializationLibrary"   : "jackson",
+        "useJakartaEe"           : "true",
+        // "java8" means the java.time API (OffsetDateTime etc.), not Java 8
+        "dateLibrary"            : "java8",
+        // Do not add a date to generated files (keeps diffs clean)
+        "hideGenerationTimestamp": "true",
+        // Ignore unknown JSON properties so new server fields don't break old clients
+        "ignoreUnknown"          : "true",
+        "groupId"                : project.group.toString(),
+        "artifactId"             : clientArtifactId,
+        "artifactVersion"        : project.version.toString()
     ])
-    dependsOn tasks.named("clearBuildDir")
-
-    // Patch the generated build.gradle to fix dependency versions and suppress Javadoc warnings
-    doLast {
-        def generatedDir = file("$buildDir/java")
-        copy {
-            from(projectDir) { include 'gradlew', 'gradlew.bat', 'gradle/wrapper/**' }
-            into generatedDir
-        }
-        def pom = new File(generatedDir, 'pom.xml')
-        pom.text = pom.text.replace('<maven.compiler.source>11</maven.compiler.source>', '<maven.compiler.release>25</maven.compiler.release>')
-                           .replace('<maven.compiler.target>11</maven.compiler.target>', '')
-        def readme = new File(generatedDir, 'README.md')
-        readme.text = readme.text.replace('Java 11+', 'Java 25+')
-        def buildGradleFile = file("$buildDir/java/build.gradle")
-        if (buildGradleFile.exists()) {
-            buildGradleFile.text = buildGradleFile.text
-                .replace('jakarta_annotation_version = "1.3.5"', 'jakarta_annotation_version = "3.0.0"')
-                .replace('sourceCompatibility = JavaVersion.VERSION_11', 'java.sourceCompatibility = JavaVersion.VERSION_25')
-                .replace('targetCompatibility = JavaVersion.VERSION_11', 'java.targetCompatibility = JavaVersion.VERSION_25')
-                .replace('spotless-plugin-gradle:6.11.0', 'spotless-plugin-gradle:6.25.0')
-                .replace("googleJavaFormat('1.8')", "googleJavaFormat('1.28.0')")
-                .replace("main = System.getProperty('mainClass')", "mainClass = System.getProperty('mainClass')")
-                .replace("classifier = 'sources'", "archiveClassifier = 'sources'")
-                .replace("classifier = 'javadoc'", "archiveClassifier = 'javadoc'")
-                .replace("javadoc {\n    options.encoding = 'UTF-8'", "javadoc {\n    options.encoding = 'UTF-8'\n    options.addStringOption('Xdoclint:none', '-quiet')")
-        }
-    }
 }
 
-// Generates pom.xml in specified path below
-tasks.register("generateMavenMetadata") {
-    doLast {
-        def groupPath = project.group.toString().replace(".", "/")
-        def metaInfDir = file("$buildDir/maven-metadata/META-INF/maven/${groupPath}/${artifactId}")
-        metaInfDir.mkdirs()
-
-        // pom.properties
-        file("$metaInfDir/pom.properties").text = """\
-# Generated by SDK generator
-groupId=${project.group}
-artifactId=${artifactId}
-version=${project.version}
-"""
-
-        // pom.xml
-        file("$metaInfDir/pom.xml").text = """\
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>${project.group}</groupId>
-    <artifactId>${artifactId}</artifactId>
-    <version>${project.version}</version>
-    <packaging>jar</packaging>
-</project>
-"""
-    }
+tasks.register("buildJavaSdk", GenerateTask) {
+    group = "openapi tools"
+    description = "Generates the Java client into java-examples."
+    javaGeneratorSettings(it)
+    configureOutput(it, "java")
 }
-
-// Generate pom.xml and class files and combine everything into a jar file with coordinates
-tasks.register("makeGeneratedJavaSdkJar", Jar) {
-    dependsOn("generateMavenMetadata", "compileJava")
-
-    //from("$buildDir/java/src/main/java")
-    from("$buildDir/classes/java/main")
-    from("$buildDir/maven-metadata") {
-        into ""  // Include META-INF at root
-    }
-
-    archiveBaseName.set(artifactId)
-    archiveVersion.set(version)
-    destinationDirectory = layout.buildDirectory.dir("libs").get().asFile
-
-    manifest {
-        attributes(
-            "Implementation-Title": artifactId,
-            "Implementation-Version": version,
-            "Implementation-Vendor-Id": project.group.toString(),
-            "Built-By": System.getProperty("user.name")
-        )
-    }
-}
-
 
 tasks.register("buildPythonSdk", GenerateTask) {
+    group = "openapi tools"
+    description = "Generates the Python client into python-examples."
+    configureSpec(it)
+    configureOutput(it, "python")
     generatorName.set("python")
-    remoteInputSpec.set(inputURL)
-    outputDir.set("$buildDir/python")
     apiPackage.set("api")
     modelPackage.set("models")
     configOptions.set([
-        "packageName": "evs",
-        "hideGenerationTimestamp": "false",
+        "packageName"            : "evs",
+        "packageVersion"         : project.version.toString(),
+        "hideGenerationTimestamp": "true",
         // if there are unknown properties present, ignore them
-        "additionalProperties": "true"
+        "additionalProperties"   : "true"
     ])
-    dependsOn tasks.named("clearBuildDir")
 }
 
 tasks.register("buildTypescriptSdk", GenerateTask) {
+    group = "openapi tools"
+    description = "Generates the TypeScript client into typescript-examples."
+    configureSpec(it)
+    configureOutput(it, "typescript")
     generatorName.set("typescript")
-    remoteInputSpec.set(inputURL)
-    outputDir.set("$buildDir/typescript")
     modelPackage.set("models")
     configOptions.set([
-        "npmName": "evs",
-        "npmVersion": "1.0.0",
-        "supportsES6": "true",
-        "hideGenerationTimestamp": "false",
+        "npmName"                : "evs",
+        "npmVersion"             : project.version.toString(),
+        "supportsES6"            : "true",
+        "hideGenerationTimestamp": "true",
         // if there are unknown properties present, ignore them
-        "additionalProperties": "true"
+        "additionalProperties"   : "true"
     ])
-    dependsOn tasks.named("clearBuildDir")
 }
 
 tasks.register("buildGoSdk", GenerateTask) {
+    group = "openapi tools"
+    description = "Generates the Go client into go-examples."
+    configureSpec(it)
+    configureOutput(it, "go")
     generatorName.set("go")
-    remoteInputSpec.set(inputURL)
-    outputDir.set("$buildDir/go")
     configOptions.set([
-        "packageName": "evs",
-        "hideGenerationTimestamp": "false",
+        "packageName"            : "evs",
+        "packageVersion"         : project.version.toString(),
+        "hideGenerationTimestamp": "true",
         // Enable handling unknown properties
-        "additionalProperties": "true"
+        "additionalProperties"   : "true"
     ])
-    dependsOn tasks.named("clearBuildDir")
 }
 
-/** Runs all code-gen tasks for each language to generate the clients */
+/** Runs all code-gen tasks for each language */
 tasks.register("buildClients") {
-    dependsOn("buildJavaSdk",
-              "buildPythonSdk",
-              "buildGoSdk",
-//            "buildKotlinSdk",
-//            "buildBashSdk",
-              "buildTypescriptSdk"
-    )
-    doLast {
-        println "All client sdk generated. They can be found in the code-gen/build folder."
-    }
+    group = "openapi tools"
+    description = "Generates the Java, Python, Go and TypeScript clients into the *-examples folders."
+    dependsOn("buildJavaSdk", "buildPythonSdk", "buildGoSdk", "buildTypescriptSdk")
 }
-
-
-compileJava.dependsOn tasks.named("buildJavaSdk")
-build.dependsOn("buildClients")
-publishToMavenLocal.dependsOn = ["buildJavaSdk",
-                                 "buildPythonSdk",
-                                 "buildGoSdk",
-                                 "buildTypescriptSdk",
-//                                 "buildKotlinSdk",
-//                                 "buildBashSdk",
-]

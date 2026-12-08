@@ -1,0 +1,7 @@
+=== RUN   TestSearchEndpointAPIService
+=== RUN   TestSearchEndpointAPIService/GetSearch
+{"concepts":[{"active":true,"code":"C1000","conceptStatus":"DEFAULT","leaf":true,"name":"Recombinant Amphiregulin","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C10000","conceptStatus":"Obsolete_Concept","leaf":true,"name":"Cyclophosphamide/Fluoxymesterone/Mitolactol/Prednisone/Tamoxifen","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C100000","conceptStatus":"DEFAULT","leaf":true,"name":"Percutaneous Coronary Intervention for ST Elevation Myocardial Infarction-Stable-Over 12 Hours From Symptom Onset","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C100001","conceptStatus":"DEFAULT","leaf":true,"name":"Percutaneous Coronary Intervention for ST Elevation Myocardial Infarction-Stable After Successful Full-Dose Thrombolytic Therapy","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C100002","conceptStatus":"DEFAULT","leaf":true,"name":"Percutaneous Coronary Intervention for ST Elevation Myocardial Infarction-Unstable-Over 12 Hours From Symptom Onset","terminology":"ncit","version":"26.11e"}],"parameters":{"ascending":true,"fromRecord":0,"include":"minimal","pageSize":5,"terminology":["ncit"],"type":"contains"},"timeTaken":43,"total":213992}--- PASS: TestSearchEndpointAPIService (0.69s)
+    --- PASS: TestSearchEndpointAPIService/GetSearch (0.69s)
+PASS
+ok  	command-line-arguments	0.878s
+
