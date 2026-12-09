@@ -1,11 +1,11 @@
 HTTP/1.1 200
 Content-Type: application/json
-Content-Length: 1270
-Date: Wed, 09 Dec 2026 17:04:38 GMT
+Content-Length: 1630
+Date: Wed, 09 Dec 2026 18:28:48 GMT
 
 {
-  "total": 8,
-  "timeTaken": 731,
+  "total": 308,
+  "timeTaken": 216,
   "parameters": {
     "type": "contains",
     "include": "minimal",
@@ -17,8 +17,8 @@ Date: Wed, 09 Dec 2026 17:04:38 GMT
   },
   "concepts": [
     {
-      "code": "C2991",
-      "name": "Disease or Disorder",
+      "code": "C111020",
+      "name": "Uveal Class 1 Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -26,8 +26,35 @@ Date: Wed, 09 Dec 2026 17:04:38 GMT
       "active": true
     },
     {
-      "code": "C3224",
-      "name": "Melanoma",
+      "code": "C111021",
+      "name": "Uveal Class 2 Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C111022",
+      "name": "Uveal Class 1a Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C111023",
+      "name": "Uveal Class 1b Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C111030",
+      "name": "Uveal Melanoma by Gene Expression Profile",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -35,8 +62,8 @@ Date: Wed, 09 Dec 2026 17:04:38 GMT
       "active": true
     },
     {
-      "code": "C3262",
-      "name": "Neoplasm",
+      "code": "C114828",
+      "name": "Mucosal Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -44,17 +71,26 @@ Date: Wed, 09 Dec 2026 17:04:38 GMT
       "active": true
     },
     {
-      "code": "C4741",
-      "name": "Neoplasm by Morphology",
+      "code": "C118828",
+      "name": "Orbital Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
-      "conceptStatus": "Header_Concept",
-      "leaf": false,
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
       "active": true
     },
     {
-      "code": "C7057",
-      "name": "Disease, Disorder or Finding",
+      "code": "C128801",
+      "name": "Hereditary Melanoma with CDKN2A Mutation",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C131506",
+      "name": "Childhood Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -62,26 +98,8 @@ Date: Wed, 09 Dec 2026 17:04:38 GMT
       "active": true
     },
     {
-      "code": "C7058",
-      "name": "Melanocytic Neoplasm",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C7062",
-      "name": "Neoplasm by Special Category",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "Header_Concept",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C9305",
-      "name": "Malignant Neoplasm",
+      "code": "C133186",
+      "name": "Head and Neck Mucosal Melanoma by AJCC v7 Stage",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",

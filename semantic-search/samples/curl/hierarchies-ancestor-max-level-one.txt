@@ -1,11 +1,11 @@
 HTTP/1.1 200
 Content-Type: application/json
-Content-Length: 1623
-Date: Wed, 09 Dec 2026 17:04:39 GMT
+Content-Length: 1539
+Date: Wed, 09 Dec 2026 18:28:48 GMT
 
 {
-  "total": 100,
-  "timeTaken": 64,
+  "total": 20,
+  "timeTaken": 136,
   "parameters": {
     "type": "contains",
     "include": "minimal",
@@ -16,15 +16,6 @@ Date: Wed, 09 Dec 2026 17:04:39 GMT
     ]
   },
   "concepts": [
-    {
-      "code": "C114828",
-      "name": "Mucosal Melanoma",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
     {
       "code": "C118828",
       "name": "Orbital Melanoma",
@@ -44,44 +35,8 @@ Date: Wed, 09 Dec 2026 17:04:39 GMT
       "active": true
     },
     {
-      "code": "C133504",
-      "name": "Metastatic Melanoma in the Central Nervous System",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C137645",
-      "name": "Cutaneous Melanoma by AJCC v8 Stage",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
       "code": "C147983",
       "name": "Refractory Melanoma",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C148245",
-      "name": "Unresectable Cutaneous Melanoma",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C148494",
-      "name": "Locally Advanced Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -98,12 +53,57 @@ Date: Wed, 09 Dec 2026 17:04:39 GMT
       "active": true
     },
     {
-      "code": "C150544",
-      "name": "Refractory Cutaneous Melanoma",
+      "code": "C162547",
+      "name": "Penile Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
-      "leaf": true,
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C190239",
+      "name": "Resectable Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C205125",
+      "name": "Nodular Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C215044",
+      "name": "Melanoma In Situ",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C217198",
+      "name": "Localized Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C3510",
+      "name": "Cutaneous Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
       "active": true
     }
   ]

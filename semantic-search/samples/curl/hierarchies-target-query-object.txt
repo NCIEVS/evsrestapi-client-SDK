@@ -1,11 +1,11 @@
 HTTP/1.1 400
 Content-Type: application/json
 Transfer-Encoding: chunked
-Date: Wed, 09 Dec 2026 17:04:40 GMT
+Date: Wed, 09 Dec 2026 18:28:53 GMT
 Connection: close
 
 {
-  "timestamp": 1796835880482,
+  "timestamp": 1796840933110,
   "status": 400,
   "error": "Bad Request",
   "message": "JSON parse error: Cannot deserialize value of type `java.lang.String` from Object value (token `JsonToken.START_OBJECT`)",

@@ -1,11 +1,11 @@
 HTTP/1.1 200
 Content-Type: application/json
-Content-Length: 1538
-Date: Wed, 09 Dec 2026 17:04:39 GMT
+Content-Length: 1270
+Date: Wed, 09 Dec 2026 18:28:52 GMT
 
 {
-  "total": 20,
-  "timeTaken": 83,
+  "total": 8,
+  "timeTaken": 839,
   "parameters": {
     "type": "contains",
     "include": "minimal",
@@ -17,17 +17,8 @@ Date: Wed, 09 Dec 2026 17:04:39 GMT
   },
   "concepts": [
     {
-      "code": "C118828",
-      "name": "Orbital Melanoma",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": true,
-      "active": true
-    },
-    {
-      "code": "C131506",
-      "name": "Childhood Melanoma",
+      "code": "C2991",
+      "name": "Disease or Disorder",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -35,8 +26,8 @@ Date: Wed, 09 Dec 2026 17:04:39 GMT
       "active": true
     },
     {
-      "code": "C147983",
-      "name": "Refractory Melanoma",
+      "code": "C3262",
+      "name": "Neoplasm",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -44,8 +35,17 @@ Date: Wed, 09 Dec 2026 17:04:39 GMT
       "active": true
     },
     {
-      "code": "C148517",
-      "name": "Unresectable Melanoma",
+      "code": "C4741",
+      "name": "Neoplasm by Morphology",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "Header_Concept",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C7057",
+      "name": "Disease, Disorder or Finding",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -53,8 +53,8 @@ Date: Wed, 09 Dec 2026 17:04:39 GMT
       "active": true
     },
     {
-      "code": "C162547",
-      "name": "Penile Melanoma",
+      "code": "C7058",
+      "name": "Melanocytic Neoplasm",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -62,8 +62,17 @@ Date: Wed, 09 Dec 2026 17:04:39 GMT
       "active": true
     },
     {
-      "code": "C190239",
-      "name": "Resectable Melanoma",
+      "code": "C7062",
+      "name": "Neoplasm by Special Category",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "Header_Concept",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C9305",
+      "name": "Malignant Neoplasm",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -71,35 +80,8 @@ Date: Wed, 09 Dec 2026 17:04:39 GMT
       "active": true
     },
     {
-      "code": "C205125",
-      "name": "Nodular Melanoma",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C215044",
-      "name": "Melanoma In Situ",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C217198",
-      "name": "Localized Melanoma",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C3510",
-      "name": "Cutaneous Melanoma",
+      "code": "C3224",
+      "name": "Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",

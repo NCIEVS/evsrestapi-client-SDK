@@ -1,11 +1,11 @@
 HTTP/1.1 200
 Content-Type: application/json
-Content-Length: 1270
-Date: Wed, 09 Dec 2026 17:04:41 GMT
+Content-Length: 1271
+Date: Wed, 09 Dec 2026 18:28:50 GMT
 
 {
   "total": 8,
-  "timeTaken": 884,
+  "timeTaken": 1971,
   "parameters": {
     "type": "contains",
     "include": "minimal",
@@ -19,6 +19,15 @@ Date: Wed, 09 Dec 2026 17:04:41 GMT
     {
       "code": "C2991",
       "name": "Disease or Disorder",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C3224",
+      "name": "Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -73,15 +82,6 @@ Date: Wed, 09 Dec 2026 17:04:41 GMT
     {
       "code": "C9305",
       "name": "Malignant Neoplasm",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C3224",
-      "name": "Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
