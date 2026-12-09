@@ -21,6 +21,10 @@ EVSRESTAPI 2.6.0.RELEASE Docker build dated 2026-12-08, with `ncit` resolving to
 **25.12e**. Sample files contain the observed HTTP status and headers followed by
 the response JSON, formatted for readability. Counts describe that release;
 response dates, timings, ordering, and terminology content can vary by deployment.
+Additional HTTP requests compared complete result sets: HasAncestor C3224 matched
+the `descendantOf=C3224` search; `maxLevel` 1 matched the `/children` and
+`/parents` endpoints plus Melanoma; and `maxLevel` 10 (HasAncestor) and 2147483647
+(HasDescendant) matched the results without `maxLevel`.
 
 For paging, returned fields, defaults, and common limits, see
 [Shared search behavior](search-behavior.md).
