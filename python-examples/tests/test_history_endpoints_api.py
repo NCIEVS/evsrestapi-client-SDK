@@ -5,11 +5,11 @@ from evs import History, HistoryEndpointsApi
 
 
 @pytest.fixture
-def history_api():
+def history_api(api_client):
     """
     Instantiate the HistoryEndpointsApi
     """
-    return HistoryEndpointsApi()
+    return HistoryEndpointsApi(api_client)
 
 
 class TestHistoryEndpointsApi:

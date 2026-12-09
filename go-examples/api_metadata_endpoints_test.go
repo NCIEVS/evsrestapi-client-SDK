@@ -23,7 +23,7 @@ import (
 
 func TestMetadataEndpointsAPIService(t *testing.T) {
 
-	configuration := openapiclient.NewConfiguration()
+	configuration := openapiclient.NewConfigurationFromEnv()
 	apiClient := openapiclient.NewAPIClient(configuration)
 	terminology := "ncit"
 

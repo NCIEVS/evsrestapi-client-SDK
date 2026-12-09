@@ -1,0 +1,7 @@
+=== RUN   TestSearchEndpointAPIService
+=== RUN   TestSearchEndpointAPIService/GetSearchByTypePhrase
+{"concepts":[{"active":true,"code":"C16554","conceptStatus":"DEFAULT","leaf":false,"name":"Enzyme","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C17455","conceptStatus":"DEFAULT","leaf":false,"name":"Enzyme Immunoassay","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C180567","conceptStatus":"DEFAULT","leaf":false,"name":"Enzyme Activity","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C180669","conceptStatus":"DEFAULT","leaf":false,"name":"Enzyme Substrate","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C18296","conceptStatus":"DEFAULT","leaf":true,"name":"Pancreatic Enzyme","terminology":"ncit","version":"26.11e"}],"parameters":{"ascending":true,"fromRecord":0,"include":"minimal","pageSize":5,"term":"enzyme","terminology":["ncit"],"type":"phrase"},"timeTaken":15,"total":316}--- PASS: TestSearchEndpointAPIService (0.68s)
+    --- PASS: TestSearchEndpointAPIService/GetSearchByTypePhrase (0.68s)
+PASS
+ok  	command-line-arguments	0.869s
+

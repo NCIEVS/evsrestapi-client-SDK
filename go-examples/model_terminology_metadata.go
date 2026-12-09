@@ -3,7 +3,7 @@ NCI EVS Rest API
 
 Endpoints to support searching, metadata, and content retrieval for EVS terminologies. To learn more about how to interact with this api, see the <a href=\"https://github.com/NCIEVS/evsrestapi-client-SDK\">Github evsrestapi-client-SDK project.</a>
 
-API version: 2.4.0.RELEASE
+API version: 2.6.0
 Contact: NCIAppSupport@nih.gov
 */
 
@@ -57,6 +57,7 @@ type TerminologyMetadata struct {
 	WelcomeText *string `json:"welcomeText,omitempty"`
 	IndexRuntime *int64 `json:"indexRuntime,omitempty"`
 	HistoryVersion *string `json:"historyVersion,omitempty"`
+	DuplicateCodes *bool `json:"duplicateCodes,omitempty"`
 	SynonymTermGroup *string `json:"synonymTermGroup,omitempty"`
 	TermGroups *map[string]string `json:"termGroups,omitempty"`
 	PreferredTermGroups []string `json:"preferredTermGroups,omitempty"`
@@ -719,6 +720,38 @@ func (o *TerminologyMetadata) SetHistoryVersion(v string) {
 	o.HistoryVersion = &v
 }
 
+// GetDuplicateCodes returns the DuplicateCodes field value if set, zero value otherwise.
+func (o *TerminologyMetadata) GetDuplicateCodes() bool {
+	if o == nil || IsNil(o.DuplicateCodes) {
+		var ret bool
+		return ret
+	}
+	return *o.DuplicateCodes
+}
+
+// GetDuplicateCodesOk returns a tuple with the DuplicateCodes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TerminologyMetadata) GetDuplicateCodesOk() (*bool, bool) {
+	if o == nil || IsNil(o.DuplicateCodes) {
+		return nil, false
+	}
+	return o.DuplicateCodes, true
+}
+
+// HasDuplicateCodes returns a boolean if a field has been set.
+func (o *TerminologyMetadata) HasDuplicateCodes() bool {
+	if o != nil && !IsNil(o.DuplicateCodes) {
+		return true
+	}
+
+	return false
+}
+
+// SetDuplicateCodes gets a reference to the given bool and assigns it to the DuplicateCodes field.
+func (o *TerminologyMetadata) SetDuplicateCodes(v bool) {
+	o.DuplicateCodes = &v
+}
+
 // GetSynonymTermGroup returns the SynonymTermGroup field value if set, zero value otherwise.
 func (o *TerminologyMetadata) GetSynonymTermGroup() string {
 	if o == nil || IsNil(o.SynonymTermGroup) {
@@ -884,6 +917,9 @@ func (o TerminologyMetadata) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.HistoryVersion) {
 		toSerialize["historyVersion"] = o.HistoryVersion
+	}
+	if !IsNil(o.DuplicateCodes) {
+		toSerialize["duplicateCodes"] = o.DuplicateCodes
 	}
 	if !IsNil(o.SynonymTermGroup) {
 		toSerialize["synonymTermGroup"] = o.SynonymTermGroup

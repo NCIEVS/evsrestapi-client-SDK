@@ -1,2 +1,5 @@
 dist
 node_modules
+
+# OpenAPI generator metadata (written on each regeneration)
+.openapi-generator/

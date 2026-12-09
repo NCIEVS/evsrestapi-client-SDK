@@ -1,5 +1,7 @@
 # Frequently Asked Questions
 
+Answers to common questions about EVSRESTAPI and how to use it.
+
 ### General Questions
 
 * **What is EVS REST API?**
