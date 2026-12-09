@@ -3,7 +3,7 @@ NCI EVS Rest API
 
 Endpoints to support searching, metadata, and content retrieval for EVS terminologies. To learn more about how to interact with this api, see the <a href=\"https://github.com/NCIEVS/evsrestapi-client-SDK\">Github evsrestapi-client-SDK project.</a>
 
-API version: 2.4.0.RELEASE
+API version: 2.6.0
 Contact: NCIAppSupport@nih.gov
 */
 
@@ -47,6 +47,7 @@ type Terminology struct {
 	// for internal use
 	ObjectIndexName *string `json:"objectIndexName,omitempty"`
 	Metadata *TerminologyMetadata `json:"metadata,omitempty"`
+	Stats *TerminologyStats `json:"stats,omitempty"`
 	// Indicates whether the terminology can be used with SPARQL
 	SparqlFlag *bool `json:"sparqlFlag,omitempty"`
 }
@@ -516,6 +517,38 @@ func (o *Terminology) SetMetadata(v TerminologyMetadata) {
 	o.Metadata = &v
 }
 
+// GetStats returns the Stats field value if set, zero value otherwise.
+func (o *Terminology) GetStats() TerminologyStats {
+	if o == nil || IsNil(o.Stats) {
+		var ret TerminologyStats
+		return ret
+	}
+	return *o.Stats
+}
+
+// GetStatsOk returns a tuple with the Stats field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Terminology) GetStatsOk() (*TerminologyStats, bool) {
+	if o == nil || IsNil(o.Stats) {
+		return nil, false
+	}
+	return o.Stats, true
+}
+
+// HasStats returns a boolean if a field has been set.
+func (o *Terminology) HasStats() bool {
+	if o != nil && !IsNil(o.Stats) {
+		return true
+	}
+
+	return false
+}
+
+// SetStats gets a reference to the given TerminologyStats and assigns it to the Stats field.
+func (o *Terminology) SetStats(v TerminologyStats) {
+	o.Stats = &v
+}
+
 // GetSparqlFlag returns the SparqlFlag field value if set, zero value otherwise.
 func (o *Terminology) GetSparqlFlag() bool {
 	if o == nil || IsNil(o.SparqlFlag) {
@@ -599,6 +632,9 @@ func (o Terminology) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Metadata) {
 		toSerialize["metadata"] = o.Metadata
+	}
+	if !IsNil(o.Stats) {
+		toSerialize["stats"] = o.Stats
 	}
 	if !IsNil(o.SparqlFlag) {
 		toSerialize["sparqlFlag"] = o.SparqlFlag

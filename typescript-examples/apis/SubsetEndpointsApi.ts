@@ -40,8 +40,8 @@ export class SubsetEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/subset/{terminology}/{code}'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -54,7 +54,7 @@ export class SubsetEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -90,8 +90,8 @@ export class SubsetEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/subset/{terminology}/{code}/members'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -114,7 +114,7 @@ export class SubsetEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -141,7 +141,7 @@ export class SubsetEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/subset/{terminology}'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -159,7 +159,7 @@ export class SubsetEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -216,6 +216,13 @@ export class SubsetEndpointsApiResponseProcessor {
      */
      public async getSubsetMembersWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<Concept> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -229,13 +236,6 @@ export class SubsetEndpointsApiResponseProcessor {
                 "Array<Concept>", ""
             ) as Array<Concept>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("417", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

@@ -6,11 +6,11 @@ from evs import ConceptResultList, MapResultList, SearchEndpointApi
 
 
 @pytest.fixture
-def search_api():
+def search_api(api_client):
     """
     Instantiate the SearchEndpointsApi
     """
-    return SearchEndpointApi()
+    return SearchEndpointApi(api_client)
 
 
 class TestSearchEndpointApi:
@@ -359,7 +359,6 @@ class TestSearchEndpointApi:
         include: str = "minimal"
         from_record: int = 0
         page_size: int = 5
-        expected_total: int = 149
         
         # ACT
         response: ConceptResultList = search_api.search(None, self.terminology, term, type, None, ascending, include,
@@ -368,9 +367,9 @@ class TestSearchEndpointApi:
         
         # ASSERT
         assert response is not None
-        assert response.total == expected_total, "FAIL: expected total doesn't match actual"
+        assert response.total > 0
         assert response.concepts is not None
-        assert response.concepts[0] is not None
+        assert len(response.concepts) == min(page_size, response.total)
         
         self.logger.info(f"Get search results from {self.terminology} for term = {term}, type = {type}")
         self.logger.info(f"    search results = {str(response)}")

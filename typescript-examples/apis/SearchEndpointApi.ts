@@ -48,7 +48,7 @@ export class SearchEndpointApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/sparql/{terminology}'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
@@ -85,7 +85,7 @@ export class SearchEndpointApiRequestFactory extends BaseAPIRequestFactory {
         requestContext.setBody(serializedBody);
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -108,7 +108,7 @@ export class SearchEndpointApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/sparql/{terminology}/prefixes'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -116,7 +116,7 @@ export class SearchEndpointApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -264,7 +264,7 @@ export class SearchEndpointApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -322,7 +322,7 @@ export class SearchEndpointApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/search'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -413,7 +413,7 @@ export class SearchEndpointApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -480,7 +480,7 @@ export class SearchEndpointApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/search'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
@@ -587,7 +587,7 @@ export class SearchEndpointApiRequestFactory extends BaseAPIRequestFactory {
         requestContext.setBody(serializedBody);
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -608,12 +608,12 @@ export class SearchEndpointApiResponseProcessor {
      */
      public async getSparqlBindingsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<MapResultList >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("400", response.httpStatusCode)) {
+        if (isCodeInRange("417", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: MapResultList = ObjectSerializer.deserialize(
@@ -622,12 +622,12 @@ export class SearchEndpointApiResponseProcessor {
             ) as MapResultList;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("417", response.httpStatusCode)) {
+        if (isCodeInRange("400", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -651,6 +651,13 @@ export class SearchEndpointApiResponseProcessor {
      */
      public async getSparqlPrefixesWithHttpInfo(response: ResponseContext): Promise<HttpInfo<string >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -664,13 +671,6 @@ export class SearchEndpointApiResponseProcessor {
                 "RestException", ""
             ) as RestException;
             throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
-        }
-        if (isCodeInRange("417", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -694,19 +694,19 @@ export class SearchEndpointApiResponseProcessor {
      */
      public async searchWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ConceptResultList >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
             throw new ApiException<RestException>(response.httpStatusCode, "Resource not found", body, response.headers);
-        }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: ConceptResultList = ObjectSerializer.deserialize(
@@ -715,12 +715,12 @@ export class SearchEndpointApiResponseProcessor {
             ) as ConceptResultList;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("417", response.httpStatusCode)) {
+        if (isCodeInRange("400", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -744,12 +744,12 @@ export class SearchEndpointApiResponseProcessor {
      */
      public async searchSingleTerminologyWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ConceptResultList >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("400", response.httpStatusCode)) {
+        if (isCodeInRange("417", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: ConceptResultList = ObjectSerializer.deserialize(
@@ -758,12 +758,12 @@ export class SearchEndpointApiResponseProcessor {
             ) as ConceptResultList;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("417", response.httpStatusCode)) {
+        if (isCodeInRange("400", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -787,12 +787,12 @@ export class SearchEndpointApiResponseProcessor {
      */
      public async searchSingleTerminologySparqlWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ConceptResultList >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("400", response.httpStatusCode)) {
+        if (isCodeInRange("417", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: ConceptResultList = ObjectSerializer.deserialize(
@@ -801,12 +801,12 @@ export class SearchEndpointApiResponseProcessor {
             ) as ConceptResultList;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("417", response.httpStatusCode)) {
+        if (isCodeInRange("400", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

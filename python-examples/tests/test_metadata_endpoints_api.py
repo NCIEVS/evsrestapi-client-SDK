@@ -8,11 +8,11 @@ from evs.exceptions import NotFoundException
 
 
 @pytest.fixture
-def metadata_api():
+def metadata_api(api_client):
     """
     Instantiate the MetadataEndpointsApi
     """
-    return MetadataEndpointsApi()
+    return MetadataEndpointsApi(api_client)
 
 
 class TestMetadataEndpointsApi:

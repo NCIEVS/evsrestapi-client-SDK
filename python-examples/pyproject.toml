@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "evs"
-version = "1.0.0"
+version = "2.6.0"
 description = "NCI EVS Rest API"
 authors = ["NCI EVS <NCIAppSupport@nih.gov>"]
 license = "NoLicense"

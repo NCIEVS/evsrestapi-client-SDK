@@ -13,6 +13,19 @@ permissions:
   contents: read
 
 jobs:
+  test-go:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: go-examples
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.x'
+          cache-dependency-path: go-examples/go.sum
+      - run: go test -count=1 ./...
+
   trivy-scan-go:
     runs-on: ubuntu-latest
       

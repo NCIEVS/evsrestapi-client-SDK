@@ -5,11 +5,11 @@ from evs import Concept, MappingResultList, MapsetEndpointsApi
 
 
 @pytest.fixture
-def mapset_api():
+def mapset_api(api_client):
     """
     Instantiate the MapsetEndpointsApi
     """
-    return MapsetEndpointsApi()
+    return MapsetEndpointsApi(api_client)
 
 
 class TestMapsetEndpointsApi:

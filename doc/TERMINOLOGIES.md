@@ -1,5 +1,3 @@
-<a name="top" />
-
 # EVSRESTAPI Supported Terminologies
 
 Many of the API endpoints make use of an "terminology" parameter that indicates
