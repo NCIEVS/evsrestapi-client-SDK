@@ -1,0 +1,47 @@
+HTTP/1.1 200
+Content-Type: application/json
+Content-Length: 551
+Date: Wed, 09 Dec 2026 18:28:51 GMT
+
+{
+  "total": 3,
+  "timeTaken": 182,
+  "parameters": {
+    "type": "contains",
+    "include": "minimal",
+    "fromRecord": 0,
+    "pageSize": 10,
+    "terminology": [
+      "ncit"
+    ]
+  },
+  "concepts": [
+    {
+      "code": "C7058",
+      "name": "Melanocytic Neoplasm",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C9305",
+      "name": "Malignant Neoplasm",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C3224",
+      "name": "Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    }
+  ]
+}
