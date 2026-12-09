@@ -28,9 +28,10 @@ def run_gradle(cmd_args):
 
     gradlew = ["./gradlew"]
     if sys.platform == "win32":
-        gradle_path = shutil.which("gradle")
-        if os.path.exists(os.path.join(BASE_DIR, "gradlew.bat")):
-            gradlew = ["gradlew.bat"]
+        gradlew_bat = os.path.join(BASE_DIR, "gradlew.bat")
+        gradle_path = shutil.which("gradle.bat") or shutil.which("gradle.cmd")
+        if os.path.exists(gradlew_bat):
+            gradlew = [gradlew_bat]
         elif gradle_path:
             gradlew = [gradle_path]
         else:

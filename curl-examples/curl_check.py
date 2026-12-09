@@ -1,5 +1,6 @@
 import os
 import re
+import shlex
 import subprocess
 import sys
 
@@ -23,20 +24,36 @@ def check_jq():
 def execute_curl(command):
     """Runs a curl command and returns the raw output, or None (and records it as unhealthy) on failure.
 
-    The README commands look like `curl "<url>" | jq .`. To catch failures they are run with
-    `set -o pipefail` and curl's --fail-with-body (so an HTTP error such as a 404 fails the command),
+    The README commands look like `curl "<url>" | jq .`. To catch failures, curl is run with
+    `--fail-with-body` (so an HTTP error such as a 404 fails the command) and piped through `jq`,
     and empty output (e.g. a connection failure) counts as a failure too.
     """
-    checked = "set -o pipefail; " + command.replace("curl ", "curl -sS --fail-with-body ", 1)
     try:
-        result = subprocess.run(["bash", "-c", checked], capture_output = True, text = True)
-        if result.returncode == 0 and result.stdout.strip():
-            healthy_scripts.append(command)
-            return result.stdout
-        print(f"Error executing: {command}", file = sys.stderr)
-        print(f"Curl error: {result.stderr.strip() or 'no output'}", file = sys.stderr)
-        if result.stdout.strip():
-            print(result.stdout.strip(), file = sys.stderr)
+        stages = [shlex.split(part) for part in command.split("|")]
+        curl_args = stages[0]
+        if curl_args and curl_args[0] == "curl":
+            curl_args = ["curl", "-sS", "--fail-with-body"] + curl_args[1:]
+        result = subprocess.run(curl_args, capture_output = True, text = True, encoding = "utf-8", errors = "replace")
+        if result.returncode != 0 or not result.stdout.strip():
+            print(f"Error executing: {command}", file = sys.stderr)
+            print(f"Curl error: {result.stderr.strip() or 'no output'}", file = sys.stderr)
+            if result.stdout.strip():
+                print(result.stdout.strip(), file = sys.stderr)
+            unhealthy_scripts.append(command)
+            return None
+
+        output = result.stdout
+        for stage in stages[1:]:
+            stage_result = subprocess.run(stage, input = output, capture_output = True, text = True, encoding = "utf-8", errors = "replace")
+            if stage_result.returncode != 0 or not stage_result.stdout.strip():
+                print(f"Error executing: {command}", file = sys.stderr)
+                print(f"Pipe error: {stage_result.stderr.strip() or 'no output'}", file = sys.stderr)
+                unhealthy_scripts.append(command)
+                return None
+            output = stage_result.stdout
+
+        healthy_scripts.append(command)
+        return output
     except Exception as e:
         print(f"Exception running curl: {e}", file = sys.stderr)
     unhealthy_scripts.append(command)
@@ -97,7 +114,7 @@ def run_sections(sections):
             # ignore extra responses if there are more responses in a section than sample files
             if response and file_index < len(section["files"]):
                 try:
-                    jq_process = subprocess.run(["jq", "."], input = response, text = True, capture_output = True, check = True)
+                    jq_process = subprocess.run(["jq", "."], input = response, text = True, encoding = "utf-8", errors = "replace", capture_output = True, check = True)
                     formatted_response = jq_process.stdout
                 except subprocess.CalledProcessError:
                     print(f"Error processing JSON with jq: {curl_cmd}", file = sys.stderr)
