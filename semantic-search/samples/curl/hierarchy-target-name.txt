@@ -1,6 +1,11 @@
+HTTP/1.1 200
+Content-Type: application/json
+Content-Length: 1695
+Date: Wed, 09 Dec 2026 17:00:05 GMT
+
 {
   "total": 1066,
-  "timeTaken": 145,
+  "timeTaken": 216,
   "parameters": {
     "type": "contains",
     "include": "minimal",
@@ -12,17 +17,8 @@
   },
   "concepts": [
     {
-      "code": "C133170",
-      "name": "Head and Neck Mucosal Melanoma Clinical Distant Metastasis TNM Finding v8",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C133171",
-      "name": "Head and Neck Mucosal Melanoma cM0 TNM Finding v8",
+      "code": "C103862",
+      "name": "Allogeneic Irradiated Melanoma Cell Vaccine CSF470",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -30,8 +26,8 @@
       "active": true
     },
     {
-      "code": "C133178",
-      "name": "Head and Neck Mucosal Melanoma pT3 TNM Finding v8",
+      "code": "C107169",
+      "name": "Allogeneic HLA-A2/4-1BB ligand-expressing Melanoma Vaccine",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -39,8 +35,8 @@
       "active": true
     },
     {
-      "code": "C133179",
-      "name": "Head and Neck Mucosal Melanoma pT4 TNM Finding v8",
+      "code": "C111020",
+      "name": "Uveal Class 1 Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -48,26 +44,8 @@
       "active": true
     },
     {
-      "code": "C133186",
-      "name": "Head and Neck Mucosal Melanoma by AJCC v7 Stage",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C133187",
-      "name": "Head and Neck Mucosal Melanoma",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": false,
-      "active": true
-    },
-    {
-      "code": "C134575",
-      "name": "Xiphophorus Melanoma",
+      "code": "C111021",
+      "name": "Uveal Class 2 Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -75,8 +53,26 @@
       "active": true
     },
     {
-      "code": "C136927",
-      "name": "Cutaneous Melanoma pM1b TNM Finding v8",
+      "code": "C111022",
+      "name": "Uveal Class 1a Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C111023",
+      "name": "Uveal Class 1b Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C111030",
+      "name": "Uveal Melanoma by Gene Expression Profile",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -84,8 +80,17 @@
       "active": true
     },
     {
-      "code": "C136930",
-      "name": "Cutaneous Melanoma pM1c TNM Finding v8",
+      "code": "C112003",
+      "name": "Neoantigen-based Melanoma-Poly-ICLC Vaccine",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C114828",
+      "name": "Mucosal Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -93,8 +98,8 @@
       "active": true
     },
     {
-      "code": "C136931",
-      "name": "Cutaneous Melanoma pM1c(0) TNM Finding v8",
+      "code": "C116017",
+      "name": "Melanoma-Associated Antigen Family A",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",

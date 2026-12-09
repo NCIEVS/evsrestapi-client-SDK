@@ -1,0 +1,13 @@
+HTTP/1.1 400
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 17:00:06 GMT
+Connection: close
+
+{
+  "timestamp": 1796835606458,
+  "status": 400,
+  "error": "Bad Request",
+  "message": "target: must not be null",
+  "path": "/api/v1/concept/ncit/search"
+}

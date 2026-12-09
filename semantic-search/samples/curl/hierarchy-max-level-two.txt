@@ -1,6 +1,11 @@
+HTTP/1.1 200
+Content-Type: application/json
+Content-Length: 1623
+Date: Wed, 09 Dec 2026 17:00:05 GMT
+
 {
-  "total": 308,
-  "timeTaken": 58,
+  "total": 100,
+  "timeTaken": 42,
   "parameters": {
     "type": "contains",
     "include": "minimal",
@@ -12,8 +17,8 @@
   },
   "concepts": [
     {
-      "code": "C133186",
-      "name": "Head and Neck Mucosal Melanoma by AJCC v7 Stage",
+      "code": "C114828",
+      "name": "Mucosal Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -21,8 +26,17 @@
       "active": true
     },
     {
-      "code": "C133187",
-      "name": "Head and Neck Mucosal Melanoma",
+      "code": "C118828",
+      "name": "Orbital Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
+      "active": true
+    },
+    {
+      "code": "C131506",
+      "name": "Childhood Melanoma",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -30,44 +44,8 @@
       "active": true
     },
     {
-      "code": "C137649",
-      "name": "Clinical Stage IA Cutaneous Melanoma AJCC v8",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": true,
-      "active": true
-    },
-    {
-      "code": "C137654",
-      "name": "Clinical Stage IIC Cutaneous Melanoma AJCC v8",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": true,
-      "active": true
-    },
-    {
-      "code": "C137655",
-      "name": "Clinical Stage III Cutaneous Melanoma AJCC v8",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": true,
-      "active": true
-    },
-    {
-      "code": "C137662",
-      "name": "Pathologic Stage 0 Cutaneous Melanoma AJCC v8",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": true,
-      "active": true
-    },
-    {
-      "code": "C137663",
-      "name": "Pathologic Stage I Cutaneous Melanoma AJCC v8",
+      "code": "C133504",
+      "name": "Metastatic Melanoma in the Central Nervous System",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
@@ -75,30 +53,57 @@
       "active": true
     },
     {
-      "code": "C137664",
-      "name": "Pathologic Stage IA Cutaneous Melanoma AJCC v8",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": true,
-      "active": true
-    },
-    {
-      "code": "C137665",
-      "name": "Pathologic Stage IB Cutaneous Melanoma AJCC v8",
-      "terminology": "ncit",
-      "version": "25.12e",
-      "conceptStatus": "DEFAULT",
-      "leaf": true,
-      "active": true
-    },
-    {
-      "code": "C137666",
-      "name": "Pathologic Stage II Cutaneous Melanoma AJCC v8",
+      "code": "C137645",
+      "name": "Cutaneous Melanoma by AJCC v8 Stage",
       "terminology": "ncit",
       "version": "25.12e",
       "conceptStatus": "DEFAULT",
       "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C147983",
+      "name": "Refractory Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C148245",
+      "name": "Unresectable Cutaneous Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C148494",
+      "name": "Locally Advanced Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C148517",
+      "name": "Unresectable Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": false,
+      "active": true
+    },
+    {
+      "code": "C150544",
+      "name": "Refractory Cutaneous Melanoma",
+      "terminology": "ncit",
+      "version": "25.12e",
+      "conceptStatus": "DEFAULT",
+      "leaf": true,
       "active": true
     }
   ]
