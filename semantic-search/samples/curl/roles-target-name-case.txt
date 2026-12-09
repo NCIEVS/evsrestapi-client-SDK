@@ -1,0 +1,18 @@
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 23:14:58 GMT
+
+{
+  "total": 0,
+  "timeTaken": 9,
+  "parameters": {
+    "type": "contains",
+    "include": "minimal",
+    "fromRecord": 0,
+    "pageSize": 10,
+    "terminology": [
+      "ncit"
+    ]
+  }
+}
