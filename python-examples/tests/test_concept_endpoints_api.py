@@ -8,11 +8,11 @@ from evs import Association, AssociationEntryResultList, Concept, ConceptEndpoin
 
 
 @pytest.fixture
-def concept_api():
+def concept_api(api_client):
     """
     Instantiate the ConceptEndpointsApi
     """
-    return ConceptEndpointsApi()
+    return ConceptEndpointsApi(api_client)
 
 
 class TestConceptEndpointsApi:

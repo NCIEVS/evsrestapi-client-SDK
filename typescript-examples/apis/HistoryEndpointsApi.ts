@@ -38,8 +38,8 @@ export class HistoryEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/history/{terminology}/{code}/replacements'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -47,7 +47,7 @@ export class HistoryEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -77,7 +77,7 @@ export class HistoryEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/history/{terminology}/replacements'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -90,7 +90,7 @@ export class HistoryEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -111,12 +111,12 @@ export class HistoryEndpointsApiResponseProcessor {
      */
      public async getReplacementsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<History> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("400", response.httpStatusCode)) {
+        if (isCodeInRange("417", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: Array<History> = ObjectSerializer.deserialize(
@@ -125,12 +125,12 @@ export class HistoryEndpointsApiResponseProcessor {
             ) as Array<History>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("417", response.httpStatusCode)) {
+        if (isCodeInRange("400", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -154,12 +154,12 @@ export class HistoryEndpointsApiResponseProcessor {
      */
      public async getReplacementsFromListWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<History> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("400", response.httpStatusCode)) {
+        if (isCodeInRange("417", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: Array<History> = ObjectSerializer.deserialize(
@@ -168,12 +168,12 @@ export class HistoryEndpointsApiResponseProcessor {
             ) as Array<History>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("417", response.httpStatusCode)) {
+        if (isCodeInRange("400", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

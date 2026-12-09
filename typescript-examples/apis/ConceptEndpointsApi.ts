@@ -39,7 +39,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/codes'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -50,7 +50,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -86,8 +86,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/associations/{codeOrLabel}'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'codeOrLabel' + '}', encodeURIComponent(String(codeOrLabel)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{codeOrLabel}', encodeURIComponent(String(codeOrLabel)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -108,7 +108,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -140,8 +140,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/associations'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -152,7 +152,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -184,8 +184,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/children'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -196,7 +196,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -232,8 +232,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -254,7 +254,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -288,7 +288,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -309,7 +309,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -347,8 +347,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/descendants'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -374,7 +374,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -406,8 +406,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/disjointWith'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -418,7 +418,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -450,8 +450,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/history'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -462,7 +462,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -494,8 +494,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/inverseAssociations'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -506,7 +506,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -538,8 +538,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/inverseRoles'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -550,7 +550,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -582,8 +582,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/maps'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -594,7 +594,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -626,8 +626,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/parents'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -638,7 +638,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -676,8 +676,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/pathsFromRoot'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -703,7 +703,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -748,9 +748,9 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/pathsToAncestor/{ancestorCode}'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)))
-            .replace('{' + 'ancestorCode' + '}', encodeURIComponent(String(ancestorCode)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)))
+            .replace('{ancestorCode}', encodeURIComponent(String(ancestorCode)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -776,7 +776,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -814,8 +814,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/pathsToRoot'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -841,7 +841,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -873,8 +873,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/roles'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -885,7 +885,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -912,7 +912,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/roots'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -928,7 +928,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -967,8 +967,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/subsetMembers/{code}'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -994,7 +994,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -1028,8 +1028,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/subtree'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -1045,7 +1045,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -1079,8 +1079,8 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
         // Path Params
         const localVarPath = '/api/v1/concept/{terminology}/{code}/subtree/children'
-            .replace('{' + 'terminology' + '}', encodeURIComponent(String(terminology)))
-            .replace('{' + 'code' + '}', encodeURIComponent(String(code)));
+            .replace('{terminology}', encodeURIComponent(String(terminology)))
+            .replace('{code}', encodeURIComponent(String(code)));
 
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
@@ -1096,7 +1096,7 @@ export class ConceptEndpointsApiRequestFactory extends BaseAPIRequestFactory {
 
 
         
-        const defaultAuth: SecurityAuthentication | undefined = _options?.authMethods?.default || this.configuration?.authMethods?.default
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
         if (defaultAuth?.applySecurityAuthentication) {
             await defaultAuth?.applySecurityAuthentication(requestContext);
         }
@@ -1117,12 +1117,12 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getAllCodesForTerminologyWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<string> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("404", response.httpStatusCode)) {
+        if (isCodeInRange("417", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Resource not found", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: Array<string> = ObjectSerializer.deserialize(
@@ -1131,12 +1131,12 @@ export class ConceptEndpointsApiResponseProcessor {
             ) as Array<string>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("417", response.httpStatusCode)) {
+        if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Resource not found", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1160,6 +1160,13 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getAssociationEntriesWithHttpInfo(response: ResponseContext): Promise<HttpInfo<AssociationEntryResultList >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -1173,13 +1180,6 @@ export class ConceptEndpointsApiResponseProcessor {
                 "AssociationEntryResultList", ""
             ) as AssociationEntryResultList;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("417", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1275,19 +1275,19 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getConceptWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Concept >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
             throw new ApiException<RestException>(response.httpStatusCode, "Resource not found", body, response.headers);
-        }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: Concept = ObjectSerializer.deserialize(
@@ -1296,12 +1296,12 @@ export class ConceptEndpointsApiResponseProcessor {
             ) as Concept;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("417", response.httpStatusCode)) {
+        if (isCodeInRange("400", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1325,19 +1325,19 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getConceptsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<Concept> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
             throw new ApiException<RestException>(response.httpStatusCode, "Resource not found", body, response.headers);
-        }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: Array<Concept> = ObjectSerializer.deserialize(
@@ -1346,12 +1346,12 @@ export class ConceptEndpointsApiResponseProcessor {
             ) as Array<Concept>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("417", response.httpStatusCode)) {
+        if (isCodeInRange("400", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "RestException", ""
             ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1375,6 +1375,13 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getDescendantsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<Concept> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -1388,13 +1395,6 @@ export class ConceptEndpointsApiResponseProcessor {
                 "Array<Concept>", ""
             ) as Array<Concept>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("417", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1634,6 +1634,13 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getPathsFromRootWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<Array<Concept>> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -1647,13 +1654,6 @@ export class ConceptEndpointsApiResponseProcessor {
                 "Array<Array<Concept>>", ""
             ) as Array<Array<Concept>>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("417", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1677,6 +1677,13 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getPathsToAncestorWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<Array<Concept>> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -1690,13 +1697,6 @@ export class ConceptEndpointsApiResponseProcessor {
                 "Array<Array<Concept>>", ""
             ) as Array<Array<Concept>>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("417", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1720,6 +1720,13 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getPathsToRootWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<Array<Concept>> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -1733,13 +1740,6 @@ export class ConceptEndpointsApiResponseProcessor {
                 "Array<Array<Concept>>", ""
             ) as Array<Array<Concept>>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("417", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1799,6 +1799,13 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getRootsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<Concept> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -1812,13 +1819,6 @@ export class ConceptEndpointsApiResponseProcessor {
                 "Array<Concept>", ""
             ) as Array<Concept>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("417", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1842,6 +1842,13 @@ export class ConceptEndpointsApiResponseProcessor {
      */
      public async getSubsetMembers1WithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<Concept> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("417", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
+        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: RestException = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -1855,13 +1862,6 @@ export class ConceptEndpointsApiResponseProcessor {
                 "Array<Concept>", ""
             ) as Array<Concept>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("417", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Expectation failed", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1892,19 +1892,19 @@ export class ConceptEndpointsApiResponseProcessor {
             ) as RestException;
             throw new ApiException<RestException>(response.httpStatusCode, "Resource not found", body, response.headers);
         }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
-        }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: Array<HierarchyNode> = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "Array<HierarchyNode>", ""
             ) as Array<HierarchyNode>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1935,19 +1935,19 @@ export class ConceptEndpointsApiResponseProcessor {
             ) as RestException;
             throw new ApiException<RestException>(response.httpStatusCode, "Resource not found", body, response.headers);
         }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: RestException = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "RestException", ""
-            ) as RestException;
-            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
-        }
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: Array<HierarchyNode> = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "Array<HierarchyNode>", ""
             ) as Array<HierarchyNode>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: RestException = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "RestException", ""
+            ) as RestException;
+            throw new ApiException<RestException>(response.httpStatusCode, "Bad request", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

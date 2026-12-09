@@ -12,7 +12,7 @@ func TestGetVersion(t *testing.T) {
 
 	t.Skip("Skip: TestGetVersion")
 	
-	var used_url = evs.ValidateUrlFile()
+	var used_url = evs.APIURL()
 	fmt.Println(used_url)
 
 	fmt.Println("applicationVersion_test.go: Get Application Version")

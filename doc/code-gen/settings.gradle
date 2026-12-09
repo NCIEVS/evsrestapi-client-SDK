@@ -1,7 +1,8 @@
-// Refresh versions plugin
 plugins {
-  // See https://jmfayard.github.io/refreshVersions
-  id 'de.fayard.refreshVersions' version '0.60.5'
+    // Dependency/plugin versions live in versions.properties.
+    // Run `./gradlew refreshVersions` to see available updates.
+    // See https://jmfayard.github.io/refreshVersions
+    id 'de.fayard.refreshVersions' version '0.60.5'
 }
 
 rootProject.name = "code-gen"

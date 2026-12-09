@@ -37,7 +37,7 @@ There are two ways to pass SPARQL queries
 
 Use an API_URL setting like the one below.
 
-`export API_URL=https://api-evsrest.nci.nih.gov/api/v1`
+`export API_URL=https://api-evsrest.nci.nih.gov`
 
 ### Simple concept query
 
@@ -49,7 +49,7 @@ cat << EOF > query.txt
 SELECT ?code WHERE { ?x a owl:Class . ?x :NHC0 ?code .?x :P108 "Melanoma" }
 EOF
 
-curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
+curl -X POST "$API_URL/api/v1/concept/ncit/search?include=minimal" \
   -H 'Content-type: text/plain' \
   --data-binary '@query.txt' | jq '.'
 ```
@@ -65,7 +65,7 @@ PREFIX owl:<http://www.w3.org/2002/07/owl#>
 SELECT ?code WHERE { ?x a owl:Class . ?x xyz:NHC0 ?code .?x xyz:P108 "Melanoma" }
 EOF
 
-curl -X POST "$API_URL/concept/ncit/search?include=minimal&prefixes=true" \
+curl -X POST "$API_URL/api/v1/concept/ncit/search?include=minimal&prefixes=true" \
   -H 'Content-type: text/plain' \
   --data-binary '@query.txt' | jq '.'
 ```
@@ -95,7 +95,7 @@ SELECT ?code ?name
   }
 EOF
 
-curl -X POST "$API_URL/concept/ncit/search?include=minimal&term=doubling" \
+curl -X POST "$API_URL/api/v1/concept/ncit/search?include=minimal&term=doubling" \
   -H 'Content-type: text/plain' \
   --data-binary '@query.txt' | jq '.'
 ```
@@ -109,7 +109,7 @@ cat << EOF > query.txt
 SELECT ?xxx WHERE { ?x a owl:Class . ?x :NHC0 ?xxx .?x :P108 "Melanoma" }
 EOF
 
-curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
+curl -X POST "$API_URL/api/v1/concept/ncit/search?include=minimal" \
   -H 'Content-type: text/plain' \
   --data-binary '@query.txt' | jq '.'
 ```
@@ -123,7 +123,7 @@ cat << EOF > query.txt
 SELECT ?code WHERE { ?x a owl:Class . ?x :NHC0 ?code .?x :P108 "Melanoma" ABCDEF 123456 }
 EOF
 
-curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
+curl -X POST "$API_URL/api/v1/concept/ncit/search?include=minimal" \
   -H 'Content-type: text/plain' \
   --data-binary '@query.txt' | jq '.'
 ```
@@ -134,7 +134,7 @@ curl -X POST "$API_URL/concept/ncit/search?include=minimal" \
 
 Use an API_URL setting like the one below.
 
-`export API_URL=https://api-evsrest.nci.nih.gov/api/v1`
+`export API_URL=https://api-evsrest.nci.nih.gov`
 
 ### Simple query to get code, name
 
@@ -148,7 +148,7 @@ cat << EOF > query.txt
 SELECT ?code ?x { ?x a owl:Class . ?x :NHC0 ?code . }
 EOF
 
-curl -X POST "$API_URL/sparql/ncit?fromRecord=0&pageSize=10" \
+curl -X POST "$API_URL/api/v1/sparql/ncit?fromRecord=0&pageSize=10" \
   -H 'Content-type: text/plain' \
   --data-binary '@query.txt' | jq '.'
 ```
@@ -164,7 +164,7 @@ PREFIX owl:<http://www.w3.org/2002/07/owl#>
 SELECT ?code ?x { ?x a owl:Class . ?x xyz:NHC0 ?code . }
 EOF
 
-curl -X POST "$API_URL/sparql/ncit?fromRecord=0&pageSize=10&prefixes=true" \
+curl -X POST "$API_URL/api/v1/sparql/ncit?fromRecord=0&pageSize=10&prefixes=true" \
   -H 'Content-type: text/plain' \
   --data-binary '@query.txt' | jq '.'
 ```
@@ -183,7 +183,7 @@ where {   values ?superclass { :C25791 }  ?subject owl:equivalentClass ?an ;
 }
 EOF
 
-curl -X POST "$API_URL/sparql/ncit?fromRecord=0&pageSize=10" \
+curl -X POST "$API_URL/api/v1/sparql/ncit?fromRecord=0&pageSize=10" \
   -H 'Content-type: text/plain' \
   --data-binary '@query.txt' | jq '.'
 ```
@@ -197,7 +197,7 @@ cat << EOF > query.txt
 SELECT ?code ?x { ?x a owl:Class . ?x :NHC0 ?code . ABCDEF 12345 }
 EOF
 
-curl -X POST "$API_URL/sparql/ncit?fromRecord=0&pageSize=10" \
+curl -X POST "$API_URL/api/v1/sparql/ncit?fromRecord=0&pageSize=10" \
   -H 'Content-type: text/plain' \
   --data-binary '@query.txt' | jq '.'
 ```
