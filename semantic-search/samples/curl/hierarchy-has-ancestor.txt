@@ -1,11 +1,11 @@
 HTTP/1.1 200
 Content-Type: application/json
-Content-Length: 1629
-Date: Wed, 09 Dec 2026 17:00:04 GMT
+Content-Length: 1630
+Date: Wed, 09 Dec 2026 17:04:38 GMT
 
 {
   "total": 308,
-  "timeTaken": 58,
+  "timeTaken": 178,
   "parameters": {
     "type": "contains",
     "include": "minimal",

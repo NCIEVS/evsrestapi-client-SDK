@@ -295,16 +295,16 @@ curl --silent --show-error --include \
 
 See sample payload in [`samples/curl/hierarchy-max-level-large-above.txt`](samples/curl/hierarchy-max-level-large-above.txt).
 
-## Unsupported field
+## Unsupported source field
 
-Baseline: **Concepts below a target code**. Add only `includeSelf`. Expected HTTP 400: hierarchy queries have no `includeSelf` field. The target is always included; see the note above on leaving it out.
+Baseline: **Concepts below a target code**. Add only source. Expected HTTP 400: hierarchy queries have no source field.
 
 ```bash
 curl --silent --show-error --include \
   --request POST \
   --header "Content-Type: application/json" \
   --header "Accept: application/json" \
-  --data-raw '{"type": "HasAncestor", "target": "C3224", "includeSelf": false}' \
+  --data-raw '{"type": "HasAncestor", "target": "C3224", "source": "NCI"}' \
   "$API_URL/concept/ncit/search?fromRecord=0&pageSize=10&include=minimal"
 ```
 
