@@ -1,7 +1,7 @@
 # Shared search behavior
 
 These examples apply the common query endpoint behavior to the same NCIt role
-query used in [Roles](roles.md). Every curl example below has a captured HTTP response.
+query used in [Roles](search/roles.md). Every curl example below has a captured HTTP response.
 
 Samples were captured on 2026-12-08 from a local EVSRESTAPI 2.6.0.RELEASE build
 dated 2026-12-04 with NCIt 25.12e. Files include the observed HTTP status and
@@ -27,7 +27,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-base.txt`](samples/curl/search-base.txt).
+See sample payload in [`search/samples/curl/search-base.txt`](search/samples/curl/search-base.txt).
 
 ## Second page
 
@@ -44,7 +44,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-offset-five.txt`](samples/curl/search-offset-five.txt).
+See sample payload in [`search/samples/curl/search-offset-five.txt`](search/samples/curl/search-offset-five.txt).
 
 ## One result per page
 
@@ -61,7 +61,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-page-size-one.txt`](samples/curl/search-page-size-one.txt).
+See sample payload in [`search/samples/curl/search-page-size-one.txt`](search/samples/curl/search-page-size-one.txt).
 
 ## Ten results per page
 
@@ -78,7 +78,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-page-size-ten.txt`](samples/curl/search-page-size-ten.txt).
+See sample payload in [`search/samples/curl/search-page-size-ten.txt`](search/samples/curl/search-page-size-ten.txt).
 
 ## One thousand results per page
 
@@ -95,7 +95,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-page-size-thousand.txt`](samples/curl/search-page-size-thousand.txt).
+See sample payload in [`search/samples/curl/search-page-size-thousand.txt`](search/samples/curl/search-page-size-thousand.txt).
 
 ## Default offset
 
@@ -112,7 +112,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-default-offset.txt`](samples/curl/search-default-offset.txt).
+See sample payload in [`search/samples/curl/search-default-offset.txt`](search/samples/curl/search-default-offset.txt).
 
 ## Default page size
 
@@ -129,7 +129,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-default-page-size.txt`](samples/curl/search-default-page-size.txt).
+See sample payload in [`search/samples/curl/search-default-page-size.txt`](search/samples/curl/search-default-page-size.txt).
 
 ## Default returned fields
 
@@ -146,7 +146,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-default-include.txt`](samples/curl/search-default-include.txt).
+See sample payload in [`search/samples/curl/search-default-include.txt`](search/samples/curl/search-default-include.txt).
 
 ## Summary returned fields
 
@@ -163,7 +163,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-include-summary.txt`](samples/curl/search-include-summary.txt).
+See sample payload in [`search/samples/curl/search-include-summary.txt`](search/samples/curl/search-include-summary.txt).
 
 ## Full returned fields
 
@@ -180,7 +180,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-include-full.txt`](samples/curl/search-include-full.txt).
+See sample payload in [`search/samples/curl/search-include-full.txt`](search/samples/curl/search-include-full.txt).
 
 ## All returned fields
 
@@ -197,7 +197,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-include-all.txt`](samples/curl/search-include-all.txt).
+See sample payload in [`search/samples/curl/search-include-all.txt`](search/samples/curl/search-include-all.txt).
 
 ## Invalid page size
 
@@ -214,7 +214,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-invalid-page-size.txt`](samples/curl/search-invalid-page-size.txt).
+See sample payload in [`search/samples/curl/search-invalid-page-size.txt`](search/samples/curl/search-invalid-page-size.txt).
 
 ## Page ending at the result window
 
@@ -231,7 +231,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-window-edge.txt`](samples/curl/search-window-edge.txt).
+See sample payload in [`search/samples/curl/search-window-edge.txt`](search/samples/curl/search-window-edge.txt).
 
 ## Page ending beyond the result window
 
@@ -248,7 +248,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-window-exceeded.txt`](samples/curl/search-window-exceeded.txt).
+See sample payload in [`search/samples/curl/search-window-exceeded.txt`](search/samples/curl/search-window-exceeded.txt).
 
 ## Missing node type
 
@@ -264,7 +264,7 @@ curl --silent --show-error --include \
 }'
 ```
 
-See sample payload in [`samples/curl/search-missing-type.txt`](samples/curl/search-missing-type.txt).
+See sample payload in [`search/samples/curl/search-missing-type.txt`](search/samples/curl/search-missing-type.txt).
 
 ## Query nesting limits
 

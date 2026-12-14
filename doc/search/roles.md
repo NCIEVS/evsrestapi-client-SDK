@@ -23,7 +23,7 @@ Role name/code equality was checked on the captured pages and totals; additional
 HTTP requests compared all 30 target-code matches and the 32 target-name matches.
 
 For paging, returned fields, defaults, and common limits, see
-[Shared search behavior](search-behavior.md).
+[Shared search behavior](../shared-behavior.md).
 
 ## Role by name without target
 
