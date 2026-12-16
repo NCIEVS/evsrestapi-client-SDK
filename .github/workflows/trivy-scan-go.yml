@@ -50,7 +50,7 @@ jobs:
           exit 1
         fi
 
-        trivy fs go.sum --format json --severity HIGH,CRITICAL \
+        trivy fs go.sum --ignorefile ../.trivyignore --format json --severity HIGH,CRITICAL \
         | tee trivy_raw.json \
         | jq '[.Results[]?.Vulnerabilities[]?]' > filtered.json
         /bin/rm -f trivy_raw.json
