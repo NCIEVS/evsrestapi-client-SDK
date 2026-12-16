@@ -12,7 +12,7 @@ include = ["evs/py.typed"]
 [tool.poetry.dependencies]
 python = "^3.10"
 
-urllib3 = "^2.7.0"
+urllib3 = "^2.8.0"
 python-dateutil = ">=2.8.2"
 pydantic = ">=2"
 typing-extensions = ">=4.7.1"
