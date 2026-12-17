@@ -40,7 +40,7 @@ jobs:
       run: |
         ./gradlew dependencies --write-locks
 
-        trivy fs gradle.lockfile --format json --severity HIGH,CRITICAL \
+        trivy fs gradle.lockfile --ignorefile ../.trivyignore --format json --severity HIGH,CRITICAL \
         | tee /dev/tty \
         | jq '[.Results[]?.Vulnerabilities[]?]' > filtered.json
 

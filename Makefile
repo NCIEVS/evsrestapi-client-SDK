@@ -74,7 +74,30 @@ sync-version:
 check-version:
 	$(PYTHON) scripts/sync_version.py --check
 
+# Report all HIGH and CRITICAL dependency vulnerabilities in the java/python/go/typescript examples,
+# with installed and fixed versions. The complete HTML report is written to report.html.
+# Each client's dependency list is staged under a temp dir (java/, python/, go/, typescript/) and scanned once:
+#   java: gradle.lockfile from "./gradlew dependencies --write-locks" (always removed afterwards)
+#   python: requirements.txt + test-requirements.txt resolved to exact pins with "pip install --dry-run"
+#           (Trivy ignores unpinned requirements)
+#   go: go.mod/go.sum; typescript: package.json/package-lock.json (incl. dev dependencies)
+# Accepted findings go in .trivyignore.
+scan:
+	@set -e; \
+	tmp=`mktemp -d`; \
+	trap '/bin/rm -rf "$$tmp" java-examples/gradle/dependency-locks java-examples/gradle.lockfile' EXIT; \
+	mkdir -p "$$tmp/java" "$$tmp/python" "$$tmp/go" "$$tmp/typescript"; \
+	(cd java-examples && ./gradlew -q dependencies --write-locks > /dev/null); \
+	cp java-examples/gradle.lockfile "$$tmp/java/"; \
+	(cd python-examples && $(TEST_PYTHON) -m pip install --dry-run --ignore-installed --quiet --report - \
+		-r requirements.txt -r test-requirements.txt) \
+		| jq -r '.install[].metadata | "\(.name)==\(.version)"' > "$$tmp/python/requirements.txt"; \
+	cp go-examples/go.mod go-examples/go.sum "$$tmp/go/"; \
+	cp typescript-examples/package.json typescript-examples/package-lock.json "$$tmp/typescript/"; \
+	trivy fs "$$tmp" --scanners vuln --include-dev-deps --ignorefile .trivyignore --severity HIGH,CRITICAL --format table; \
+	trivy fs "$$tmp" --scanners vuln --include-dev-deps --ignorefile .trivyignore --format template -o report.html --template "@config/trivy/html.tpl"
+
 clean:
 	@echo "Cleaning ${BUILD_DIR} directory if it exists"
 
-.PHONY: check-version
+.PHONY: build jar pretest python-venv test test-postman test-fhir test-python test-java test-go test-typescript test-curl test-bash sync-version check-version scan clean

@@ -41,23 +41,21 @@ jobs:
         wget https://github.com/aquasecurity/trivy/releases/download/${TRIVY_LATEST_VERSION}/trivy_${TRIVY_LATEST_VERSION#v}_Linux-64bit.deb
         sudo dpkg -i trivy_${TRIVY_LATEST_VERSION#v}_Linux-64bit.deb
     
-    # Run Trivy to scan the repository or container image
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.15'
+
+    # Trivy only reads exact (==) pins, so resolve the requirement ranges first (as "make scan" does)
     - name: Run Trivy scan and check Python vulnerabilities
       working-directory: ./python-examples
       run: |
-        # Make sure dependencies file exists
-        if [ -f requirements.txt ]; then
-          target=requirements.txt
-          echo "Using requirements.txt for scanning"
-        elif [ -f poetry.lock ]; then
-          target=poetry.lock
-          echo "Using poetry.lock for scanning"
-        else
-          echo "No supported Python dependency file found (requirements.txt or poetry.lock)"
-          exit 1
-        fi
+        target=requirements-resolved.txt
+        python -m pip install --dry-run --ignore-installed --quiet --report - \
+          -r requirements.txt -r test-requirements.txt \
+        | jq -r '.install[].metadata | "\(.name)==\(.version)"' > "$target"
+        cat "$target"
 
-        trivy fs "$target" --format json --severity HIGH,CRITICAL \
+        trivy fs "$target" --ignorefile ../.trivyignore --format json --severity HIGH,CRITICAL \
         | tee trivy_raw.json \
         | jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "HIGH" or .Severity == "CRITICAL")]' > filtered.json
         /bin/rm -f trivy_raw.json
@@ -73,7 +71,7 @@ jobs:
           echo "No high or critical vulnerabilities found."
         fi
         
-        /bin/rm -f filtered.json
+        /bin/rm -f filtered.json "$target"
       env:
         TRIVY_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-db
 

@@ -38,6 +38,7 @@ captured output in that folder's `samples/` directory. Run them from the repo ro
 | `make test-typescript` | `typescript-examples/typescript_check.py` (Jest)              |
 | `make test-curl`       | `curl-examples/curl_check.py`                                 |
 | `make test-bash`       | `bash-examples/bash_check.py`                                 |
+| `make scan`            | Trivy scan of the java/python/go/typescript example dependencies (HIGH/CRITICAL table; full report in `report.html`) |
 
 Each check exits non-zero if anything fails, so `make test` stops at the first failing folder. Use
 `make -k test` to run them all anyway. To test against another environment, set `API_URL` first (the

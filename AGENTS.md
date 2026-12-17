@@ -27,7 +27,7 @@ results can change when the API's data changes (e.g. a new terminology release).
 
 | Path                   | What it is                                                                                     |
 |------------------------|------------------------------------------------------------------------------------------------|
-| `Makefile`             | **Project version** (`VERSION=`), `build` (maintainers: regenerate all clients), `jar` (build the Java client jar), `pretest` (check required software), `python-venv` (create `python-examples/.venv`, which `test-python`/`pretest` then use), `test` (runs `pretest`, then every `test-<folder>` target, and remakes samples), `test-postman`/`test-fhir`/`test-python`/`test-java`/`test-go`/`test-typescript`/`test-curl`/`test-bash` (one folder), `sync-version`, `check-version`, release tagging |
+| `Makefile`             | **Project version** (`VERSION=`), `build` (maintainers: regenerate all clients), `jar` (build the Java client jar), `pretest` (check required software), `python-venv` (create `python-examples/.venv`, which `test-python`/`pretest` then use), `test` (runs `pretest`, then every `test-<folder>` target, and remakes samples), `test-postman`/`test-fhir`/`test-python`/`test-java`/`test-go`/`test-typescript`/`test-curl`/`test-bash` (one folder), `scan` (Trivy dependency scan of the java/python/go/typescript examples; table + `report.html`), `sync-version`, `check-version`, release tagging |
 | `doc/code-gen/`        | **Maintainer tool**: Gradle project that regenerates each client into its `*-examples` folder. Docs in `doc/code-gen/README.md` |
 | `java-examples/`       | Generated Java client + JUnit tests (`./gradlew test`). Also builds the thin client jar (`./gradlew assemble`); `ClientDemo` in `src/demo` |
 | `python-examples/`     | Generated Python client (`evs/`) + pytest tests (`tests/`)                                     |
@@ -41,7 +41,8 @@ results can change when the API's data changes (e.g. a new terminology release).
 | `*_check.py`           | Per-language runners that run the commands in each README and refresh `samples/`               |
 | `scripts/sync_version.py` | Copies the Makefile `VERSION` into example code, build files and docs                          |
 | `scripts/pretest.sh`   | `make pretest`: checks java/go/node/python3/curl/jq etc. are installed and new enough for `make test` |
-| `.github/workflows/`   | Trivy scans plus live test runs for Go, Java and Python                                        |
+| `.github/workflows/`   | Trivy scans for Go, Java, Python and TypeScript, plus live test runs for Go and Python          |
+| `.trivyignore`, `config/trivy/` | Accepted Trivy findings (used by `make scan` and the CI scans) and the HTML report template for `make scan` |
 
 ## Project version
 
@@ -107,7 +108,9 @@ Update this table whenever a version changes, and keep the minimums in `scripts/
      `package-lock.json`.
    - To verify: run `npx jest`.
 6. **Postman/FHIR.** The scripts install the latest newman. Note any version pinning here.
-7. Update the toolchain table above and the "Requirements" sections of the affected READMEs.
+7. **Security scan.** Run `make scan` (needs `trivy` and `jq`) and fix or justify (in `.trivyignore`) any HIGH or
+   CRITICAL findings. The CI workflows fail on them.
+8. Update the toolchain table above and the "Requirements" sections of the affected READMEs.
 
 ## Common task 2: the API changed, so add tests and docs
 

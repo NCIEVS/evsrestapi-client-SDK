@@ -25,7 +25,7 @@ NAME = "evs"
 VERSION = "2.6.0"
 PYTHON_REQUIRES = ">=3.10"
 REQUIRES = [
-    "urllib3 >= 2.7.0, < 2.8.0",
+    "urllib3 >= 2.8.0, < 2.9.0",
     "python-dateutil",
     "pydantic >= 2",
     "typing-extensions >= 4.7.1",

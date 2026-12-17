@@ -1,6 +1,6 @@
 python_dateutil >= 2.8.1
 setuptools >= 21.0.0
-urllib3 >= 2.7.0, < 2.8.0
+urllib3 >= 2.8.0, < 2.9.0
 pydantic >= 2
 typing-extensions >= 4.7.1
 pytest >= 9.0.3
