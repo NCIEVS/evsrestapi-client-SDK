@@ -13,11 +13,15 @@ resample:
 	cd bash-examples && $(PYTHON) bash_check.py
 
 # Re-run tests across other cases
-test:
+test: test-search-docs
 	cd postman-examples && sh postman.sh
 	cd fhir-examples && sh postman_fhir.sh R4
 	cd python-examples && $(PYTHON) python_check.py
 	cd java-examples && $(PYTHON) java_check.py
+
+# Check runnable semantic-search examples without regenerating samples.
+test-search-docs:
+	$(PYTHON) doc/search_check.py
 
 clean:
 	@echo "Cleaning ${BUILD_DIR} directory if it exists"
@@ -38,4 +42,4 @@ rmtag:
 	git tag -d "v`/bin/date +%Y-%m-%d`-${VERSION}.RELEASE"
 	git push origin --delete "v`/bin/date +%Y-%m-%d`-${VERSION}.RELEASE"
 
-.PHONY: build
+.PHONY: build test test-search-docs

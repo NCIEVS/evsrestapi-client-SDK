@@ -19,7 +19,7 @@ This is an easy-to-use tutorial for accessing EVSRESTAPI APIs.
 - [Click for Java examples.](../main/java-examples/ "Java Examples")
 - [Click for Postman examples.](../main/postman-examples/ "Postman Examples")
 - [Click for Python examples.](../main/python-examples/ "Python Examples")
-- [Semantic search examples: query nodes and filters](doc/semantic-search.md)
+- [Semantic search examples: query nodes and filters](doc/SEMANTIC-SEARCH.md)
 - [Click for Swagger API documentation](https://api-evsrest.nci.nih.gov/swagger-ui/index.html)
 
 ## Automation scripts for examples
@@ -55,6 +55,10 @@ For Python-based helper scripts in this repository, the documentation assumes a 
 - `sdk_check.py` — Runs the Java, Go, Python, and TypeScript SDK check scripts in sequence, then reports how many tests worked or did not work in each SDK and lists any failing commands. Example:
 	```bash
 	python3 sdk_check.py
+	```
+- `make test-search-docs` — Runs the documented semantic-search examples and checks their expected HTTP status and result behavior without writing response snapshots. Set `API_URL` to a deployment supporting semantic search with NCIt loaded, including `/api/v1`. This target also runs as part of `make test`. Example:
+	```bash
+	API_URL=http://localhost:8082/api/v1 make test-search-docs
 	```
 
 Requirements: `newman` (npm) for Postman scripts; Python 3 with `python3` on `PATH` plus `pytest` for the Python helper; Java (JDK) and a working `./gradlew` (Gradle wrapper) for the Java helper.
