@@ -39,7 +39,11 @@ python-venv:
 # Runs pretest, then each test-* target below in turn (stops at the first failure; use make -k to continue).
 test: pretest
 	@echo "Test clients and remake samples"
-	$(MAKE) test-postman test-fhir test-python test-java test-go test-typescript test-curl test-bash
+	$(MAKE) test-search-docs test-postman test-fhir test-python test-java test-go test-typescript test-curl test-bash
+
+# Check semantic-search documentation without regenerating samples.
+test-search-docs:
+	$(PYTHON) doc/search_check.py
 
 # Test one example folder (and remake its samples). These don't run pretest.
 test-postman:
@@ -100,4 +104,4 @@ scan:
 clean:
 	@echo "Cleaning ${BUILD_DIR} directory if it exists"
 
-.PHONY: build jar pretest python-venv test test-postman test-fhir test-python test-java test-go test-typescript test-curl test-bash sync-version check-version scan clean
+.PHONY: build jar pretest python-venv test test-search-docs test-postman test-fhir test-python test-java test-go test-typescript test-curl test-bash sync-version check-version scan clean

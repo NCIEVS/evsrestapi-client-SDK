@@ -19,6 +19,7 @@ This is an easy-to-use tutorial for accessing EVSRESTAPI APIs.
 - [Click for Java examples.](../main/java-examples/ "Java Examples")
 - [Click for Postman examples.](../main/postman-examples/ "Postman Examples")
 - [Click for Python examples.](../main/python-examples/ "Python Examples")
+- [Semantic search examples: query nodes and filters](doc/SEMANTIC-SEARCH.md)
 - [Click for Swagger API documentation](https://api-evsrest.nci.nih.gov/swagger-ui/index.html)
 
 ## Automation scripts for examples
@@ -30,6 +31,7 @@ captured output in that folder's `samples/` directory. Run them from the repo ro
 |------------------------|---------------------------------------------------------------|
 | `make pretest`         | Checks that the required software is installed and new enough |
 | `make test`            | `make pretest`, then every `test-*` target below              |
+| `make test-search-docs` | Checks role, hierarchy, and shared semantic-search examples without writing snapshots |
 | `make test-postman`    | `postman-examples/postman.sh` (Postman collection via newman) |
 | `make test-fhir`       | `fhir-examples/postman_fhir.sh R4` (FHIR collection via newman) |
 | `make test-python`     | `python-examples/python_check.py` (pytest)                    |
@@ -46,6 +48,14 @@ default is production):
 
 ```bash
 export API_URL=https://api-evsrest.nci.nih.gov
+```
+
+`make test-search-docs` requires a deployment supporting semantic search with NCIt loaded.
+Its checker accepts `API_URL` with or without `/api/v1`, and defaults to production
+like the other runners. For a local deployment:
+
+```bash
+API_URL=http://localhost:8082 make test-search-docs
 ```
 
 Requirements: run `make pretest` to see what is missing. In short: Python 3 (`python3` on `PATH`) with the

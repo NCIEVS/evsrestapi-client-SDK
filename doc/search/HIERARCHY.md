@@ -26,11 +26,13 @@ the `descendantOf=C3224` search; `maxLevel` 1 matched the `/children` and
 (HasDescendant) matched the results without `maxLevel`.
 
 For paging, returned fields, defaults, and common limits, see
-[Shared search behavior](../shared-behavior.md).
+[Shared search behavior](../SHARED-BEHAVIOR.md).
 
 ## HasAncestor with target code
 
 Find Melanoma and every concept below it in the hierarchy, at any depth. Only the required fields are supplied; `maxLevel` is unnecessary. Expected HTTP 200. Captured total: 308, Melanoma itself and the 307 concepts below it: the same set as the `descendantOf=C3224` search parameter.
+
+<!-- search-check: {"status": 200, "minTotal": 1} -->
 
 ```bash
 curl --silent --show-error --include \
@@ -45,6 +47,8 @@ curl --silent --show-error --include \
 
 Baseline: **HasAncestor with target code**. Add only `maxLevel` 1. This finds Melanoma and its direct children: the same concepts as the `/concept/ncit/C3224/children` endpoint, plus Melanoma. Expected HTTP 200. Captured total: 20.
 
+<!-- search-check: {"status": 200, "minTotal": 1} -->
+
 ```bash
 curl --silent --show-error --include \
   --request POST \
@@ -57,6 +61,8 @@ curl --silent --show-error --include \
 ## maxLevel 2 with HasAncestor target code
 
 Baseline: **maxLevel 1 with HasAncestor target code**. Change only `maxLevel` to 2. This adds the grandchildren. Distance is the shortest path, so a concept that is a child on one path and a grandchild on another counts as a child. Expected HTTP 200. Captured total: 100.
+
+<!-- search-check: {"status": 200, "minTotal": 1} -->
 
 ```bash
 curl --silent --show-error --include \
@@ -71,6 +77,8 @@ curl --silent --show-error --include \
 
 Baseline: **maxLevel 1 with HasAncestor target code**. Change only `maxLevel` to 10. The hierarchy below Melanoma is five levels deep, so this matches the same concepts as **HasAncestor with target code**, which has no `maxLevel`. Expected HTTP 200. Captured total: 308.
 
+<!-- search-check: {"status": 200, "minTotal": 1} -->
+
 ```bash
 curl --silent --show-error --include \
   --request POST \
@@ -83,6 +91,8 @@ curl --silent --show-error --include \
 ## HasDescendant with target code
 
 Baseline: **HasAncestor with target code**. Change only type to `HasDescendant`. This finds Melanoma and every concept above it, up to the top of the hierarchy, such as Malignant Neoplasm (C9305) and Melanocytic Neoplasm (C7058). Expected HTTP 200. Captured total: 8.
+
+<!-- search-check: {"status": 200, "minTotal": 1} -->
 
 ```bash
 curl --silent --show-error --include \
@@ -97,6 +107,8 @@ curl --silent --show-error --include \
 
 Baseline: **HasDescendant with target code**. Add only `maxLevel` 1. This finds Melanoma and its direct parents, the same concepts as the `/concept/ncit/C3224/parents` endpoint plus Melanoma. Expected HTTP 200. Captured total: 3.
 
+<!-- search-check: {"status": 200, "minTotal": 1} -->
+
 ```bash
 curl --silent --show-error --include \
   --request POST \
@@ -109,6 +121,8 @@ curl --silent --show-error --include \
 ## Largest maxLevel with HasDescendant target code
 
 Baseline: **maxLevel 1 with HasDescendant target code**. Change only `maxLevel` to 2147483647, the largest whole number. HasDescendant reads each target's stored paths to the root, so a large `maxLevel` is accepted and matches the same concepts as **HasDescendant with target code**. HasAncestor rejects the same value; see **Largest maxLevel with HasAncestor target code fixed**. Expected HTTP 200. Captured total: 8.
+
+<!-- search-check: {"status": 200, "minTotal": 1} -->
 
 ```bash
 curl --silent --show-error --include \
@@ -123,6 +137,8 @@ curl --silent --show-error --include \
 
 Baseline: **HasAncestor with target code**. Change only target to the lowercase word `melanoma`. A name target matches every concept whose name contains that word, so this finds each of them and everything below them: far more than the code. Use a code to name one concept. Expected HTTP 200. Captured total: 1,066.
 
+<!-- search-check: {"status": 200, "minTotal": 1} -->
+
 ```bash
 curl --silent --show-error --include \
   --request POST \
@@ -135,6 +151,8 @@ curl --silent --show-error --include \
 ## Capitalized target name with HasAncestor fixed
 
 Baseline: **Target by name with HasAncestor**. Change only target to capitalized `Melanoma`. Names are matched as lowercase words and the supplied value is not lowercased, so this matches nothing, even though it is Melanoma's displayed name. Expected HTTP 200. Captured total: 0.
+
+<!-- search-check: {"status": 200, "total": 0} -->
 
 ```bash
 curl --silent --show-error --include \
@@ -149,6 +167,8 @@ curl --silent --show-error --include \
 
 Baseline: **Target by name with HasAncestor**. Change only target to the two-word name `cutaneous melanoma`. A name target is a single word, so a multiword name, even a concept's full name, matches nothing. Expected HTTP 200. Captured total: 0.
 
+<!-- search-check: {"status": 200, "total": 0} -->
+
 ```bash
 curl --silent --show-error --include \
   --request POST \
@@ -161,6 +181,8 @@ curl --silent --show-error --include \
 ## Lowercase target code with HasAncestor fixed
 
 Baseline: **HasAncestor with target code**. Change only target to lowercase `c3224`. Target codes are case sensitive. Expected HTTP 200. Captured total: 0.
+
+<!-- search-check: {"status": 200, "total": 0} -->
 
 ```bash
 curl --silent --show-error --include \
@@ -175,6 +197,8 @@ curl --silent --show-error --include \
 
 Baseline: **HasAncestor with target code**. Change only target to a code no concept has. An unknown target is not an error. Expected HTTP 200. Captured total: 0.
 
+<!-- search-check: {"status": 200, "total": 0} -->
+
 ```bash
 curl --silent --show-error --include \
   --request POST \
@@ -187,6 +211,8 @@ curl --silent --show-error --include \
 ## Missing target with HasAncestor fixed
 
 Baseline: **HasAncestor with target code**. Remove only target. Expected HTTP 400 because target is required for hierarchy queries (unlike HasRole, where it is optional). The captured error: `target: must not be null`.
+
+<!-- search-check: {"status": 400, "errorContains": "target"} -->
 
 ```bash
 curl --silent --show-error --include \
@@ -201,6 +227,8 @@ curl --silent --show-error --include \
 
 Baseline: **HasAncestor with target code**. Change only target to null. Expected HTTP 400: target must be non-null. Null does not mean "any target" here as it does for HasRole. The captured error: `target: must not be null`.
 
+<!-- search-check: {"status": 400, "errorContains": "target"} -->
+
 ```bash
 curl --silent --show-error --include \
   --request POST \
@@ -213,6 +241,8 @@ curl --silent --show-error --include \
 ## Query object supplied as target with HasAncestor fixed
 
 Baseline: **HasAncestor with target code**. Change only target to a query object. Expected HTTP 400: target accepts a plain name or code string, not another query node. The captured error: `JSON parse error: Cannot deserialize value of type java.lang.String from Object value`.
+
+<!-- search-check: {"status": 400, "errorContains": "String"} -->
 
 ```bash
 curl --silent --show-error --include \
@@ -227,6 +257,8 @@ curl --silent --show-error --include \
 
 Baseline: **maxLevel 1 with HasAncestor target code**. Change only `maxLevel` to 0. Expected HTTP 400: `maxLevel` must be at least 1. The captured error: `maxLevel: must be greater than or equal to 1`.
 
+<!-- search-check: {"status": 400, "errorContains": "maxLevel"} -->
+
 ```bash
 curl --silent --show-error --include \
   --request POST \
@@ -240,6 +272,8 @@ curl --silent --show-error --include \
 
 Baseline: **maxLevel 1 with HasAncestor target code**. Change only `maxLevel` to 2147483647, the largest whole number. HasAncestor checks each level up to `maxLevel`, and more levels than OpenSearch allows in one query are rejected. Expected HTTP 400. The captured error: `Too many targets for maxLevel 2147483647: 1 targets gives more than 65536 depth tokens`. Leave `maxLevel` out to search at any depth.
 
+<!-- search-check: {"status": 400, "errorContains": "maxLevel"} -->
+
 ```bash
 curl --silent --show-error --include \
   --request POST \
@@ -252,6 +286,8 @@ curl --silent --show-error --include \
 ## Unsupported source field with HasAncestor target code fixed
 
 Baseline: **HasAncestor with target code**. Add only source. Expected HTTP 400: hierarchy queries have no source field. The captured error: `JSON parse error: Unrecognized field "source" (class gov.nih.nci.evs.api.query.HasAncestor), not marked as ignorable`.
+
+<!-- search-check: {"status": 400, "errorContains": "source"} -->
 
 ```bash
 curl --silent --show-error --include \
