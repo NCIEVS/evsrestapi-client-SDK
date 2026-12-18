@@ -1,2 +1,5 @@
 /.gradle/
 /build/
+
+# OpenAPI generator metadata (written on each regeneration)
+.openapi-generator/

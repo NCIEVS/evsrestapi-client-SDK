@@ -3,7 +3,7 @@ NCI EVS Rest API
 
 Endpoints to support searching, metadata, and content retrieval for EVS terminologies. To learn more about how to interact with this api, see the <a href=\"https://github.com/NCIEVS/evsrestapi-client-SDK\">Github evsrestapi-client-SDK project.</a>
 
-API version: 2.4.0.RELEASE
+API version: 2.6.0
 Contact: NCIAppSupport@nih.gov
 */
 
@@ -112,13 +112,13 @@ func (a *SearchEndpointAPIService) GetSparqlBindingsExecute(r ApiGetSparqlBindin
 	}
 
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	if r.prefixes != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "prefixes", r.prefixes, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "prefixes", r.prefixes, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"text/plain"}
@@ -138,7 +138,7 @@ func (a *SearchEndpointAPIService) GetSparqlBindingsExecute(r ApiGetSparqlBindin
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.body
@@ -164,7 +164,7 @@ func (a *SearchEndpointAPIService) GetSparqlBindingsExecute(r ApiGetSparqlBindin
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -175,7 +175,7 @@ func (a *SearchEndpointAPIService) GetSparqlBindingsExecute(r ApiGetSparqlBindin
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 400 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -286,7 +286,7 @@ func (a *SearchEndpointAPIService) GetSparqlPrefixesExecute(r ApiGetSparqlPrefix
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -297,7 +297,7 @@ func (a *SearchEndpointAPIService) GetSparqlPrefixesExecute(r ApiGetSparqlPrefix
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 400 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -494,55 +494,55 @@ func (a *SearchEndpointAPIService) SearchExecute(r ApiSearchRequest) (*ConceptRe
 	localVarFormParams := url.Values{}
 
 	if r.terminology != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "terminology", r.terminology, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "terminology", r.terminology, "form", "")
 	}
 	if r.term != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "term", r.term, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "term", r.term, "form", "")
 	}
 	if r.type_ != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
 	}
 	if r.sort != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "form", "")
 	}
 	if r.ascending != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "ascending", r.ascending, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "ascending", r.ascending, "form", "")
 	}
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	if r.conceptStatus != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "conceptStatus", r.conceptStatus, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "conceptStatus", r.conceptStatus, "form", "")
 	}
 	if r.property != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "property", r.property, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "property", r.property, "form", "")
 	}
 	if r.value != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "value", r.value, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "value", r.value, "form", "")
 	}
 	if r.definitionSource != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionSource", r.definitionSource, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionSource", r.definitionSource, "form", "")
 	}
 	if r.definitionType != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionType", r.definitionType, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionType", r.definitionType, "form", "")
 	}
 	if r.synonymSource != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymSource", r.synonymSource, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymSource", r.synonymSource, "form", "")
 	}
 	if r.synonymType != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymType", r.synonymType, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymType", r.synonymType, "form", "")
 	}
 	if r.synonymTermType != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymTermType", r.synonymTermType, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymTermType", r.synonymTermType, "form", "")
 	}
 	if r.subset != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "subset", r.subset, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "subset", r.subset, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -562,7 +562,7 @@ func (a *SearchEndpointAPIService) SearchExecute(r ApiSearchRequest) (*ConceptRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -586,6 +586,17 @@ func (a *SearchEndpointAPIService) SearchExecute(r ApiSearchRequest) (*ConceptRe
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 417 {
+			var v RestException
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -598,17 +609,6 @@ func (a *SearchEndpointAPIService) SearchExecute(r ApiSearchRequest) (*ConceptRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v RestException
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -802,52 +802,52 @@ func (a *SearchEndpointAPIService) SearchSingleTerminologyExecute(r ApiSearchSin
 	localVarFormParams := url.Values{}
 
 	if r.term != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "term", r.term, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "term", r.term, "form", "")
 	}
 	if r.type_ != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
 	}
 	if r.sort != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "form", "")
 	}
 	if r.ascending != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "ascending", r.ascending, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "ascending", r.ascending, "form", "")
 	}
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	if r.conceptStatus != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "conceptStatus", r.conceptStatus, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "conceptStatus", r.conceptStatus, "form", "")
 	}
 	if r.property != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "property", r.property, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "property", r.property, "form", "")
 	}
 	if r.value != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "value", r.value, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "value", r.value, "form", "")
 	}
 	if r.definitionSource != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionSource", r.definitionSource, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionSource", r.definitionSource, "form", "")
 	}
 	if r.definitionType != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionType", r.definitionType, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionType", r.definitionType, "form", "")
 	}
 	if r.synonymSource != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymSource", r.synonymSource, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymSource", r.synonymSource, "form", "")
 	}
 	if r.synonymType != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymType", r.synonymType, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymType", r.synonymType, "form", "")
 	}
 	if r.synonymTermType != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymTermType", r.synonymTermType, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymTermType", r.synonymTermType, "form", "")
 	}
 	if r.subset != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "subset", r.subset, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "subset", r.subset, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -867,7 +867,7 @@ func (a *SearchEndpointAPIService) SearchSingleTerminologyExecute(r ApiSearchSin
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -891,7 +891,7 @@ func (a *SearchEndpointAPIService) SearchSingleTerminologyExecute(r ApiSearchSin
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -902,7 +902,7 @@ func (a *SearchEndpointAPIService) SearchSingleTerminologyExecute(r ApiSearchSin
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 400 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1113,55 +1113,55 @@ func (a *SearchEndpointAPIService) SearchSingleTerminologySparqlExecute(r ApiSea
 	}
 
 	if r.prefixes != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "prefixes", r.prefixes, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "prefixes", r.prefixes, "form", "")
 	}
 	if r.term != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "term", r.term, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "term", r.term, "form", "")
 	}
 	if r.type_ != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
 	}
 	if r.sort != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "form", "")
 	}
 	if r.ascending != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "ascending", r.ascending, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "ascending", r.ascending, "form", "")
 	}
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	if r.conceptStatus != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "conceptStatus", r.conceptStatus, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "conceptStatus", r.conceptStatus, "form", "")
 	}
 	if r.property != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "property", r.property, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "property", r.property, "form", "")
 	}
 	if r.value != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "value", r.value, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "value", r.value, "form", "")
 	}
 	if r.definitionSource != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionSource", r.definitionSource, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionSource", r.definitionSource, "form", "")
 	}
 	if r.definitionType != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionType", r.definitionType, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "definitionType", r.definitionType, "form", "")
 	}
 	if r.synonymSource != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymSource", r.synonymSource, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymSource", r.synonymSource, "form", "")
 	}
 	if r.synonymType != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymType", r.synonymType, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymType", r.synonymType, "form", "")
 	}
 	if r.synonymTermType != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymTermType", r.synonymTermType, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "synonymTermType", r.synonymTermType, "form", "")
 	}
 	if r.subset != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "subset", r.subset, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "subset", r.subset, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"text/plain"}
@@ -1181,7 +1181,7 @@ func (a *SearchEndpointAPIService) SearchSingleTerminologySparqlExecute(r ApiSea
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.body
@@ -1207,7 +1207,7 @@ func (a *SearchEndpointAPIService) SearchSingleTerminologySparqlExecute(r ApiSea
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1218,7 +1218,7 @@ func (a *SearchEndpointAPIService) SearchSingleTerminologySparqlExecute(r ApiSea
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 400 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

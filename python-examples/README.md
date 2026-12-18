@@ -1,7 +1,5 @@
 # EVSRESTAPI client SDK: Python Tutorial
 
-======================================
-
 This tutorial shows how to use a locally installed version of Python to interact with the EVSREST API. Shown here are
 examples that demonstrate
 the range of functionality that the EVSREST API has. Many of these API calls can take in different parameters than the
@@ -9,40 +7,39 @@ ones shown.
 
 ## Prerequisites
 
-- Python 3.5 or higher must be installed. The latest version can be found [here](https://www.python.org/downloads/).
-- This README assumes Python is available as `python3`.
-  - On macOS, verify your installation with `python3 --version`.
-  - On Windows, install Python 3 and ensure it is added to `PATH` so `python3 --version` works in your terminal.
+The SDK requires Python 3.10 or newer. CI runs the full live API suite with Python 3.15.
+To reproduce it, run the following from `python-examples` on macOS or Linux.
+In Git Bash on Windows, create the environment with `py -3.15 -m venv .venv`
+and activate it with `source .venv/Scripts/activate`.
 
-- All libraries in 'requirements.txt' must be installed.
-    - Run the command `python3 -m pip install -r requirements.txt` in a console window to check these libraries and install any
-      that are not already installed.
-    - Verify pip support with `python3 -m pip --version`.
-
-If you want to isolate dependencies in a virtual environment, use:
-
-```
-python3 -m venv .venv
-```
-
-- On macOS or Linux:
-  ```bash
+```bash
+python3.15 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-  ```
-- On Windows PowerShell:
-  ```powershell
-.venv\Scripts\Activate.ps1
-python3 -m pip install -r requirements.txt
-  ```
+python -m pip install -r requirements.txt -r test-requirements.txt
+python -m pytest -q -o log_cli=false
+```
 
-The various scripts make use of the `config.ini` file to load necessary information that is uniform across all tests.
-You can also tune network behavior there:
+From the repo root, `make python-venv` creates the same `.venv`, and `make test-python` / `make test` then use it
+automatically (Homebrew and other system Pythons refuse `pip install` outside a virtual environment).
 
-- `ConnectTimeout` controls how long the SDK waits to establish a connection.
-- `ReadTimeout` controls how long the SDK waits for the server response after connecting.
+## Choosing the API URL
 
-These values can also be overridden per run with `EVS_CONNECT_TIMEOUT` and `EVS_READ_TIMEOUT`.
+The tests call the API at the URL in the `API_URL` environment variable, the same variable the
+[curl](../curl-examples/README.md) and [bash](../bash-examples/README.md) examples use. If it is not set,
+they use production. To set it explicitly, run this before the tests (or the `*_check.py` script):
+
+```bash
+export API_URL=https://api-evsrest.nci.nih.gov
+```
+
+To test against another environment, set it to that URL instead (e.g. `http://localhost:8082`).
+
+NOTE: "dev" URLs are only accessible while behind the NIH firewall.
+The tests read it in `tests/conftest.py` (the `api_client` fixture).
+
+In your own code, the client uses production unless you give it another base URL:
+`ConceptEndpointsApi(evs.ApiClient(evs.Configuration(host="http://localhost:8082")))`.
+Timeouts can be set per call with `_request_timeout` (a number of seconds, or a `(connect, read)` tuple).
 
 ## Running the README pytest runner (python_check.py)
 
@@ -60,6 +57,32 @@ This directory includes a small helper script that parses this `README.md` for b
 - Output: The script runs the pytest commands it finds in this README and reports which executed successfully (and which did not).
 
 Note: `python_check.py` launches each README command in a separate `pytest` subprocess. Network fixes placed only in `python_check.py` do not propagate into those subprocesses; client networking defaults are defined in the SDK itself.
+
+## Regenerating this client
+
+This section is for maintainers of this repository. The client code in this folder is generated from the
+EVSRESTAPI OpenAPI spec by the Gradle project in [`doc/code-gen`](../doc/code-gen/README.md).
+From `doc/code-gen`, run:
+
+```bash
+./gradlew buildPythonSdk
+```
+
+Or run `make build` from the repo root to regenerate every language. Generation writes straight into this
+folder. Files listed in [`.openapi-generator-ignore`](.openapi-generator-ignore) are never touched:
+the tests in `tests/`, this README, `pytest.ini`, and the packaging files (`pyproject.toml`, `setup.py`, `requirements.txt`, `test-requirements.txt`). Everything else that is generated gets overwritten, so **don't hand-edit generated files**.
+To customize one, add it to `.openapi-generator-ignore` first.
+
+After regenerating:
+
+1. Review the changes with `git diff`. New models or endpoints appear as new files. Files for models the
+   API removed are **not** deleted automatically, so delete them by hand.
+2. Run the tests: `python -m pytest -q -o log_cli=false` (see Prerequisites for the virtualenv setup).
+3. If the generated package needs a new dependency, add it to `requirements.txt` and `pyproject.toml` by hand.
+4. Add tests and README entries for new endpoints, following the existing ones.
+
+To preview the output without touching this folder, add `-Ppreview`; the result goes to
+`doc/code-gen/build/python`. See [`doc/code-gen/README.md`](../doc/code-gen/README.md) for spec and version options.
 
 ## Sample Python Calls
 

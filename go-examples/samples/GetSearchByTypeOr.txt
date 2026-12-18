@@ -1,0 +1,7 @@
+=== RUN   TestSearchEndpointAPIService
+=== RUN   TestSearchEndpointAPIService/GetSearchByTypeOr
+{"concepts":[{"active":true,"code":"C16835","conceptStatus":"DEFAULT","leaf":false,"name":"Experimental Malignant Melanoma","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C60451","conceptStatus":"DEFAULT","leaf":true,"name":"Rat Malignant Melanoma","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C3224","conceptStatus":"DEFAULT","leaf":false,"name":"Melanoma","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C16317","conceptStatus":"DEFAULT","leaf":true,"name":"B16 Malignant Melanoma","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C194143","conceptStatus":"DEFAULT","leaf":true,"name":"Malignant Melanoma of Lip","terminology":"ncit","version":"26.11e"}],"parameters":{"ascending":true,"fromRecord":0,"include":"minimal","pageSize":5,"term":"malignant melanoma","terminology":["ncit"],"type":"OR"},"timeTaken":22,"total":6210}--- PASS: TestSearchEndpointAPIService (0.66s)
+    --- PASS: TestSearchEndpointAPIService/GetSearchByTypeOr (0.66s)
+PASS
+ok  	command-line-arguments	0.860s
+

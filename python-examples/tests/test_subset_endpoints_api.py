@@ -6,11 +6,11 @@ from evs import Concept, SubsetEndpointsApi
 
 
 @pytest.fixture
-def subset_api():
+def subset_api(api_client):
     """
     Instantiate the SubsetEndpointsApi
     """
-    return SubsetEndpointsApi()
+    return SubsetEndpointsApi(api_client)
 
 
 class TestSubsetEndpointsApi:

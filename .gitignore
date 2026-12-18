@@ -23,3 +23,4 @@ doc/code-gen/build
 typescript-examples/package-lock.json
 typescript-examples/package.json
 .gradle-user-home
+report.html

@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "evs"
-version = "1.0.0"
+version = "2.6.0"
 description = "NCI EVS Rest API"
 authors = ["NCI EVS <NCIAppSupport@nih.gov>"]
 license = "NoLicense"
@@ -12,7 +12,7 @@ include = ["evs/py.typed"]
 [tool.poetry.dependencies]
 python = "^3.10"
 
-urllib3 = "^2.7.0"
+urllib3 = "^2.8.0"
 python-dateutil = ">=2.8.2"
 pydantic = ">=2"
 typing-extensions = ">=4.7.1"
@@ -20,6 +20,9 @@ typing-extensions = ">=4.7.1"
 [tool.poetry.dev-dependencies]
 pytest = ">=9.0.3"
 tox = ">=3.9.0"
+# tox pulls these in; floors set for Dependabot alerts (no poetry.lock)
+filelock = ">=4.2.1"
+virtualenv = ">=21.14.9"
 flake8 = ">=4.0.0"
 types-python-dateutil = ">=2.8.19.14"
 mypy = "1.4.1"

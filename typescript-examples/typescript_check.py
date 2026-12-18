@@ -8,7 +8,7 @@ import sys
 
 Reads the `typescript-examples/README.md`, finds backticked jest commands (lines that start with
 `jest apis/...`), and runs each jest invocation using `npx jest`.
-Updates the corresponding output files in the `outputs/` directory.
+Updates the corresponding output files in the `samples/` directory.
 """
 
 healthy_scripts = []
@@ -91,10 +91,10 @@ def process_markdown():
                 if cmd_match:
                     current_section["jests"].append(cmd_match.group(1))
             
-            # look for output file links: [See output here](outputs/test_get_terminologies.txt)
-            file_matches = re.findall(r'\(outputs/([^)]+)\)', line)
+            # look for output file links: [See output here](samples/test_get_terminologies.txt)
+            file_matches = re.findall(r'\(samples/([^)]+)\)', line)
             for match in file_matches:
-                current_section["files"].append(f"outputs/{match}")
+                current_section["files"].append(f"samples/{match}")
 
     if current_section["jests"]:
         sections.append(current_section)
@@ -137,6 +137,7 @@ def report_script_health():
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         print("This script ignores any command line arguments. Usage: python typescript_check.py")
+    print(f"API_URL: {os.environ.get('API_URL') or 'https://api-evsrest.nci.nih.gov'}" + ("" if os.environ.get("API_URL") else " (default; API_URL is not set)"))
     
     # Verify Node.js is available
     check_node_installation()
@@ -144,3 +145,5 @@ if __name__ == "__main__":
     sections = process_markdown()
     run_sections(sections)
     report_script_health()
+    # Exit non-zero if any command failed, so make/CI notice
+    sys.exit(1 if unhealthy_scripts else 0)

@@ -3,7 +3,7 @@ NCI EVS Rest API
 
 Endpoints to support searching, metadata, and content retrieval for EVS terminologies. To learn more about how to interact with this api, see the <a href=\"https://github.com/NCIEVS/evsrestapi-client-SDK\">Github evsrestapi-client-SDK project.</a>
 
-API version: 2.4.0.RELEASE
+API version: 2.6.0
 Contact: NCIAppSupport@nih.gov
 */
 
@@ -96,7 +96,7 @@ func (a *ConceptEndpointsAPIService) GetAllCodesForTerminologyExecute(r ApiGetAl
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -120,7 +120,7 @@ func (a *ConceptEndpointsAPIService) GetAllCodesForTerminologyExecute(r ApiGetAl
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -131,7 +131,7 @@ func (a *ConceptEndpointsAPIService) GetAllCodesForTerminologyExecute(r ApiGetAl
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -229,10 +229,10 @@ func (a *ConceptEndpointsAPIService) GetAssociationEntriesExecute(r ApiGetAssoci
 	localVarFormParams := url.Values{}
 
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -252,7 +252,7 @@ func (a *ConceptEndpointsAPIService) GetAssociationEntriesExecute(r ApiGetAssoci
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -276,7 +276,7 @@ func (a *ConceptEndpointsAPIService) GetAssociationEntriesExecute(r ApiGetAssoci
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -287,7 +287,7 @@ func (a *ConceptEndpointsAPIService) GetAssociationEntriesExecute(r ApiGetAssoci
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -296,6 +296,7 @@ func (a *ConceptEndpointsAPIService) GetAssociationEntriesExecute(r ApiGetAssoci
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -388,7 +389,7 @@ func (a *ConceptEndpointsAPIService) GetAssociations1Execute(r ApiGetAssociation
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -514,7 +515,7 @@ func (a *ConceptEndpointsAPIService) GetChildrenExecute(r ApiGetChildrenRequest)
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -637,10 +638,10 @@ func (a *ConceptEndpointsAPIService) GetConceptExecute(r ApiGetConceptRequest) (
 	localVarFormParams := url.Values{}
 
 	if r.limit != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	}
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -660,7 +661,7 @@ func (a *ConceptEndpointsAPIService) GetConceptExecute(r ApiGetConceptRequest) (
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -684,6 +685,17 @@ func (a *ConceptEndpointsAPIService) GetConceptExecute(r ApiGetConceptRequest) (
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 417 {
+			var v RestException
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -696,17 +708,6 @@ func (a *ConceptEndpointsAPIService) GetConceptExecute(r ApiGetConceptRequest) (
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v RestException
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -803,9 +804,9 @@ func (a *ConceptEndpointsAPIService) GetConceptsExecute(r ApiGetConceptsRequest)
 	}
 
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "list", r.list, "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "list", r.list, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -824,7 +825,7 @@ func (a *ConceptEndpointsAPIService) GetConceptsExecute(r ApiGetConceptsRequest)
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -848,6 +849,17 @@ func (a *ConceptEndpointsAPIService) GetConceptsExecute(r ApiGetConceptsRequest)
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 417 {
+			var v RestException
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -860,17 +872,6 @@ func (a *ConceptEndpointsAPIService) GetConceptsExecute(r ApiGetConceptsRequest)
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v RestException
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -975,13 +976,13 @@ func (a *ConceptEndpointsAPIService) GetDescendantsExecute(r ApiGetDescendantsRe
 	localVarFormParams := url.Values{}
 
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	if r.maxLevel != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "maxLevel", r.maxLevel, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "maxLevel", r.maxLevel, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1001,7 +1002,7 @@ func (a *ConceptEndpointsAPIService) GetDescendantsExecute(r ApiGetDescendantsRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -1025,7 +1026,7 @@ func (a *ConceptEndpointsAPIService) GetDescendantsExecute(r ApiGetDescendantsRe
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1036,7 +1037,7 @@ func (a *ConceptEndpointsAPIService) GetDescendantsExecute(r ApiGetDescendantsRe
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1045,6 +1046,7 @@ func (a *ConceptEndpointsAPIService) GetDescendantsExecute(r ApiGetDescendantsRe
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1137,7 +1139,7 @@ func (a *ConceptEndpointsAPIService) GetDisjointWithExecute(r ApiGetDisjointWith
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -1263,7 +1265,7 @@ func (a *ConceptEndpointsAPIService) GetHistoryExecute(r ApiGetHistoryRequest) (
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -1389,7 +1391,7 @@ func (a *ConceptEndpointsAPIService) GetInverseAssociationsExecute(r ApiGetInver
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -1515,7 +1517,7 @@ func (a *ConceptEndpointsAPIService) GetInverseRolesExecute(r ApiGetInverseRoles
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -1641,7 +1643,7 @@ func (a *ConceptEndpointsAPIService) GetMapsExecute(r ApiGetMapsRequest) ([]Mapp
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -1767,7 +1769,7 @@ func (a *ConceptEndpointsAPIService) GetParentsExecute(r ApiGetParentsRequest) (
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -1897,13 +1899,13 @@ func (a *ConceptEndpointsAPIService) GetPathsFromRootExecute(r ApiGetPathsFromRo
 	localVarFormParams := url.Values{}
 
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1923,7 +1925,7 @@ func (a *ConceptEndpointsAPIService) GetPathsFromRootExecute(r ApiGetPathsFromRo
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -1947,7 +1949,7 @@ func (a *ConceptEndpointsAPIService) GetPathsFromRootExecute(r ApiGetPathsFromRo
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1958,7 +1960,7 @@ func (a *ConceptEndpointsAPIService) GetPathsFromRootExecute(r ApiGetPathsFromRo
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1967,6 +1969,7 @@ func (a *ConceptEndpointsAPIService) GetPathsFromRootExecute(r ApiGetPathsFromRo
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2067,13 +2070,13 @@ func (a *ConceptEndpointsAPIService) GetPathsToAncestorExecute(r ApiGetPathsToAn
 	localVarFormParams := url.Values{}
 
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2093,7 +2096,7 @@ func (a *ConceptEndpointsAPIService) GetPathsToAncestorExecute(r ApiGetPathsToAn
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -2117,7 +2120,7 @@ func (a *ConceptEndpointsAPIService) GetPathsToAncestorExecute(r ApiGetPathsToAn
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2128,7 +2131,7 @@ func (a *ConceptEndpointsAPIService) GetPathsToAncestorExecute(r ApiGetPathsToAn
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2137,6 +2140,7 @@ func (a *ConceptEndpointsAPIService) GetPathsToAncestorExecute(r ApiGetPathsToAn
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2233,13 +2237,13 @@ func (a *ConceptEndpointsAPIService) GetPathsToRootExecute(r ApiGetPathsToRootRe
 	localVarFormParams := url.Values{}
 
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2259,7 +2263,7 @@ func (a *ConceptEndpointsAPIService) GetPathsToRootExecute(r ApiGetPathsToRootRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -2283,7 +2287,7 @@ func (a *ConceptEndpointsAPIService) GetPathsToRootExecute(r ApiGetPathsToRootRe
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2294,7 +2298,7 @@ func (a *ConceptEndpointsAPIService) GetPathsToRootExecute(r ApiGetPathsToRootRe
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2303,6 +2307,7 @@ func (a *ConceptEndpointsAPIService) GetPathsToRootExecute(r ApiGetPathsToRootRe
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2395,7 +2400,7 @@ func (a *ConceptEndpointsAPIService) GetRoles1Execute(r ApiGetRoles1Request) ([]
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -2507,7 +2512,7 @@ func (a *ConceptEndpointsAPIService) GetRootsExecute(r ApiGetRootsRequest) ([]Co
 	localVarFormParams := url.Values{}
 
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2527,7 +2532,7 @@ func (a *ConceptEndpointsAPIService) GetRootsExecute(r ApiGetRootsRequest) ([]Co
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -2551,7 +2556,7 @@ func (a *ConceptEndpointsAPIService) GetRootsExecute(r ApiGetRootsRequest) ([]Co
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2562,7 +2567,7 @@ func (a *ConceptEndpointsAPIService) GetRootsExecute(r ApiGetRootsRequest) ([]Co
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2571,6 +2576,7 @@ func (a *ConceptEndpointsAPIService) GetRootsExecute(r ApiGetRootsRequest) ([]Co
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2669,13 +2675,13 @@ func (a *ConceptEndpointsAPIService) GetSubsetMembers1Execute(r ApiGetSubsetMemb
 	localVarFormParams := url.Values{}
 
 	if r.fromRecord != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fromRecord", r.fromRecord, "form", "")
 	}
 	if r.pageSize != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	}
 	if r.include != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2695,7 +2701,7 @@ func (a *ConceptEndpointsAPIService) GetSubsetMembers1Execute(r ApiGetSubsetMemb
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -2719,7 +2725,7 @@ func (a *ConceptEndpointsAPIService) GetSubsetMembers1Execute(r ApiGetSubsetMemb
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 417 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2730,7 +2736,7 @@ func (a *ConceptEndpointsAPIService) GetSubsetMembers1Execute(r ApiGetSubsetMemb
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 417 {
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v RestException
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2739,6 +2745,7 @@ func (a *ConceptEndpointsAPIService) GetSubsetMembers1Execute(r ApiGetSubsetMemb
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2821,7 +2828,7 @@ func (a *ConceptEndpointsAPIService) GetSubtreeExecute(r ApiGetSubtreeRequest) (
 	localVarFormParams := url.Values{}
 
 	if r.limit != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2841,7 +2848,7 @@ func (a *ConceptEndpointsAPIService) GetSubtreeExecute(r ApiGetSubtreeRequest) (
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -2885,7 +2892,6 @@ func (a *ConceptEndpointsAPIService) GetSubtreeExecute(r ApiGetSubtreeRequest) (
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2968,7 +2974,7 @@ func (a *ConceptEndpointsAPIService) GetSubtreeChildrenExecute(r ApiGetSubtreeCh
 	localVarFormParams := url.Values{}
 
 	if r.limit != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2988,7 +2994,7 @@ func (a *ConceptEndpointsAPIService) GetSubtreeChildrenExecute(r ApiGetSubtreeCh
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	if r.xEVSRESTAPILicenseKey != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "")
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-EVSRESTAPI-License-Key", r.xEVSRESTAPILicenseKey, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -3032,7 +3038,6 @@ func (a *ConceptEndpointsAPIService) GetSubtreeChildrenExecute(r ApiGetSubtreeCh
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

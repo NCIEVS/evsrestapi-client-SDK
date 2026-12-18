@@ -76,10 +76,10 @@ def process_markdown():
             if go_match:
                 current_section["gos"].append(go_match.group(1))
 
-            # all generated test outputs are in the outputs directory
-            file_matches = re.findall(r"\(outputs/([^)]+)\)", line)
+            # all generated test outputs are in the samples directory
+            file_matches = re.findall(r"\(samples/([^)]+)\)", line)
             for match in file_matches:
-                current_section["files"].append(f"outputs/{match}")
+                current_section["files"].append(f"samples/{match}")
 
     if in_section and current_section["gos"]:
         sections.append(current_section)
@@ -118,7 +118,10 @@ def report_script_health():
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         print("This script ignores any command line arguments. Usage: python go_check.py")
+    print(f"API_URL: {os.environ.get('API_URL') or 'https://api-evsrest.nci.nih.gov'}" + ("" if os.environ.get("API_URL") else " (default; API_URL is not set)"))
     check_go_installation()
     sections = process_markdown()
     run_sections(sections)
     report_script_health()
+    # Exit non-zero if any command failed, so make/CI notice
+    sys.exit(1 if unhealthy_scripts else 0)

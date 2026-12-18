@@ -1,0 +1,7 @@
+=== RUN   TestSearchEndpointAPIService
+=== RUN   TestSearchEndpointAPIService/GetSearchByCode
+{"concepts":[{"active":true,"code":"C3224","conceptStatus":"DEFAULT","leaf":false,"name":"Melanoma","terminology":"ncit","version":"26.11e"}],"parameters":{"ascending":true,"fromRecord":0,"include":"minimal","pageSize":5,"term":"C3224","terminology":["ncit"],"type":"contains"},"timeTaken":17,"total":1}--- PASS: TestSearchEndpointAPIService (0.66s)
+    --- PASS: TestSearchEndpointAPIService/GetSearchByCode (0.66s)
+PASS
+ok  	command-line-arguments	0.869s
+

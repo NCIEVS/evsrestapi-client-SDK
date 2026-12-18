@@ -1,5 +1,3 @@
-<a name="top" />
-
 # Using the "include" parameter
 
 Many of the API endpoints make use of an "include" parameter that controls

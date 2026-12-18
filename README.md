@@ -24,44 +24,43 @@ This is an easy-to-use tutorial for accessing EVSRESTAPI APIs.
 
 ## Automation scripts for examples
 
-A set of convenience scripts is provided in some of the example directories to help you run the example collections/tests and capture outputs quickly. These scripts are optional helpers and use the examples' local files and tooling.
+Each examples folder has a check script that runs its examples or tests against the API and refreshes the
+captured output in that folder's `samples/` directory. Run them from the repo root with `make`:
 
-For Python-based helper scripts in this repository, the documentation assumes a `python3` command is available on your machine.
+| Command                | Runs                                                          |
+|------------------------|---------------------------------------------------------------|
+| `make pretest`         | Checks that the required software is installed and new enough |
+| `make test`            | `make pretest`, then every `test-*` target below              |
+| `make test-search-docs` | Checks role, hierarchy, and shared semantic-search examples without writing snapshots |
+| `make test-postman`    | `postman-examples/postman.sh` (Postman collection via newman) |
+| `make test-fhir`       | `fhir-examples/postman_fhir.sh R4` (FHIR collection via newman) |
+| `make test-python`     | `python-examples/python_check.py` (pytest)                    |
+| `make test-java`       | `java-examples/java_check.py` (Gradle/JUnit)                  |
+| `make test-go`         | `go-examples/go_check.py` (go test)                           |
+| `make test-typescript` | `typescript-examples/typescript_check.py` (Jest)              |
+| `make test-curl`       | `curl-examples/curl_check.py`                                 |
+| `make test-bash`       | `bash-examples/bash_check.py`                                 |
+| `make scan`            | Trivy scan of the java/python/go/typescript example dependencies (HIGH/CRITICAL table; full report in `report.html`) |
 
-- On macOS, install Python 3 and verify it with `python3 --version`.
-- On Windows, install Python 3 and make sure the install adds Python to `PATH` so `python3 --version` works in your terminal.
+Each check exits non-zero if anything fails, so `make test` stops at the first failing folder. Use
+`make -k test` to run them all anyway. To test against another environment, set `API_URL` first (the
+default is production):
 
-- `postman-examples/postman.sh` — Runs the Postman collection via Newman. Example:
-	```bash
-	cd postman-examples
-	./postman.sh
-	```
-- `fhir-examples/postman_fhir.sh` — Runs the FHIR collections (R4 or R5) via Newman. Example:
-	```bash
-	cd fhir-examples
-	./postman_fhir.sh R4
-	```
-	You can override the API URL used by these Postman scripts by setting the `API_URL` environment variable before running them.
-- `python-examples/python_check.py` — Scans `python-examples/README.md` for backticked pytest commands and runs them using your Python environment. Example:
-	```bash
-	cd python-examples
-	python3 python_check.py
-	```
-- `java-examples/java_check.py` — Scans `java-examples/README.md` for `./gradlew` commands, executes them, and writes captured outputs to the `samples/` folder. Example:
-	```bash
-	cd java-examples
-	python3 java_check.py
-	```
-- `sdk_check.py` — Runs the Java, Go, Python, and TypeScript SDK check scripts in sequence, then reports how many tests worked or did not work in each SDK and lists any failing commands. Example:
-	```bash
-	python3 sdk_check.py
-	```
-- `make test-search-docs` — Runs the documented semantic-search examples and checks their expected HTTP status and result behavior without writing response snapshots. Set `API_URL` to a deployment supporting semantic search with NCIt loaded, including `/api/v1`. This target also runs as part of `make test`. Example:
-	```bash
-	API_URL=http://localhost:8082/api/v1 make test-search-docs
-	```
+```bash
+export API_URL=https://api-evsrest.nci.nih.gov
+```
 
-Requirements: `newman` (npm) for Postman scripts; Python 3 with `python3` on `PATH` plus `pytest` for the Python helper; Java (JDK) and a working `./gradlew` (Gradle wrapper) for the Java helper.
+`make test-search-docs` requires a deployment supporting semantic search with NCIt loaded.
+Its checker accepts `API_URL` with or without `/api/v1`, and defaults to production
+like the other runners. For a local deployment:
+
+```bash
+API_URL=http://localhost:8082 make test-search-docs
+```
+
+Requirements: run `make pretest` to see what is missing. In short: Python 3 (`python3` on `PATH`) with the
+python-examples requirements, JDK 25, Go, Node.js 26, curl, jq, and newman for the Postman/FHIR collections.
+Each folder's README has the details.
 
 **[Back to top](#table-of-contents)**
 
@@ -127,7 +126,7 @@ in the technology approach used by that tutorial.
 
 All of the tutorials use an environment variable for the API URL of the deployment:
 
-- API_URL=<https://api-evsrest.nci.nih.gov/api/v1/>
+- `export API_URL=https://api-evsrest.nci.nih.gov`
 
 **[Back to top](#table-of-contents)**
 

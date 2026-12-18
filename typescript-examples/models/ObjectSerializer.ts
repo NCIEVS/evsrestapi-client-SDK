@@ -2,6 +2,7 @@ export * from '../models/ApplicationVersion';
 export * from '../models/Association';
 export * from '../models/AssociationEntry';
 export * from '../models/AssociationEntryResultList';
+export * from '../models/CodeCount';
 export * from '../models/Concept';
 export * from '../models/ConceptMinimal';
 export * from '../models/ConceptResultList';
@@ -9,6 +10,7 @@ export * from '../models/Definition';
 export * from '../models/DisjointWith';
 export * from '../models/Extensions';
 export * from '../models/HierarchyNode';
+export * from '../models/HierarchyStats';
 export * from '../models/History';
 export * from '../models/MapResultList';
 export * from '../models/Mapping';
@@ -24,11 +26,13 @@ export * from '../models/StatisticsEntry';
 export * from '../models/Synonym';
 export * from '../models/Terminology';
 export * from '../models/TerminologyMetadata';
+export * from '../models/TerminologyStats';
 
 import { ApplicationVersion } from '../models/ApplicationVersion';
 import { Association } from '../models/Association';
 import { AssociationEntry } from '../models/AssociationEntry';
 import { AssociationEntryResultList } from '../models/AssociationEntryResultList';
+import { CodeCount } from '../models/CodeCount';
 import { Concept } from '../models/Concept';
 import { ConceptMinimal } from '../models/ConceptMinimal';
 import { ConceptResultList } from '../models/ConceptResultList';
@@ -36,6 +40,7 @@ import { Definition } from '../models/Definition';
 import { DisjointWith } from '../models/DisjointWith';
 import { Extensions } from '../models/Extensions';
 import { HierarchyNode } from '../models/HierarchyNode';
+import { HierarchyStats } from '../models/HierarchyStats';
 import { History } from '../models/History';
 import { MapResultList } from '../models/MapResultList';
 import { Mapping } from '../models/Mapping';
@@ -51,6 +56,7 @@ import { StatisticsEntry } from '../models/StatisticsEntry';
 import { Synonym } from '../models/Synonym';
 import { Terminology } from '../models/Terminology';
 import { TerminologyMetadata } from '../models/TerminologyMetadata';
+import { TerminologyStats } from '../models/TerminologyStats';
 
 /* tslint:disable:no-unused-variable */
 let primitives = [
@@ -72,6 +78,7 @@ let typeMap: {[index: string]: any} = {
     "Association": Association,
     "AssociationEntry": AssociationEntry,
     "AssociationEntryResultList": AssociationEntryResultList,
+    "CodeCount": CodeCount,
     "Concept": Concept,
     "ConceptMinimal": ConceptMinimal,
     "ConceptResultList": ConceptResultList,
@@ -79,6 +86,7 @@ let typeMap: {[index: string]: any} = {
     "DisjointWith": DisjointWith,
     "Extensions": Extensions,
     "HierarchyNode": HierarchyNode,
+    "HierarchyStats": HierarchyStats,
     "History": History,
     "MapResultList": MapResultList,
     "Mapping": Mapping,
@@ -94,6 +102,7 @@ let typeMap: {[index: string]: any} = {
     "Synonym": Synonym,
     "Terminology": Terminology,
     "TerminologyMetadata": TerminologyMetadata,
+    "TerminologyStats": TerminologyStats,
 }
 
 type MimeTypeDescriptor = {
@@ -112,7 +121,7 @@ type MimeTypeDescriptor = {
  * the payload.
  */
 const parseMimeType = (mimeType: string): MimeTypeDescriptor => {
-    const [type, subtype] = mimeType.split('/');
+    const [type = '', subtype = ''] = mimeType.split('/');
     return {
         type,
         subtype,
@@ -148,6 +157,13 @@ const supportedMimeTypePredicatesWithPriority: MimeTypePredicate[] = [
     isFormUrlencodedMimeType,
 ];
 
+const nullableSuffix = " | null";
+const optionalSuffix = " | undefined";
+const arrayPrefix = "Array<";
+const arraySuffix = ">";
+const mapPrefix = "{ [key: string]: ";
+const mapSuffix = "; }";
+
 export class ObjectSerializer {
     public static findCorrectType(data: any, expectedType: string) {
         if (data == undefined) {
@@ -172,8 +188,11 @@ export class ObjectSerializer {
             } else {
                 if (data[discriminatorProperty]) {
                     var discriminatorType = data[discriminatorProperty];
-                    if(typeMap[discriminatorType]){
-                        return discriminatorType; // use the type given in the discriminator
+                    let mapping = typeMap[expectedType].mapping;
+                    if (mapping != undefined && mapping[discriminatorType]) {
+                        return mapping[discriminatorType]; // use the type given in the discriminator
+                    } else if(typeMap[discriminatorType]) {
+                        return discriminatorType;
                     } else {
                         return expectedType; // discriminator did not map to a type
                     }
@@ -184,27 +203,46 @@ export class ObjectSerializer {
         }
     }
 
-    public static serialize(data: any, type: string, format: string) {
+    public static serialize(data: any, type: string, format: string): any {
         if (data == undefined) {
             return data;
         } else if (primitives.indexOf(type.toLowerCase()) !== -1) {
             return data;
-        } else if (type.lastIndexOf("Array<", 0) === 0) { // string.startsWith pre es6
-            let subType: string = type.replace("Array<", ""); // Array<Type> => Type>
-            subType = subType.substring(0, subType.length - 1); // Type> => Type
+        } else if (type.endsWith(nullableSuffix)) {
+            let subType: string = type.slice(0, -nullableSuffix.length); // Type | null => Type
+            return ObjectSerializer.serialize(data, subType, format);
+        } else if (type.endsWith(optionalSuffix)) {
+            let subType: string = type.slice(0, -optionalSuffix.length); // Type | undefined => Type
+            return ObjectSerializer.serialize(data, subType, format);
+        } else if (type.startsWith(arrayPrefix)) {
+            let subType: string = type.slice(arrayPrefix.length, -arraySuffix.length); // Array<Type> => Type
             let transformedData: any[] = [];
             for (let date of data) {
                 transformedData.push(ObjectSerializer.serialize(date, subType, format));
             }
             return transformedData;
+        } else if (type.startsWith(mapPrefix)) {
+            let subType: string = type.slice(mapPrefix.length, -mapSuffix.length); // { [key: string]: Type; } => Type
+            let transformedData: { [key: string]: any } = {};
+            for (let key in data) {
+                transformedData[key] = ObjectSerializer.serialize(
+                    data[key],
+                    subType,
+                    format,
+                );
+            }
+            return transformedData;
         } else if (type === "Date") {
+            if (!(data instanceof Date)) {
+                return data;
+            }
             if (format == "date") {
                 let month = data.getMonth()+1
-                month = month < 10 ? "0" + month.toString() : month.toString()
+                let monthStr = month < 10 ? "0" + month.toString() : month.toString()
                 let day = data.getDate();
-                day = day < 10 ? "0" + day.toString() : day.toString();
+                let dayStr = day < 10 ? "0" + day.toString() : day.toString();
 
-                return data.getFullYear() + "-" + month + "-" + day;
+                return data.getFullYear() + "-" + monthStr + "-" + dayStr;
             } else {
                 return data.toISOString();
             }
@@ -223,25 +261,44 @@ export class ObjectSerializer {
             let attributeTypes = typeMap[type].getAttributeTypeMap();
             let instance: {[index: string]: any} = {};
             for (let attributeType of attributeTypes) {
-                instance[attributeType.baseName] = ObjectSerializer.serialize(data[attributeType.name], attributeType.type, attributeType.format);
+                const value = Object.prototype.hasOwnProperty.call(data, attributeType.name)
+                    ? data[attributeType.name]
+                    : data[attributeType.baseName];
+                instance[attributeType.baseName] = ObjectSerializer.serialize(value, attributeType.type, attributeType.format);
             }
             return instance;
         }
     }
 
-    public static deserialize(data: any, type: string, format: string) {
+    public static deserialize(data: any, type: string, format: string): any {
         // polymorphism may change the actual type.
         type = ObjectSerializer.findCorrectType(data, type);
         if (data == undefined) {
             return data;
         } else if (primitives.indexOf(type.toLowerCase()) !== -1) {
             return data;
-        } else if (type.lastIndexOf("Array<", 0) === 0) { // string.startsWith pre es6
-            let subType: string = type.replace("Array<", ""); // Array<Type> => Type>
-            subType = subType.substring(0, subType.length - 1); // Type> => Type
+        } else if (type.endsWith(nullableSuffix)) {
+            let subType: string = type.slice(0, -nullableSuffix.length); // Type | null => Type
+            return ObjectSerializer.deserialize(data, subType, format);
+        } else if (type.endsWith(optionalSuffix)) {
+            let subType: string = type.slice(0, -optionalSuffix.length); // Type | undefined => Type
+            return ObjectSerializer.deserialize(data, subType, format);
+        } else if (type.startsWith(arrayPrefix)) {
+            let subType: string = type.slice(arrayPrefix.length, -arraySuffix.length); // Array<Type> => Type
             let transformedData: any[] = [];
             for (let date of data) {
                 transformedData.push(ObjectSerializer.deserialize(date, subType, format));
+            }
+            return transformedData;
+        } else if (type.startsWith(mapPrefix)) {
+            let subType: string = type.slice(mapPrefix.length, -mapSuffix.length); // { [key: string]: Type; } => Type
+            let transformedData: { [key: string]: any } = {};
+            for (let key in data) {
+                transformedData[key] = ObjectSerializer.deserialize(
+                    data[key],
+                    subType,
+                    format,
+                );
             }
             return transformedData;
         } else if (type === "Date") {
@@ -277,7 +334,7 @@ export class ObjectSerializer {
         if (mediaType === undefined) {
             return undefined;
         }
-        return mediaType.split(";")[0].trim().toLowerCase();
+        return (mediaType.split(";")[0] ?? '').trim().toLowerCase();
     }
 
     /**
@@ -292,7 +349,7 @@ export class ObjectSerializer {
             return "application/json";
         }
 
-        const normalMediaTypes = mediaTypes.map(this.normalizeMediaType);
+        const normalMediaTypes = mediaTypes.map(ObjectSerializer.normalizeMediaType);
 
         for (const predicate of supportedMimeTypePredicatesWithPriority) {
             for (const mediaType of normalMediaTypes) {

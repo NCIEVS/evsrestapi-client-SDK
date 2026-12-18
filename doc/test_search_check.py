@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import unittest
@@ -16,7 +17,28 @@ class SearchDocumentationCheckTests(unittest.TestCase):
     def test_documented_examples_have_expectations(self):
         examples = [example for page in search_check.EXAMPLE_PAGES
                     for example in search_check.get_examples(page)]
-        self.assertEqual(33, len(examples))
+        self.assertEqual(51, len(examples))
+
+    @patch.dict(os.environ, {}, clear=True)
+    def test_unset_api_url_defaults_to_production_api(self):
+        self.assertEqual("https://api-evsrest.nci.nih.gov/api/v1", search_check.get_api_url())
+
+    @patch.dict(os.environ, {"API_URL": "http://localhost:8082/"})
+    def test_server_url_adds_api_path(self):
+        self.assertEqual("http://localhost:8082/api/v1", search_check.get_api_url())
+
+    @patch.dict(os.environ, {"API_URL": " http://localhost:8082/api/v1/ "})
+    def test_api_url_preserves_existing_api_path(self):
+        self.assertEqual("http://localhost:8082/api/v1", search_check.get_api_url())
+
+    @patch.dict(os.environ, {"API_URL": "http://localhost:8082/evsrestapi"})
+    def test_server_context_path_is_preserved(self):
+        self.assertEqual("http://localhost:8082/evsrestapi/api/v1", search_check.get_api_url())
+
+    @patch.dict(os.environ, {"API_URL": "http://localhost:8082?unexpected=query"})
+    def test_api_url_with_query_raises_error(self):
+        with self.assertRaisesRegex(ValueError, "deployment URL"):
+            search_check.get_api_url()
 
     def test_unannotated_curl_raises_error(self):
         section = 'Example\n\n```bash\ncurl "$API_URL/search"\n```\n'

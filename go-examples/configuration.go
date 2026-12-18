@@ -3,7 +3,7 @@ NCI EVS Rest API
 
 Endpoints to support searching, metadata, and content retrieval for EVS terminologies. To learn more about how to interact with this api, see the <a href=\"https://github.com/NCIEVS/evsrestapi-client-SDK\">Github evsrestapi-client-SDK project.</a>
 
-API version: 1.7.2.RELEASE
+API version: 2.6.0
 Contact: NCIAppSupport@nih.gov
 */
 
@@ -63,9 +63,9 @@ type ServerVariable struct {
 
 // ServerConfiguration stores the information about a server
 type ServerConfiguration struct {
-	URL         string
+	URL string
 	Description string
-	Variables   map[string]ServerVariable
+	Variables map[string]ServerVariable
 }
 
 // ServerConfigurations stores multiple ServerConfiguration items
@@ -85,29 +85,18 @@ type Configuration struct {
 
 // NewConfiguration returns a new Configuration object
 func NewConfiguration() *Configuration {
-
-	// Define base URLs for different environments
-	baseUrls := map[string]string{
-		"development": "https://api-evsrest-dev.nci.nih.gov/",
-		"testing":     "https://api-evsrest-test.nci.nih.gov/m",
-		"production":  "https://api-evsrest.nci.nih.gov/",
-		"local":       "http://localhost:8082",
-	}
-
-	// define environment
-	url := baseUrls["production"]
-
 	cfg := &Configuration{
-		DefaultHeader: make(map[string]string),
-		UserAgent:     "OpenAPI-Generator/1.0.0/go",
-		Debug:         false,
-		Servers: ServerConfigurations{
+		DefaultHeader:    make(map[string]string),
+		UserAgent:        "OpenAPI-Generator/2.6.0/go",
+		Debug:            false,
+		Servers:          ServerConfigurations{
 			{
-				URL:         url,
+				URL: "https://api-evsrest.nci.nih.gov",
 				Description: "No description provided",
 			},
 		},
-		OperationServers: map[string]ServerConfigurations{},
+		OperationServers: map[string]ServerConfigurations{
+		},
 	}
 	return cfg
 }

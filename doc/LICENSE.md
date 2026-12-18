@@ -1,7 +1,4 @@
-<a name="top" />
-
-EVSRESTAPI License Restrictions
-===============================
+# EVSRESTAPI License Restrictions
 
 Some terminologies hosted in the deployed versions of evsrestapi contain license
 restricted content.  The user interface (evs explore) requires acceptance of

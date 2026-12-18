@@ -8,7 +8,7 @@ import (
 
 // Get the replacement concepts for a specified inactive concept code.
 func TestGetInactiveReplacementCode(t *testing.T) {
-	var used_url = evs.ValidateUrlFile()
+	var used_url = evs.APIURL()
 
 	fmt.Println("history_test.go: Get inactive replacement code")
 	fmt.Println(string(used_url) + "/history/ncit/replacements?list=C12658\n")
@@ -19,7 +19,7 @@ func TestGetInactiveReplacementCode(t *testing.T) {
 
 // Get the replacement concepts for a specified list of inactive concept codes.
 func TestGetInactiveReplacementCodes(t *testing.T) {
-	var used_url = evs.ValidateUrlFile()
+	var used_url = evs.APIURL()
 
 	fmt.Println("history_test.go: Get list of inactive replacement codes")
 	fmt.Println(string(used_url) + "/history/ncit/replacements?list=C12658,C13320\n")

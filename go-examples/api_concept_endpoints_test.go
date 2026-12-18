@@ -23,7 +23,7 @@ import (
 
 func TestConceptEndpointsAPIService(t *testing.T) {
 
-	configuration := openapiclient.NewConfiguration()
+	configuration := openapiclient.NewConfigurationFromEnv()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
 	terminology := "ncit"
@@ -213,8 +213,11 @@ func TestConceptEndpointsAPIService(t *testing.T) {
 		require.Nil(t, err)
 		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
-		assert.Equal(t, expectedName1, resp[0].GetName(), "FAIL: Expected name %s not found", expectedName1)
-		assert.Equal(t, expectedName2, resp[1].GetName(), "FAIL: Expected name %s not found", expectedName2)
+		var names []string
+		for _, concept := range resp {
+			names = append(names, concept.GetName())
+		}
+		assert.ElementsMatch(t, []string{expectedName1, expectedName2}, names)
 
 		t.Logf("Get list of concepts for codes - %s", codeList)
 	

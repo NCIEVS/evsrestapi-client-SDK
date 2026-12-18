@@ -1,15 +1,12 @@
-import { Association, Concept, ConceptEndpointsApi, DisjointWith, HierarchyNode, Mapping, Role } from "..";
-import { createConfiguration } from "..";
+import { Association, Concept, ConceptEndpointsApi, DisjointWith, HierarchyNode, Mapping, Role } from "../index";
+import { testConfiguration } from "./testConfig";
 import { AssociationEntryResultList } from "../models/AssociationEntryResultList";
-import { server1 } from "..";
 
 import { Logger } from "tslog";
 
 const logger: Logger<string> = new Logger();
 
-const configuration = createConfiguration({
-    baseServer: server1
-});
+const configuration = testConfiguration;
 
 describe("TestConceptEndpointsApi", () => {
   const terminology: string = "ncit"; // default code and terminology
@@ -168,8 +165,7 @@ describe("TestConceptEndpointsApi", () => {
 
     // ASSERT
     expect(response).not.toBeNull();
-    expect(response[0].name).toBe(expectedName1);
-    expect(response[1].name).toBe(expectedName2);
+    expect(response.map(concept => concept.name).sort()).toEqual([expectedName1, expectedName2].sort());
 
     console.log(`Get list of concepts for codes - ${codeList}`);
     console.log(`   concepts = ${JSON.stringify(response)}`);

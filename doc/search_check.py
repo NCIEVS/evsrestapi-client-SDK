@@ -12,7 +12,11 @@ from urllib.parse import parse_qs, urlsplit
 
 
 DOC_DIRECTORY = Path(__file__).resolve().parent
-EXAMPLE_PAGES = (DOC_DIRECTORY / "search/ROLES.md", DOC_DIRECTORY / "SHARED-BEHAVIOR.md")
+EXAMPLE_PAGES = (
+    DOC_DIRECTORY / "search/ROLES.md",
+    DOC_DIRECTORY / "search/HIERARCHY.md",
+    DOC_DIRECTORY / "SHARED-BEHAVIOR.md",
+)
 FENCE_PATTERN = re.compile(r"^```bash\n(.*?)^```", re.MULTILINE | re.DOTALL)
 EXPECTATION_PATTERN = re.compile(r"<!-- search-check: (.*?) -->", re.DOTALL)
 
@@ -150,17 +154,24 @@ def run_example(example, api_url):
     return True
 
 
-def main():
-    api_url = os.environ.get("API_URL", "").rstrip("/")
+def get_api_url():
+    api_url = (os.environ.get("API_URL") or "https://api-evsrest.nci.nih.gov").strip().rstrip("/")
     url = urlsplit(api_url)
     if url.scheme not in ("http", "https") or not url.netloc or url.query or url.fragment:
-        print("Set API_URL to a semantic-search deployment, including /api/v1.", file=sys.stderr)
-        return 1
+        raise ValueError("Set API_URL to an HTTP(S) semantic-search deployment URL.")
 
+    if api_url.endswith("/api/v1"):
+        return api_url
+
+    return api_url + "/api/v1"
+
+
+def main():
     try:
+        api_url = get_api_url()
         examples = [example for page in EXAMPLE_PAGES for example in get_examples(page)]
     except (ValueError, OSError) as error:
-        print(f"Cannot read documentation examples: {error}", file=sys.stderr)
+        print(f"Cannot configure documentation checks: {error}", file=sys.stderr)
         return 1
 
     outcomes = [run_example(example, api_url) for example in examples]

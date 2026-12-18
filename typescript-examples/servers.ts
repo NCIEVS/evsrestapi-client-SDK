@@ -1,15 +1,8 @@
 import { RequestContext, HttpMethod } from "./http/http";
-import fs from 'fs'
 
 export interface BaseServerConfiguration {
     makeRequestContext(endpoint: string, httpMethod: HttpMethod): RequestContext;
 }
-
-// Load configuration from config.json
-const config = JSON.parse(fs.readFileSync('./config.json', 'utf8'));
-
-// Get the current environment's base URL
-const baseUrl = config.baseUrls[config.currentEnvironment];
 
 /**
  *
@@ -37,9 +30,8 @@ export class ServerConfiguration<T extends { [key: string]: string }> implements
 
     private getUrl() {
         let replacedUrl = this.url;
-        for (const key in this.variableConfiguration) {
-            var re = new RegExp("{" + key + "}","g");
-            replacedUrl = replacedUrl.replace(re, this.variableConfiguration[key]);
+        for (const [key, value] of Object.entries(this.variableConfiguration)) {
+            replacedUrl = replacedUrl.replaceAll(`{${key}}`, value);
         }
         return replacedUrl
     }
@@ -57,6 +49,6 @@ export class ServerConfiguration<T extends { [key: string]: string }> implements
     }
 }
 
-export const server1 = new ServerConfiguration<{  }>(baseUrl, {  })
+export const server1 = new ServerConfiguration<{  }>("https://api-evsrest.nci.nih.gov", {  })
 
 export const servers = [server1];

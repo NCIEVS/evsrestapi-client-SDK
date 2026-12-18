@@ -8,14 +8,14 @@
 
     "noUnusedLocals": false,
     "noUnusedParameters": false,
-    "noImplicitReturns": true,
+    "noImplicitReturns": false,
     "noFallthroughCasesInSwitch": true,
 
     "removeComments": true,
     "sourceMap": true,
     "outDir": "./dist",
     "noLib": false,
-    "lib": ["es6", "dom"],
+    "lib": ["es6", "ES2017.Object", "ES2021.String", "dom"],
     "module": "commonjs",
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,

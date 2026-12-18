@@ -24,19 +24,33 @@ if [ ! -f "$COLLECTION_FILE" ]; then
   exit 0
 fi
 
+# Prefer .cmd shims on Windows so sh/Cygwin does not run npm's POSIX shell wrapper
+NEWMAN=newman
+if command -v newman.cmd &> /dev/null; then
+    NEWMAN=newman.cmd
+fi
+NPM=npm
+if command -v npm.cmd &> /dev/null; then
+    NPM=npm.cmd
+fi
+
 # Verify if newman is installed
-if ! command -v newman &> /dev/null; then
+if ! command -v "$NEWMAN" &> /dev/null; then
     echo "Newman is not installed. Attempting to install it locally..."
     # Try installing Newman globally
     # Newman site suggests global install over local
-    npm install -g newman
+    "$NPM" install -g newman
     if [ $? -ne 0 ]; then
         echo "Error: Newman installation failed. Please install it manually."
         exit 1
     fi
 
+    if command -v newman.cmd &> /dev/null; then
+        NEWMAN=newman.cmd
+    fi
+
     # Verify if Newman is installed correctly
-    if ! command -v newman &> /dev/null; then
+    if ! command -v "$NEWMAN" &> /dev/null; then
         echo "Error: Newman is still not recognized after installation."
         echo "Please try installing it manually using the following command:"
         echo "npm install -g newman"
@@ -49,7 +63,7 @@ echo "Running the Postman collection with API_URL=$API_URL..."
 
 # add --verbose for more info
 # NODE_OPTIONS require using ipv4 instead of ipv6 (default on mac)
-NODE_OPTIONS="--dns-result-order=ipv4first" newman run "$COLLECTION_FILE" --env-var "API_URL=$API_URL"
+NODE_OPTIONS="--dns-result-order=ipv4first" "$NEWMAN" run "$COLLECTION_FILE" --env-var "API_URL=$API_URL"
 newman_status=$?
 
 # Check if newman run succeeded

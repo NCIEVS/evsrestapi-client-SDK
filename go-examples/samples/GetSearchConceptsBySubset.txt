@@ -1,0 +1,7 @@
+=== RUN   TestSearchEndpointAPIService
+=== RUN   TestSearchEndpointAPIService/GetSearchConceptsBySubset
+{"concepts":[{"active":true,"code":"C3507","conceptStatus":"DEFAULT","leaf":false,"name":"Immune System Disorder","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C3446","conceptStatus":"DEFAULT","leaf":false,"name":"Primary Immune Thrombocytopenia","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C152105","conceptStatus":"DEFAULT","leaf":true,"name":"Inborn Error of Immunity","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C2986","conceptStatus":"DEFAULT","leaf":false,"name":"Type 1 Diabetes Mellitus","terminology":"ncit","version":"26.11e"},{"active":true,"code":"C118844","conceptStatus":"DEFAULT","leaf":false,"name":"Ectodermal Dysplasia and Immunodeficiency","terminology":"ncit","version":"26.11e"}],"parameters":{"ascending":true,"fromRecord":0,"include":"minimal","pageSize":5,"subset":["C165258"],"term":"immune","terminology":["ncit"],"type":"contains"},"timeTaken":27,"total":36}--- PASS: TestSearchEndpointAPIService (0.68s)
+    --- PASS: TestSearchEndpointAPIService/GetSearchConceptsBySubset (0.68s)
+PASS
+ok  	command-line-arguments	0.861s
+
